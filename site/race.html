@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Tremor race · Tremor</title>
+<meta name="description" content="One minute race on 25 Hyperliquid markets: the winner, the pool, what the winning stakes returned and every runner's reading, with the result checked against Hyperliquid's own candles">
+<link rel="canonical" href="https://tremor.markets/race">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tremor">
+<meta property="og:url" content="https://tremor.markets/race">
+<meta property="og:title" content="A Tremor race">
+<meta property="og:description" content="One minute race on 25 Hyperliquid markets: the winner, the pool, what the winning stakes returned and every runner's reading">
+<meta property="og:image" content="https://tremor.markets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@TremorMarkets">
+<meta name="twitter:title" content="A Tremor race">
+<meta name="twitter:description" content="One minute race on 25 Hyperliquid markets: the winner, the pool, what the winning stakes returned and every runner's reading">
+<meta name="twitter:image" content="https://tremor.markets/og.png">
+<meta name="theme-color" content="#03070d">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/system.css?v=50">
+<link rel="stylesheet" href="/race.css?v=2">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Tremor home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 17a8.5 8.5 0 0 1 17 0"/><path d="M7.5 17a4.5 4.5 0 0 1 9 0"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg>
+      <span data-brand>Tremor</span>
+    </a>
+    <span class="chip" data-mode>Practice mode</span>
+    <div class="head-right">
+      <nav class="nav" aria-label="Main">
+        <a href="/play">Race</a>
+        <a href="/#results">Results</a>
+        <a href="/#scoring">Scoring</a>
+        <a href="/docs">Docs</a>
+      </nav>
+      <a class="btn primary" href="/play">Racecard</a>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="menu" id="menu" aria-label="Menu" hidden>
+    <a href="/play">Race</a>
+    <a href="/#results">Results</a>
+    <a href="/#scoring">Scoring</a>
+    <a href="/docs">Docs</a>
+    <a href="/risk">Risk and terms</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="rc-top" aria-labelledby="rc-title">
+    <div class="wrap">
+      <div class="cols">
+        <div class="a6 rc-head">
+          <h1 class="h-display" id="rc-title">Loading the race</h1>
+          <p class="lede" id="rc-lede"></p>
+          <p class="rc-wait" id="rc-wait" hidden></p>
+          <div class="rc-actions">
+            <button class="btn ghost" type="button" id="rc-copy">Copy link</button>
+            <a class="btn primary" href="/play" id="rc-next">Race the next one</a>
+          </div>
+          <p class="note" id="rc-copied" role="status" aria-live="polite"></p>
+        </div>
+        <div class="a6">
+          <dl class="ruled rc-slip" id="rc-slip" hidden>
+            <div data-row="time"><dt>Race</dt><dd id="v-time"></dd></div>
+            <div data-row="winner"><dt>Winner</dt><dd id="v-winner"></dd></div>
+            <div data-row="margin"><dt>Margin</dt><dd id="v-margin"></dd></div>
+            <div data-row="top"><dt>Top mover of all 25</dt><dd id="v-top"></dd></div>
+            <div data-row="why"><dt>Why</dt><dd id="v-why"></dd></div>
+            <div data-row="pool"><dt>Pool</dt><dd id="v-pool"></dd></div>
+            <div data-row="returned"><dt>Winning stakes returned</dt><dd id="v-returned"></dd></div>
+            <div data-row="fee"><dt>Fee to the burn fund</dt><dd id="v-fee"></dd></div>
+            <div data-row="jackpot"><dt>Jackpot paid to the winner</dt><dd id="v-jackpot"></dd></div>
+            <div data-row="check"><dt>Checked</dt><dd id="v-check"></dd></div>
+            <div data-row="tx"><dt>Record on chain</dt><dd id="v-tx"></dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec rc-field" id="field" hidden aria-labelledby="field-title">
+    <div class="wrap">
+      <div class="ticks" aria-hidden="true"></div>
+      <h2 class="h-section" id="field-title">All 25 runners</h2>
+      <p class="note" id="field-note"></p>
+      <div class="table-wrap">
+        <table class="table rc-table" id="field-table">
+          <caption class="sr-only">The 25 runners in this race</caption>
+          <thead id="field-head"></thead>
+          <tbody id="field-body"></tbody>
+        </table>
+      </div>
+      <p class="note rc-foot">A runner's reading is its move over the minute, divided by its own usual one minute move. The winner is the best reading among the runners somebody backed</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="ticks" aria-hidden="true"></div>
+    <div class="foot-in">
+      <div class="foot-about">
+        <a class="brand" href="/" aria-label="Tremor home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 17a8.5 8.5 0 0 1 17 0"/><path d="M7.5 17a4.5 4.5 0 0 1 9 0"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg>
+          <span data-brand>Tremor</span>
+        </a>
+        <p>A one minute pool game on 25 Hyperliquid markets, built for Elysium</p>
+      </div>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="/play">Racecard</a>
+        <a href="/#results">Results</a>
+        <a href="/#scoring">Scoring</a>
+        <a href="/docs">Docs</a>
+        <a href="/risk">Risk and terms</a>
+        <a href="/docs#changelog">Changelog</a>
+        <a href="https://elysium.kinetiq.xyz" target="_blank" rel="noopener">Elysium</a>
+        <a href="https://hyperliquid.xyz" target="_blank" rel="noopener">Hyperliquid</a>
+        <a href="https://x.com/TremorMarkets" target="_blank" rel="noopener">X</a>
+      </nav>
+    </div>
+    <div class="foot-base">
+      <span data-foot-status>Practice mode, no money accepted</span>
+      <span>You can lose everything you put on a runner. Not affiliated with Elysium, Kinetiq or Hyperliquid</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/config.js?v=50"></script>
+<script src="/shell.js?v=50"></script>
+<script src="/race.js?v=2"></script>
+</body>
+</html>

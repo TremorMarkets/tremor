@@ -1,0 +1,69 @@
+// Shared page chrome: phone menu, mode chip, footer status, the words that differ in live mode.
+// No dependency on the engine being started.
+(() => {
+  "use strict";
+  const C = window.GRID_CONFIG || {};
+  const live = !!C.grid;
+  const test = live && !!(C.chain && C.chain.test);
+  // The capped rehearsal on the real chain (/play?rehearsal=1): real HYPE, a small pot cap, not the public launch.
+  const rehearsal = live && !test && !!(C.chain && C.chain.rehearsal);
+  const VERSION = "0.7" + (!live ? " practice" : test || rehearsal ? " rehearsal" : "");
+
+  for (const n of document.querySelectorAll("[data-brand]")) n.textContent = C.name || "Tremor";
+
+  for (const chip of document.querySelectorAll("[data-mode]")) {
+    chip.textContent = "";
+    chip.append(test ? "Test network" : rehearsal ? "Rehearsal" : live ? "Live on " + C.chain.name : "Practice mode");
+    chip.title = test ? "Rehearsal on Elysium's test network. Test HYPE only, it has no value" : rehearsal ? "A capped rehearsal on " + C.chain.name + " with real HYPE. Not the public launch" : live ? "The contract is deployed on " + C.chain.name : "No contract is live. Picks are scored and no money moves";
+  }
+
+  for (const n of document.querySelectorAll("[data-foot-status]")) {
+    n.textContent = (test ? "Rehearsal on Elysium's test network, test HYPE only" : rehearsal ? "Capped rehearsal on " + C.chain.name + ", real HYPE" : live ? "Live on " + C.chain.name : "Practice mode, no money accepted") + " · " + (live ? "Contract " + C.grid : "No public contract yet") + " · Version " + VERSION;
+  }
+
+  // Wording that is only true in one mode. An element can carry the words for a live contract (data-live), for
+  // a rehearsal with test money (data-test, falling back to data-live), or be dropped when a contract is live
+  // (data-live-hide). With no contract the page keeps the practice words it was written with.
+  if (live) {
+    for (const n of document.querySelectorAll("[data-live]")) n.textContent = (test && n.getAttribute("data-test")) || n.getAttribute("data-live");
+    for (const n of document.querySelectorAll("[data-live-hide]")) n.hidden = true;
+  }
+
+  // Once the token exists (config.js "token"), the sentences that said there was none give way to the ones that
+  // name it. The address is the only thing taken on trust from the settings file; everything else is wording.
+  const tok = C.token || {};
+  if (/^0x[0-9a-fA-F]{40}$/.test(tok.address || "")) {
+    for (const n of document.querySelectorAll("[data-token-hide]")) n.hidden = true;
+    for (const n of document.querySelectorAll("[data-token]")) n.hidden = false;
+    for (const n of document.querySelectorAll("[data-token-sym]")) n.textContent = tok.symbol ? "$" + String(tok.symbol).replace(/^\$/, "") : "the project's token";
+    for (const n of document.querySelectorAll("[data-token-addr]")) n.textContent = tok.address;
+    for (const n of document.querySelectorAll("[data-token-buy]")) { if (/^https:\/\//.test(tok.buyUrl || "")) n.href = tok.buyUrl; else n.hidden = true; }
+  }
+
+  // The house wallet is disclosed wherever a block is marked for it, and only while one is configured.
+  if (live && C.house && /^0x[0-9a-fA-F]{40}$/.test(C.house.address || "")) {
+    for (const n of document.querySelectorAll("[data-house]")) n.hidden = false;
+    for (const n of document.querySelectorAll("[data-house-addr]")) n.textContent = C.house.address;
+    for (const n of document.querySelectorAll("[data-house-max]")) n.textContent = C.house.maxStake;
+  }
+
+  // The link for the page you are on is marked, so the header can be pasted unchanged. Links to a section of
+  // another page (Results, Scoring) are never marked.
+  const here = (p) => p.replace(/\.html$/, "").replace(/\/index$/, "/").replace(/(.)\/$/, "$1");
+  for (const a of document.querySelectorAll(".nav a, .menu a")) {
+    if (a.hasAttribute("aria-current")) continue;
+    let u; try { u = new URL(a.getAttribute("href"), location.href); } catch (e) { continue; }
+    if (u.origin === location.origin && !u.hash && here(u.pathname) === here(location.pathname)) a.setAttribute("aria-current", "page");
+  }
+
+  const btn = document.querySelector(".menu-btn");
+  const menu = document.getElementById("menu");
+  if (btn && menu) {
+    const set = (open) => { menu.hidden = !open; btn.setAttribute("aria-expanded", open ? "true" : "false"); };
+    btn.addEventListener("click", () => set(menu.hidden));
+    menu.addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) { set(false); btn.focus(); } });
+    // Wide screens show the links in the bar and hide the menu button: close the menu when that happens.
+    window.addEventListener("resize", () => { if (!menu.hidden && getComputedStyle(btn).display === "none") set(false); });
+  }
+})();

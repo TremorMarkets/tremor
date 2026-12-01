@@ -1,0 +1,10 @@
+node_modules
+.env
+*.env
+keys-*.json
+.testnet-keys.json
+keeper/logs
+keeper/state
+contracts/artifacts
+contracts/cache
+.vercel

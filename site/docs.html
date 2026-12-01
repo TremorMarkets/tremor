@@ -1,0 +1,1110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Docs · Tremor</title>
+<meta name="description" content="How Tremor works: the rules of the race, the scoring, how stakes are matched and paid, the fee and the burn fund, the keeper that posts prices, how to check a result yourself, the contracts and the risks. Live on Elysium with real stakes">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://tremor.markets/docs">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tremor">
+<meta property="og:url" content="https://tremor.markets/docs">
+<meta property="og:title" content="Tremor docs">
+<meta property="og:description" content="How Tremor works: rules, scoring, fees, the burn fund, the keeper, how to check a result, the contracts and the risks">
+<meta property="og:image" content="https://tremor.markets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@TremorMarkets">
+<meta name="twitter:title" content="Tremor docs">
+<meta name="twitter:description" content="How Tremor works: rules, scoring, fees, the burn fund, the keeper, how to check a result, the contracts and the risks">
+<meta name="twitter:image" content="https://tremor.markets/og.png">
+<meta name="theme-color" content="#03070d">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/system.css?v=50">
+<link rel="stylesheet" href="/docs.css?v=50">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Tremor home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 17a8.5 8.5 0 0 1 17 0"/><path d="M7.5 17a4.5 4.5 0 0 1 9 0"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg>
+      <span data-brand>Tremor</span>
+    </a>
+    <span class="chip" data-mode>Practice mode</span>
+    <div class="head-right">
+      <nav class="nav" aria-label="Main">
+        <a href="/play">Race</a>
+        <a href="/#results">Results</a>
+        <a href="/#scoring">Scoring</a>
+        <a href="/docs">Docs</a>
+      </nav>
+      <a class="btn primary" href="/play">Racecard</a>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="menu" id="menu" aria-label="Menu" hidden>
+    <a href="/play">Race</a>
+    <a href="/#results">Results</a>
+    <a href="/#scoring">Scoring</a>
+    <a href="/docs">Docs</a>
+    <a href="/risk">Risk and terms</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="doc-top" aria-labelledby="doc-title">
+    <div class="wrap">
+      <div class="doc-head">
+        <div>
+          <h1 class="h-display" id="doc-title">Docs</h1>
+          <p class="doc-meta">Version 0.7. Last updated <span class="nb">1 Dec 2026</span></p>
+        </div>
+        <div>
+          <p class="lede">How a race is run, scored and paid, who you would be trusting, and how to check any result yourself.</p>
+          <p class="doc-notice"><b>Live on Elysium since 1 Dec 2026.</b> Stakes are real HYPE and can be lost. There is no cap on a race's pool. <span data-token-hide>There is no token yet and no outside audit.</span><span data-token hidden>The token is <b data-token-sym></b>. There is no outside audit.</span></p>
+        </div>
+      </div>
+      <nav class="doc-index" id="contents" aria-label="On this page">
+        <div class="ticks" aria-hidden="true"></div>
+        <ol>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#rules">Rules</a></li>
+          <li><a href="#scoring">Scoring and the usual move</a></li>
+          <li><a href="#fees">Payouts and the fee</a></li>
+          <li><a href="#token">Token and the burn fund</a></li>
+          <li><a href="#keeper">Prices and the keeper</a></li>
+          <li><a href="#check">Check a result yourself</a></li>
+          <li><a href="#contract">The contracts</a></li>
+          <li><a href="#risks">Risks</a></li>
+          <li data-live-hide><a href="#practice">Practice mode</a></li>
+          <li><a href="#questions">Questions</a></li>
+          <li><a href="#changelog">Changelog</a></li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <div class="doc-paper light">
+    <details class="doc-bar">
+      <summary><span>On this page</span><span class="doc-now" aria-hidden="true"></span></summary>
+      <ol>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#rules">Rules</a></li>
+        <li><a href="#scoring">Scoring and the usual move</a></li>
+        <li><a href="#fees">Payouts and the fee</a></li>
+        <li><a href="#token">Token and the burn fund</a></li>
+        <li><a href="#keeper">Prices and the keeper</a></li>
+        <li><a href="#check">Check a result yourself</a></li>
+        <li><a href="#contract">The contracts</a></li>
+        <li><a href="#risks">Risks</a></li>
+        <li data-live-hide><a href="#practice">Practice mode</a></li>
+        <li><a href="#questions">Questions</a></li>
+        <li><a href="#changelog">Changelog</a></li>
+      </ol>
+    </details>
+
+    <!-- 1 Overview -->
+    <section class="sec doc-sec" id="overview" aria-labelledby="h-overview">
+      <div class="wrap">
+        <div class="ticks" aria-hidden="true"></div>
+        <div class="cols">
+          <div class="a4 doc-side">
+            <div class="doc-stick">
+              <h2 class="h-section" id="h-overview">Overview</h2>
+            </div>
+          </div>
+          <div class="a8 doc-body">
+            <p>Tremor is a one minute pool game on 25 Hyperliquid perpetual markets. Every clock minute is a race, and each market is a runner. Before a race starts, players put HYPE on one or more runners. The next minute's candle decides. The best scoring runner that somebody backed wins. Its backers keep their own stakes and take from every other runner an amount equal to the stake on the winner, or all of that runner's stake if it holds less. The fee comes out of what they take, and whatever was not taken goes back to the players who staked it.</p>
+            <p>The game is built for the Elysium chain. Prices come from Hyperliquid's public one minute candles. A program called the keeper posts them to the game contract, and anyone can re-check them (see <a href="#check">Check a result yourself</a>).</p>
+            <p>The whole fee is paid to a second public contract, the burn fund. Nothing goes to the project. <span data-token-hide>There is no token yet and no token reward for playing</span><span data-token hidden>The token is <b data-token-sym></b>, and there is no token reward for playing</span> (see <a href="#token">Token and the burn fund</a>).</p>
+            <p>It is a game of skill and chance. Runners do not win equally often, and players who read form better, and bots, will take money from casual players (see <a href="#risks">Risks</a>).</p>
+            <dl class="ruled">
+              <div><dt>Today</dt><dd>Live on Elysium. Stakes are real HYPE, and there is no cap on a race's pool.</dd></div>
+              <div><dt>Built</dt><dd>Two contracts, the game and the burn fund, plus the keeper and this site. The contracts cannot be upgraded.</dd></div>
+              <div><dt>Not done</dt><dd><span data-token-hide>There is no token yet, so the burn fund only collects for now.</span><span data-token hidden>The burn fund has not been pointed at the token yet, so it only collects for now.</span> There is no outside audit: the contracts had two independent internal reviews on 1 Dec 2026. The owner and the keeper are the same team and, for now, the same wallet.</dd></div>
+            </dl>
+            <h3 class="h-sub" id="overview-words">The words used here</h3>
+            <dl class="ruled">
+              <div><dt>Race</dt><dd>One whole UTC minute. Each market's one minute candle for that minute decides it.</dd></div>
+              <div><dt>Runner</dt><dd>One of the 25 markets in a race.</dd></div>
+              <div><dt>Racecard</dt><dd>The list of the 25 runners and each one's usual move. The keeper posts it on chain, where it is called a card.</dd></div>
+              <div><dt>Usual move</dt><dd>How much a market has been moving in one minute lately: an average of the last day that leans on the last hour, refreshed every five minutes.</dd></div>
+              <div><dt>Reading</dt><dd>A runner's move in a race divided by its usual move. This is its score.</dd></div>
+              <div><dt>To back</dt><dd>To put HYPE on a runner before its race starts.</dd></div>
+              <div><dt>Pool</dt><dd>All the stakes on one race.</dd></div>
+              <div><dt>Matched</dt><dd>The part of a stake that the winner's backers can take: never more than the stake on the winner.</dd></div>
+              <div><dt>Burn fund</dt><dd>The separate public contract the fee is paid to.</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 Rules -->
+    <section class="sec doc-sec" id="rules" aria-labelledby="h-rules">
+      <div class="wrap">
+        <div class="ticks" aria-hidden="true"></div>
+        <div class="cols">
+          <div class="a4 doc-side">
+            <div class="doc-stick">
+              <h2 class="h-section" id="h-rules">Rules</h2>
+              <ul class="doc-sub" aria-label="In this section">
+                <li><a href="#rules-timing">One minute to enter, the next is the race</a></li>
+                <li><a href="#rules-staking">Staking</a></li>
+                <li><a href="#rules-winner">Who wins</a></li>
+                <li><a href="#rules-pays">What a win pays</a></li>
+                <li><a href="#rules-several">Backing several runners</a></li>
+                <li><a href="#rules-returned">When stakes are returned</a></li>
+                <li><a class="up" href="#contents">All sections</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="a8 doc-body">
+            <h3 class="h-sub" id="rules-timing">One minute to enter, the next is the race</h3>
+            <p>Time is cut into whole UTC minutes, and every minute is a race. You back runners for a race during the minute before it, and entries close 5 seconds before that minute ends. The race is decided by its own Hyperliquid one minute candle, from its open to its close. Entries always close before the race begins, so nobody can see the move they are backing.</p>
+            <p>In the contract, the minute you enter in is called a round, and rounds are numbered. A round is decided by the minute after it, which is the race. Every entry names its round. If it arrives late, after the minute has changed or inside the last 5 seconds, it is refused. It never plays a different race.</p>
+            <p class="note">Example timeline for the 22:15 race, which is entered during 22:14</p>
+            <div class="table-wrap">
+              <table class="table doc-stack">
+                <caption class="sr-only">Timing of the 22:15 race</caption>
+                <thead><tr><th scope="col">UTC</th><th scope="col">What happens</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row" class="when"><span class="fig">22:14:00</span> to <span class="fig">22:14:54</span></th><td>Entries are open for this race. Players back runners.</td></tr>
+                  <tr><th scope="row" class="when"><span class="fig">22:14:55</span> to <span class="fig">22:14:59</span></th><td>Entries are closed. A late entry is refused.</td></tr>
+                  <tr><th scope="row" class="when"><span class="fig">22:15:00</span> to <span class="fig">22:15:59</span></th><td>The race runs. Entries for the next race are open.</td></tr>
+                  <tr><th scope="row" class="when">From <span class="fig">22:16:00</span></th><td>The keeper posts the 22:15 open and close of all 25 markets once they are final. The contract settles the race, and winners can collect.</td></tr>
+                  <tr><th scope="row" class="when">From <span class="fig">23:16:00</span></th><td>If the race is still unsettled, anyone can cancel it and every stake comes back.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="h-sub" id="rules-staking">Staking</h3>
+            <ul>
+              <li>Entries are in HYPE, the native token of Elysium. The minimum stake is 0.001 HYPE a runner.</li>
+              <li>One entry can cover one runner or several, up to all 25.</li>
+              <li>There is no cap on a race's pool today. The owner can set one at once. While a cap is set, an entry that would take the pool over it is refused and nothing is taken.</li>
+              <li>Other players can enter until 5 seconds before the race starts, so the amounts on the racecard when you enter are not final.</li>
+            </ul>
+
+            <h3 class="h-sub" id="rules-winner">Who wins</h3>
+            <p>Every runner gets a reading (see <a href="#scoring">Scoring and the usual move</a>). The winner is the runner with a stake on it whose market moved furthest, as a multiple of its usual move, in the minute after entries close. If the market that moved most had no HYPE on it, the best one that was backed wins. On an exact tie the lower numbered runner wins.</p>
+            <p>Only a backed runner can win, so the chance of a win depends on how many runners are backed, not on the 25 on the card. With two players on two different runners, one of those two wins.</p>
+
+            <h3 class="h-sub" id="rules-pays">What a win pays</h3>
+            <p>This is a pool in which stakes are matched. The winner's backers can never take more from a runner than is staked on the winner.</p>
+            <ol class="doc-steps">
+              <li>From every other runner, the winner's backers take an amount equal to the stake on the winner, or all of that runner's stake if it holds less.</li>
+              <li>The fee, 10% at launch and never above 15%, comes out of what they take.</li>
+              <li>They share the rest, plus their own stakes, in proportion to their stakes.</li>
+              <li>Every other runner's backers get back whatever was not taken, in proportion to their stakes. No fee is charged on it.</li>
+            </ol>
+            <p>Four things follow from that rule.</p>
+            <dl class="ruled doc-points">
+              <div><dt>A win is limited by your own side</dt><dd>You can never win more from a runner than is staked on yours.</dd></div>
+              <div><dt>A big stake mostly comes back</dt><dd>A big stake against small ones is matched only up to the small ones. The rest comes back unplayed, with no fee.</dd></div>
+              <div><dt>Two players is close to even money</dt><dd>With two players on different runners, the smaller of the two stakes is what is played for. The winner takes it, less the fee.</dd></div>
+              <div><dt>The most a stake can take</dt><dd>24 times itself, one stake from each of the other 24 runners, and only when all 24 hold at least as much. After the 10% fee that returns 22.6 times the stake, the stake itself included.</dd></div>
+            </dl>
+            <p>Every race pays out in full: each HYPE in the pool is taken by the winners, paid as the fee or returned. Nothing rolls over. Worked examples are under <a href="#fees">Payouts and the fee</a>.</p>
+
+            <h3 class="h-sub" id="rules-several">Backing several runners</h3>
+            <p>Your own runners are matched against each other like anyone else's. If one of them wins, it takes from your other runners too, and the fee is charged on that, once a second wallet is in the race. So covering more runners costs you a fee on your own money, even when one of them wins.</p>
+            <p class="note">Example only, with invented amounts</p>
+            <dl class="ruled">
+              <div><dt>Alone</dt><dd>You put 0.2 HYPE on each of 24 runners, 4.8 HYPE in all, and nobody else enters. Every stake goes back and no fee is taken.</dd></div>
+              <div><dt>With a second wallet</dt><dd>Another wallet puts 0.001 HYPE on one runner. Now whichever of your runners wins takes 0.2 HYPE from each of your other 23. That is 4.6 HYPE of your own money, and the 10% fee on it is 0.46 HYPE.</dd></div>
+            </dl>
+
+            <h3 class="h-sub" id="rules-returned">When stakes are returned</h3>
+            <p>In each of these cases every stake in the race goes back in full and no fee is taken.</p>
+            <dl class="ruled">
+              <div><dt>One wallet only</dt><dd>Only one wallet entered the race, on however many runners.</dd></div>
+              <div><dt>No backed market moved</dt><dd>None of the runners with a stake on them moved at all.</dd></div>
+              <div data-house hidden><dt>The house wallet</dt><dd>A wallet run by the project, <code class="fig" data-house-addr></code>, takes the other side when a player would otherwise be alone in a race, for up to <span class="fig" data-house-max>0.05</span> HYPE a race. It enters before the race starts, through the same contract, and pays the same fee as anyone. It backs the runner in the best recent form that nobody else has backed, worked out from the same public prices the racecard shows. That is an edge over a blind pick: on about two days of saved prices, a wallet picking this way beat a random pick in about 6 races in 10. A player who reads form and picks first takes that edge away. The same project also runs the keeper, which can cancel a race it has not settled.</dd></div>
+              <div><dt>The keeper cancels</dt><dd>The keeper can cancel any race it has not settled, once the race has ended.</dd></div>
+              <div><dt>The keeper never returns</dt><dd>If a race is still unsettled after one hour, anyone can cancel it.</dd></div>
+            </dl>
+            <p>In a settled race, part of a losing stake can also come back: whatever the winner's backers could not match. The site shows that as part returned.</p>
+            <p>A cancelled race is recorded on chain with its reason: by the keeper, no backed market moved, timed out, or one player only.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Scoring -->
+    <section class="sec doc-sec" id="scoring" aria-labelledby="h-scoring">
+      <div class="wrap">
+        <div class="ticks" aria-hidden="true"></div>
+        <div class="cols">
+          <div class="a4 doc-side">
+            <div class="doc-stick">
+              <h2 class="h-section" id="h-scoring">Scoring and the usual move</h2>
+              <ul class="doc-sub" aria-label="In this section">
+                <li><a href="#scoring-usual">The usual move</a></li>
+                <li><a href="#scoring-why">Why the move is divided by the usual move</a></li>
+                <li><a href="#scoring-example">Worked example</a></li>
+                <li><a href="#scoring-ties">Ties and rounding</a></li>
+                <li><a href="#scoring-replay">What a replay showed</a></li>
+                <li><a class="up" href="#contents">All sections</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="a8 doc-body">
+            <p>A runner's reading is how big its move was compared with how much that market normally moves in a minute. The best reading among the runners that were backed wins.</p>
+            <dl class="ruled doc-sum">
+              <div><dt>Move</dt><dd>|close &minus; open| &divide; open</dd></div>
+              <div><dt>Reading</dt><dd>move &divide; usual move</dd></div>
+              <div><dt>Winner</dt><dd>the backed runner with the highest reading</dd></div>
+            </dl>
+            <p>The site shows the reading as a multiple, for example <span class="fig">+2.41&times;</span> for 2.41 times the usual move, with a sign for direction. Direction does not affect who wins: a fall of the same size scores the same as a rise.</p>
+
+            <h3 class="h-sub" id="scoring-usual">The usual move</h3>
+            <p>The usual move of a market is a weighted average of its one minute moves over the previous 24 hours, ending on a minute edge. Each minute's move is |close &minus; open| &divide; open. A minute's weight halves for every 15 minutes of age, so about 94% of the weight sits in the last hour. Minutes with no trade have no candle and count as zero. The result is kept between 0.3 and 3 times the plain average of the day, so a market that fell silent cannot get a tiny figure and one burst cannot give a huge one. It is stored as a fraction times <span class="fig">1e8</span>.</p>
+            <p>Until 1 Dec 2026 the usual move was the plain average of the day, refreshed hourly. A replay of 3,479 real minutes showed why that was not enough: a market that had woken up in the last hour was still being measured against a quiet day, and simply backing the market that had moved most lately beat a blind pick in 67 races of 100. Under the rule above the same replay gives 59 of 100. That is fairer, not level: what a market did in the last few minutes still says something about the next one, and no figure posted in advance can remove that. Reading it is the skill in the game.</p>
+            <ul>
+              <li><strong>A day of history.</strong> A market needs about a day of one minute candles, at least 23 hours, to be on the racecard. A new listing cannot get a flattering small number. The 25 runners are the most traded markets that have that history, and the list is refreshed once a day.</li>
+              <li><strong>A floor.</strong> The usual move is never below 0.1 basis point (0.001%). The contract refuses a card with anything lower.</li>
+              <li><strong>Refreshed every five minutes.</strong> The usual moves are posted on a card. A card applies from a round at least two ahead of the one it is posted in, and at most a day ahead. So it is public for a full minute before anyone can enter under it, and it never changes a round that has already opened. Only one card can be waiting, and a new one replaces it.</li>
+            </ul>
+
+            <h3 class="h-sub" id="scoring-why">Why the move is divided by the usual move</h3>
+            <p>Without it, the most volatile market wins most races. With it, a quiet market that suddenly moves can beat a wild one that moves as usual.</p>
+
+            <h3 class="h-sub" id="scoring-example">Worked example</h3>
+            <p>The numbers below are invented to show the arithmetic. They are not real prices and not a real race.</p>
+            <p class="note">Example only: three of the 25 runners in one made up race. Usual is the usual move</p>
+            <div class="table-wrap">
+              <table class="table">
+                <caption class="sr-only">Worked example of three readings</caption>
+                <thead><tr><th scope="col">Runner</th><th scope="col" class="num">Open</th><th scope="col" class="num">Close</th><th scope="col" class="num">Move</th><th scope="col" class="num">Usual</th><th scope="col" class="num">Reading</th></tr></thead>
+                <tbody>
+                  <tr><td>A</td><td class="num">100.00</td><td class="num">100.30</td><td class="num">0.30%</td><td class="num">0.10%</td><td class="num">3.00</td></tr>
+                  <tr><td>B</td><td class="num">50.00</td><td class="num">49.75</td><td class="num">0.50%</td><td class="num">0.25%</td><td class="num">2.00</td></tr>
+                  <tr><td>C</td><td class="num">2000.0</td><td class="num">2002.0</td><td class="num">0.10%</td><td class="num">0.04%</td><td class="num">2.50</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Runner B had the largest raw move, 0.50%, but its usual move is large too. Runner A moved three times its usual move and has the best reading, with C second. If somebody backed A, A wins. If nobody backed A but somebody backed C, C wins. The other 22 runners are scored the same way.</p>
+
+            <h3 class="h-sub" id="scoring-ties">Ties and rounding</h3>
+            <p>The contract scores in whole numbers: |close &minus; open| &times; <span class="fig">1e26</span> &divide; open &divide; usual move, rounded down. If two runners tie exactly, the lower numbered runner comes first. Runner numbers follow the order of the card.</p>
+
+            <h3 class="h-sub" id="scoring-replay">What a replay showed</h3>
+            <p>We replayed six hours of Hyperliquid one minute candles ending about 21:10 UTC on 30 Nov 2026, for the top 25 markets by 24 hour volume. Under a raw rule (biggest percentage move wins) the top market won 56.8% of 361 minutes and 10 of the 25 markets never won. With the usual move divided out, the top market won 21.9% of 360 minutes and all 25 markets won at least once.</p>
+            <p class="note">Share of minutes won, five biggest winners under each rule</p>
+            <div class="table-wrap">
+              <table class="table">
+                <caption class="sr-only">Replay results under each rule</caption>
+                <thead><tr><th scope="col">Raw rule</th><th scope="col" class="num">Won</th><th scope="col">With usual move</th><th scope="col" class="num">Won</th></tr></thead>
+                <tbody>
+                  <tr><td>XTEN</td><td class="num">56.8%</td><td>XTEN</td><td class="num">21.9%</td></tr>
+                  <tr><td>CASHCAT</td><td class="num">12.5%</td><td>TRUMP</td><td class="num">13.1%</td></tr>
+                  <tr><td>WLFI</td><td class="num">8.3%</td><td>LIT</td><td class="num">12.8%</td></tr>
+                  <tr><td>TRUMP</td><td class="num">7.2%</td><td>VVV</td><td class="num">7.2%</td></tr>
+                  <tr><td>LIT</td><td class="num">5.3%</td><td>SUI</td><td class="num">5.6%</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>Caveat.</strong> This is one six hour sample, and it counted the top reading of all 25 runners. It shows that the usual move spreads the wins. It does not show the odds are equal, and they are not: the most volatile market still had the top reading about one minute in five. In the game the winner is the best scoring runner that somebody backed, so who wins also depends on what players back.</p>
+            <p>A longer and more recent sample says the same. Over 3,536 recorded minutes under the launch settings, two markets each had the best reading in about 11% of minutes and one major market in under 1%. Even would be 4%. Runners do not win equally often, and a player who reads form will do better than one who does not (see <a href="#risks">Risks</a>).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Fees -->
+    <section class="sec doc-sec" id="fees" aria-labelledby="h-fees">
+      <div class="wrap">
+        <div class="ticks" aria-hidden="true"></div>
+        <div class="cols">
+          <div class="a4 doc-side">
+            <div class="doc-stick">
+              <h2 class="h-section" id="h-fees">Payouts and the fee</h2>
+              <ul class="doc-sub" aria-label="In this section">
+                <li><a href="#fees-fee">The fee</a></li>
+                <li><a href="#fees-split">Where the fee goes</a></li>
+                <li><a href="#fees-two">Worked example: two players</a></li>
+                <li><a href="#fees-example">Worked example: a full pool</a></li>
+                <li><a href="#fees-jackpot">The jackpot is switched off</a></li>
+                <li><a href="#fees-cap">The pot cap and the minimum stake</a></li>
+                <li><a href="#fees-changing">Changing the terms</a></li>
+                <li><a class="up" href="#contents">All sections</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="a8 doc-body">
+            <h3 class="h-sub" id="fees-fee">The fee</h3>
+            <p>The fee is 10% at launch, and the code caps it at 15%. It comes out of what the winner's backers take from the other runners, and out of nothing else. A stake that goes back to its backers pays no fee, and a winner's own stake is never charged.</p>
+
+            <h3 class="h-sub" id="fees-split">Where the fee goes</h3>
+            <p>The whole fee is paid to a separate public contract, the burn fund. Nothing goes to the project and, at launch, nothing goes to a jackpot.</p>
+            <p class="note">Of every 100 HYPE the winners take from the other runners, at the launch settings</p>
+            <div class="table-wrap">
+              <table class="table doc-money">
+                <caption class="sr-only">Where the stakes the winners take go</caption>
+                <thead><tr><th scope="col">Goes to</th><th scope="col" class="num">HYPE</th><th scope="col">How</th></tr></thead>
+                <tbody>
+                  <tr><td>The winners</td><td class="num">90</td><td>What they take less the 10% fee, on top of their own stakes</td></tr>
+                  <tr><td>The burn fund</td><td class="num">10</td><td>The whole fee</td></tr>
+                  <tr><td>The project</td><td class="num">0</td><td>No share of the fee</td></tr>
+                  <tr><td>A jackpot</td><td class="num">0</td><td>Switched off at launch</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Stakes that nobody could match are not in this table. They go back to the players who staked them, with no fee.</p>
+
+            <h3 class="h-sub" id="fees-two">Worked example: two players</h3>
+            <p>The amounts below are invented to show the arithmetic.</p>
+            <p class="note">Example only: player A has 1 HYPE on one runner, player B has 0.4 HYPE on another</p>
+            <div class="table-wrap">
+              <table class="table doc-money doc-fit">
+                <caption class="sr-only">Worked example with two players</caption>
+                <thead><tr><th scope="col">If the winner is</th><th scope="col" class="num">A collects</th><th scope="col" class="num">B collects</th><th scope="col" class="num">Burn fund</th></tr></thead>
+                <tbody>
+                  <tr><td>A's runner</td><td class="num">1.36</td><td class="num">0.00</td><td class="num">0.04</td></tr>
+                  <tr><td>B's runner</td><td class="num">0.60</td><td class="num">0.76</td><td class="num">0.04</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Only 0.4 HYPE is played for, because that is all B put up. If A wins, A takes B's 0.4, pays the 0.04 fee and collects 1.36. If B wins, B takes 0.4 of A's stake, pays the 0.04 fee and collects 0.76, and the 0.6 of A's stake that B could not match goes back to A. A risks 0.4 to win 0.36, and so does B.</p>
+
+            <h3 class="h-sub" id="fees-example">Worked example: a full pool</h3>
+            <p class="note">Example only: five runners are backed and the pool is 5 HYPE. Runner A wins with 1 HYPE on it. What its backers take from the other four</p>
+            <div class="table-wrap">
+              <table class="table doc-money doc-fit">
+                <caption class="sr-only">Worked example with five backed runners</caption>
+                <thead><tr><th scope="col">Runner</th><th scope="col" class="num">Staked</th><th scope="col" class="num">Taken</th><th scope="col" class="num">Goes back</th></tr></thead>
+                <tbody>
+                  <tr><td>B</td><td class="num">2.00</td><td class="num">1.00</td><td class="num">1.00</td></tr>
+                  <tr><td>C</td><td class="num">1.20</td><td class="num">1.00</td><td class="num">0.20</td></tr>
+                  <tr><td>D</td><td class="num">0.50</td><td class="num">0.50</td><td class="num">0.00</td></tr>
+                  <tr><td>E</td><td class="num">0.30</td><td class="num">0.30</td><td class="num">0.00</td></tr>
+                  <tr><td>The four together</td><td class="num">4.00</td><td class="num">2.80</td><td class="num">1.20</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <dl class="ruled doc-sum">
+              <div><dt>Fee</dt><dd>10% of the 2.80 taken is 0.28 HYPE, all of it to the burn fund</dd></div>
+              <div><dt>A's backers collect</dt><dd>their own 1.00, plus 2.80 less the fee, which is 3.52 HYPE</dd></div>
+              <div><dt>The others get back</dt><dd>1.20 HYPE, with no fee on it</dd></div>
+              <div><dt>Check</dt><dd>3.52 + 1.20 + 0.28 = 5.00, the whole pool</dd></div>
+            </dl>
+            <p>A player with 0.25 HYPE of the 1 HYPE on A collects a quarter of 3.52, which is 0.88 HYPE. The player with 2 HYPE on B lost 1 and got 1 back.</p>
+
+            <h3 class="h-sub" id="fees-jackpot">The jackpot is switched off</h3>
+            <p>The game contract contains a jackpot feature that is switched off at launch: no part of the fee feeds it and no race pays from it. The owner can switch it on later, for races that have no entry yet, inside a limit in the contract that keeps a race's expected jackpot payment at or below what that race paid in.</p>
+
+            <h3 class="h-sub" id="fees-cap">The pot cap and the minimum stake</h3>
+            <p>There is no cap on a race's pool today. The owner can set one, raise it, lower it or remove it, and the change acts at once. While a cap is set, an entry that would take the pool over it is refused and nothing is taken. The minimum stake is 0.001 HYPE a runner. The owner can change it at once, but never to zero.</p>
+
+            <h3 class="h-sub" id="fees-changing">Changing the terms</h3>
+            <p>The owner can change the fee, up to 15%, and the jackpot settings, inside the limits listed under <a href="#contract">The contracts</a>. Those terms are fixed for a race by its first entry, so a change reaches only races that have no entry yet. There is no notice period.</p>
+            <p>The limit of 24 times a stake is not a setting. It follows from the rule and nobody can change it.</p>
+            <p>The minimum stake, the pot cap and the pause act on the next entry. They can only refuse new money. They never change what is already in a race.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Token and the burn fund -->
+    <section class="sec doc-sec" id="token" aria-labelledby="h-token">
+      <span class="doc-alias" id="burn"></span>
+      <div class="wrap">
+        <div class="ticks" aria-hidden="true"></div>
+        <div class="cols">
+          <div class="a4 doc-side">
+            <div class="doc-stick">
+              <h2 class="h-section" id="h-token">Token and the burn fund</h2>
+              <ul class="doc-sub" aria-label="In this section">
+                <li><a href="#token-fund">What the burn fund is</a></li>
+                <li><a href="#token-until">Until there is a token</a></li>
+                <li><a href="#token-trust">What you are trusting</a></li>
+                <li><a class="up" href="#contents">All sections</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="a8 doc-body">
+            <p><span data-token-hide><strong>There is no token yet.</strong> Nothing is for sale.</span><span data-token hidden><strong>The token is <b data-token-sym></b></strong>, at <code class="fig" data-token-addr></code> on Elysium. <a data-token-buy href="#" rel="noopener">Where it trades</a>. It is sold on the open market, not by this site. The burn fund has not been pointed at it yet. The owner does that once and it cannot be undone, and the first buy and burn can come no sooner than two days after.</span> There is no token reward for playing. The only link between the game and a token is the burn fund.</p>
+
+            <h3 class="h-sub" id="token-fund">What the burn fund is</h3>
+            <p>A separate public contract. The game pays its whole fee to it, and as built everything the fund receives is set aside to buy and burn. That split is fixed when the fund is deployed.</p>
+            <div class="doc-two">
+              <div>
+                <h3 class="h-sub">The balance set aside can only leave by</h3>
+                <ul>
+                  <li>Buying the token the owner names and sending what was bought to a dead address, which burns it. The first buy cannot happen until two days after the token is named.</li>
+                  <li>Or, if no token is named within 90 days of deployment, being sent into the game's jackpot. Anyone can trigger that once the 90 days have passed. It goes into the jackpot, and with the jackpot switched off it stays there until the owner switches the jackpot on.</li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="h-sub">What is fixed</h3>
+                <ul>
+                  <li>The token is named once and can never be changed. It cannot be named after the 90 days.</li>
+                  <li>Once a token is named, the balance can no longer go into the jackpot. From then on it can only buy and burn.</li>
+                  <li>The split and the 90 day deadline cannot be changed.</li>
+                  <li>No function pays the balance out to the owner or the project directly.</li>
+                </ul>
+              </div>
+            </div>
+            <p><strong>This is a public rule with notice. It is not a lock.</strong> The owner names the token and the contract that buys it, and sets the floor price. Through that route, or by trading around its own buys, the owner can take what the burn fund holds. You are trusting the owner not to.</p>
+
+            <h3 class="h-sub" id="token-until">Until there is a token</h3>
+            <p>What the fund holds simply builds up, and anyone can read its balance. The fund also keeps public totals of the HYPE it has spent on buys and the tokens it has burned.</p>
+
+            <h3 class="h-sub" id="token-trust">What you are trusting</h3>
+            <ul>
+              <li><strong>The owner names the token.</strong> It does so once, and the token can never be changed. A token that stops working, or was built to fail, would leave the balance stuck: there is no way back once it is named.</li>
+              <li><strong>The swap route.</strong> The owner names the contract that does the buying. It is not one of the two contracts described here, so read its code. A route can be used only two days after it is named, the first one included. A proposed change of route never lapses: read <code>pendingSwapper</code> and <code>swapperAt</code>.</li>
+              <li><strong>The floor price.</strong> The owner sets the fewest tokens a buy must ask for per HYPE, and can change it at once to anything, zero included. The floor guards against the operator. It does not guard against the owner.</li>
+              <li><strong>Who triggers a buy.</strong> The owner, or the operator while a floor price is set. The operator is the keeper's key at launch. It chooses when and how much the fund buys and can push each buy down to the floor price. The fund does not buy by itself, and nothing makes the owner buy at all.</li>
+              <li><strong>Which game it would go to.</strong> The owner names, once, the game whose jackpot would receive the balance if no token is named in time. The contract cannot check that this address is the real game. It is the owner's word, public from the moment it is set.</li>
+              <li><strong>The fee address.</strong> The owner can change the address the game pays its fee to. Fees already collected still go to the old address, and all later fees would go to the new one and not to the burn fund. What the burn fund already holds would stay under its own rules.</li>
+              <li><strong>No project share.</strong> The contract can split what it receives between the balance set aside to buy and burn and a project address. As built the project's part is zero, and that cannot be changed after deployment.</li>
+            </ul>
+            <p>None of this is a promise about the price of any token.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 Prices and the keeper -->
+    <section class="sec doc-sec" id="keeper" aria-labelledby="h-keeper">
+      <span class="doc-alias" id="prices"></span>
+      <div class="wrap">
+        <div class="ticks" aria-hidden="true"></div>
+        <div class="cols">
+          <div class="a4 doc-side">
+            <div class="doc-stick">
+              <h2 class="h-section" id="h-keeper">Prices and the keeper</h2>
+              <ul class="doc-sub" aria-label="In this section">
+                <li><a href="#keeper-posts">What it posts</a></li>
+                <li><a href="#keeper-when">When it posts a race</a></li>
+                <li><a href="#keeper-trust">It is trusted for prices</a></li>
+                <li><a href="#keeper-change">Changing the keeper</a></li>
+                <li><a href="#keeper-offline">If the keeper is offline</a></li>
+                <li><a href="#keeper-later">On chain prices, later</a></li>
+                <li><a class="up" href="#contents">All sections</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="a8 doc-body">
+            <p>The contract cannot read Hyperliquid prices itself. A keeper, a program run by the project, posts them.</p>
+
+            <h3 class="h-sub" id="keeper-posts">What it posts</h3>
+            <dl class="ruled">
+              <div><dt>Results</dt><dd>A few seconds into each minute, for each race whose candle has closed: the open and close of the one minute candle of all 25 markets, times <span class="fig">1e8</span>. The contract works out the winner from those and from where the stakes are, then matches the stakes.</dd></div>
+              <div><dt>Cards</dt><dd>The list of 25 markets and each one's usual move, every five minutes. Once a day (UTC) the market list is rebuilt from the most traded markets that have a full day of history. If a market is short of history, the keeper keeps the current card.</dd></div>
+              <div><dt>Cancels</dt><dd>When it cannot settle a race, as described below.</dd></div>
+            </dl>
+
+            <h3 class="h-sub" id="keeper-when">When it posts a race</h3>
+            <ul>
+              <li>A race is posted only when it is final: Hyperliquid already shows a later candle for every market, or the same prices were read twice at least 20 seconds apart.</li>
+              <li>A missing answer is never treated as no move. If Hyperliquid does not answer for a market, the keeper tries again on the next tick and does not cancel the race.</li>
+              <li>A market with no candle in that minute is treated as flat at its last close, if it traded in the last 30 minutes. If it has not traded for 30 minutes, the keeper checks again and then cancels the race.</li>
+              <li>One failing race does not hold up the others. A race the keeper cannot settle for 50 minutes is cancelled so stakes return. The same happens just before the one hour mark.</li>
+              <li>If a cycle overruns two minutes, the keeper exits so that a service wrapper can restart it.</li>
+            </ul>
+
+            <h3 class="h-sub" id="keeper-trust">It is trusted for prices</h3>
+            <p>The keeper posts the prices, copied from Hyperliquid's candles, and is trusted to do so honestly. The contract does not check those prices itself. Whoever controls the keeper could post false prices. Any race can be checked against Hyperliquid by anyone: the 50 prices the keeper posted are in the race's <code>Settled</code> event, and the steps are under <a href="#check">Check a result yourself</a>.</p>
+            <p>The keeper can cancel any race it has not settled, once the race has ended, so it can cancel one whose result it has already seen. A cancelled race returns every stake. Put together: a dishonest keeper with a stake of its own can pick winners and void its losses.</p>
+            <p>The keeper has no function that moves stakes directly. What it can send to the game is a result, a cancel and a card. Its key is also the burn fund's operator at launch: it chooses when and how much the fund buys and can push each buy down to the owner's floor price (see <a href="#token">Token and the burn fund</a>).</p>
+
+            <h3 class="h-sub" id="keeper-change">Changing the keeper</h3>
+            <p>The owner names a new keeper, who can only take over a day later. The owner can remove the keeper at once. With no keeper, an unsettled race can be cancelled by anyone after one hour.</p>
+
+            <h3 class="h-sub" id="keeper-offline">If the keeper is offline</h3>
+            <p>No results are posted, so no race settles. The contract does not check that the keeper is running, so entries stay open unless the owner pauses them. Once a race has been unsettled for one hour, anyone can cancel it and every stake comes back. After that hour the keeper can no longer settle it. Races settled before the outage stay settled and can be collected.</p>
+
+            <h3 class="h-sub" id="keeper-later">On chain prices, later</h3>
+            <p>Kinetiq has said that contracts on Elysium will be able to read Hyperliquid prices on chain. On 1 Dec 2026 that was not live. Those would be live prices vouched for by the chain's sequencer, not finished candles, so using them would move the trust from the keeper to the sequencer and change how a race is measured. The contracts cannot be upgraded, so it would take a new game contract. Nothing is built for it. Until then, prices come from the keeper.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 Check a result yourself -->
+    <section class="sec doc-sec" id="check" aria-labelledby="h-check">
+      <div class="wrap">
+        <div class="ticks" aria-hidden="true"></div>
+        <div class="cols">
+          <div class="a4 doc-side">
+            <div class="doc-stick">
+              <h2 class="h-section" id="h-check">Check a result yourself</h2>
+              <ul class="doc-sub" aria-label="In this section">
+                <li><a href="#check-steps">The method</a></li>
+                <li><a href="#check-request">The request</a></li>
+                <li><a href="#check-usual">Checking a usual move</a></li>
+                <li><a class="up" href="#contents">All sections</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="a8 doc-body">
+            <p>A result is one division on a public Hyperliquid candle. Everything the keeper posts is public on chain, and Hyperliquid's candles are public. For any race you can fetch the candle of each market and compare.</p>
+
+            <h3 class="h-sub" id="check-steps">The method</h3>
+            <ol class="doc-steps">
+              <li>Take the minute the race started, in UTC, and the runner you want to check.</li>
+              <li>Ask Hyperliquid for that market's one minute candle, with the request below. It gives the open and the close.</li>
+              <li>Work out the move: |close &minus; open| &divide; open.</li>
+              <li>Divide the move by the runner's usual move on the racecard. That is its reading.</li>
+              <li>Do the same for the other runners. The best reading among the runners that were backed is the winner.</li>
+            </ol>
+
+            <h3 class="h-sub" id="check-request">The request</h3>
+            <p>The request below returns the one minute candle that starts at <span id="req-when">2026-11-30 21:15:00</span> UTC. The start time is in milliseconds, and the end time is the last millisecond of that minute.</p>
+            <div class="doc-req">
+              <p class="doc-req-cap">POST https://api.hyperliquid.xyz/info with Content-Type: application/json</p>
+<pre tabindex="0" id="req-body" aria-label="The body of the request"><code>{
+    "type": "candleSnapshot",
+    "req": {
+        "coin": "BTC",
+        "interval": "1m",
+        "startTime": <span class="fig">1796073300000</span>,
+        "endTime": <span class="fig">1796073359999</span>
+    }
+}</code></pre>
+              <div class="doc-run">
+                <button class="btn ghost" type="button" id="req-run" hidden>Run it for a race that has finished</button>
+                <p class="note" id="req-note" role="status"></p>
+              </div>
+              <dl class="ruled doc-out" id="req-out" hidden>
+                <div><dt>Race</dt><dd><span class="fig" data-r="t"></span> UTC, BTC</dd></div>
+                <div><dt>Open</dt><dd><span class="fig" data-r="o"></span></dd></div>
+                <div><dt>Close</dt><dd><span class="fig" data-r="c"></span></dd></div>
+                <div><dt>Move</dt><dd><span class="fig" data-r="m"></span></dd></div>
+              </dl>
+            </div>
+            <p>The reply is a list of candles. For the one whose <code>t</code> equals the start time, <code>o</code> is the open and <code>c</code> is the close, as decimal strings. Those, times <span class="fig">1e8</span>, are the numbers in the race's <code>Settled</code> event. A race cancelled because no backed market moved has them in a <code>FlatPrices</code> event.</p>
+
+            <h3 class="h-sub" id="check-usual">Checking a usual move</h3>
+            <p>Send the same body for the 24 hours that end on the minute edge the card was built on, and work out each minute's |c &minus; o| &divide; o. Give the newest finished minute a weight of 1 and each older minute the weight of the one after it times <span class="fig">0.5^(1/15)</span>. Add up weight times move, and divide by the sum of all 1,440 weights (missing minutes count as zero but keep their weight). Keep the result between 0.3 and 3 times the plain average of the 1,440 minutes, and round to a fraction times <span class="fig">1e8</span>. Compare with the card's figure. The weights are worked out in floating point, so your last digit can differ by one; the card on chain is the one a race is settled on.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 The contracts -->
+    <section class="sec doc-sec" id="contract" aria-labelledby="h-contract">
+      <div class="wrap">
+        <div class="ticks" aria-hidden="true"></div>
+        <div class="cols">
+          <div class="a4 doc-side">
+            <div class="doc-stick">
+              <h2 class="h-section" id="h-contract">The contracts</h2>
+              <ul class="doc-sub" aria-label="In this section">
+                <li><a href="#contract-anyone">The game: functions anyone can call</a></li>
+                <li><a href="#contract-read">The game: read only</a></li>
+                <li><a href="#contract-keeper">The game: keeper only</a></li>
+                <li><a href="#contract-owner">The game: owner only</a></li>
+                <li><a href="#contract-events">The game: events</a></li>
+                <li><a href="#contract-burn">The burn fund: functions</a></li>
+                <li><a href="#contract-burn-read">The burn fund: read only</a></li>
+                <li><a href="#contract-can">What the owner can do</a></li>
+                <li><a href="#contract-cannot">What the owner cannot do</a></li>
+                <li><a href="#contract-terms">The terms and who can change them</a></li>
+                <li><a class="up" href="#contents">All sections</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="a8 doc-body">
+            <dl class="ruled">
+              <div><dt>Addresses</dt><dd>Game <code class="fig">0x2a4Dc474f00E54c8d48425b958747c3B6fb83F2d</code>. Burn fund <code class="fig">0x7e0f59F19Ed5011cCbf4F2bE45E7B7c7DE783C0B</code>. Both on Elysium (chain 99901), deployed 1 Dec 2026, source verified on the Elysium explorer.</dd></div>
+              <div><dt>Contracts</dt><dd><code>Grid</code> is the game: 25 runners, rounds of one minute. <code>BurnFund</code> is the burn fund, the contract the game pays its fee to.</dd></div>
+              <div><dt>Upgrades</dt><dd>Neither contract can be upgraded.</dd></div>
+              <div><dt>Audit</dt><dd>No outside audit. The contracts had two independent internal reviews on 1 Dec 2026.</dd></div>
+            </dl>
+            <p>The function names below are the ones in the code. The contract calls the minute a race is entered in a round, a runner a tile, and the usual move a handicap.</p>
+
+            <h3 class="h-sub" id="contract-anyone">The game: functions anyone can call</h3>
+            <div class="table-wrap">
+              <table class="table doc-stack doc-fn">
+                <caption class="sr-only">Game functions anyone can call</caption>
+                <thead><tr><th scope="col">Function</th><th scope="col">Who</th><th scope="col">What it does</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">enter</th><td data-label="Who">Anyone</td><td data-label="What">Puts HYPE on one to 25 runners of the round you name. The HYPE sent must equal the sum of the stakes. Refused if entries for that round have closed, if a runner is under the minimum stake, if it would take the pool over the cap, or while entries are paused.</td></tr>
+                  <tr><th scope="row">claim</th><td data-label="Who">Anyone, for their own money</td><td data-label="What">Pays out your winnings and returned stakes for a list of finished rounds.</td></tr>
+                  <tr><th scope="row">voidRound</th><td data-label="Who">The keeper, after the deciding minute has ended. Anyone, after one hour</td><td data-label="What">Cancels an unsettled round so every stake comes back in full.</td></tr>
+                  <tr><th scope="row">payTreasury</th><td data-label="Who">Anyone</td><td data-label="What">Sends the fees the game has collected to the address fees are paid to, which is the burn fund.</td></tr>
+                  <tr><th scope="row">seedJackpot</th><td data-label="Who">Anyone</td><td data-label="What">Adds HYPE to the jackpot. The jackpot is switched off at launch, so HYPE added stays there until the owner switches it on.</td></tr>
+                  <tr><th scope="row">acceptKeeper</th><td data-label="Who">The address the owner named, from a day after it was named and within seven days of that</td><td data-label="What">Completes the change of keeper.</td></tr>
+                  <tr><th scope="row">acceptOwner</th><td data-label="Who">The address the owner named</td><td data-label="What">Completes the change of owner.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="h-sub" id="contract-read">The game: read only</h3>
+            <div class="table-wrap">
+              <table class="table doc-stack doc-fn">
+                <caption class="sr-only">Game read only functions</caption>
+                <thead><tr><th scope="col">Function</th><th scope="col">What it returns</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">currentRound</th><td data-label="Returns">The round that is open now.</td></tr>
+                  <tr><th scope="row">rounds</th><td data-label="Returns">A round's pool, what it paid, its fee, its own terms, its winner and its state.</td></tr>
+                  <tr><th scope="row">tilesOf</th><td data-label="Returns">The total on each runner in a round.</td></tr>
+                  <tr><th scope="row">paysOf</th><td data-label="Returns">What each runner's backers were paid in a settled round: the winner's takings, and for the others whatever was not taken.</td></tr>
+                  <tr><th scope="row">stakesOf</th><td data-label="Returns">A player's stakes in a round.</td></tr>
+                  <tr><th scope="row">owed, owedEach</th><td data-label="Returns">What a player can still collect from a list of rounds, in total or round by round.</td></tr>
+                  <tr><th scope="row">roundCount, roundsOf</th><td data-label="Returns">How many rounds a player entered, and which ones.</td></tr>
+                  <tr><th scope="row">cardCount, cardIndexFor, cardFor</th><td data-label="Returns">How many cards have been posted, which card applies to a round, and that card's markets and usual moves.</td></tr>
+                  <tr><th scope="row">feeBps, jackpotShareBps, jackpotOdds, jackpotMult</th><td data-label="Returns">The fee and the jackpot settings a round with no entry yet would get. At launch the jackpot share and multiple are zero.</td></tr>
+                  <tr><th scope="row">winMult</th><td data-label="Returns">Always 24: the most a winning runner can take, in multiples of the stake on it. A constant, not a setting.</td></tr>
+                  <tr><th scope="row">minStake, maxPot, paused</th><td data-label="Returns">The minimum stake a runner, the pot cap, and whether new entries are paused.</td></tr>
+                  <tr><th scope="row">treasury, treasuryOwed, jackpot</th><td data-label="Returns">The address fees are paid to, the fees collected and not yet sent on, and what the jackpot holds.</td></tr>
+                  <tr><th scope="row">owner, keeper, pendingOwner, pendingKeeper, keeperAt</th><td data-label="Returns">Who holds each role, anyone named to take one over, and the time from which a new keeper can accept.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="h-sub" id="contract-keeper">The game: keeper only</h3>
+            <div class="table-wrap">
+              <table class="table doc-stack doc-fn">
+                <caption class="sr-only">Keeper functions</caption>
+                <thead><tr><th scope="col">Function</th><th scope="col">What it does</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">settle</th><td data-label="What">Posts the opens and closes of all 25 markets for a round, from the end of the deciding minute until one hour later. The contract finds the best scoring backed runner, matches the stakes, takes the fee out of what the winners take, and records what each runner's backers are paid, ready to be collected. A round settles once.</td></tr>
+                  <tr><th scope="row">setCard</th><td data-label="What">Sets the 25 markets and their usual moves from a named round on: at least two rounds ahead and at most a day ahead. A new card replaces one still waiting. Every usual move must be at least the floor.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>The keeper can also cancel a round with <code>voidRound</code>, listed above.</p>
+
+            <h3 class="h-sub" id="contract-owner">The game: owner only</h3>
+            <div class="table-wrap">
+              <table class="table doc-stack doc-fn">
+                <caption class="sr-only">Owner functions</caption>
+                <thead><tr><th scope="col">Function</th><th scope="col">What it does</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">setFee</th><td data-label="What">Sets the fee, 15% at most, and the share of it that feeds the jackpot, which is zero at launch. Refused outside the jackpot limit.</td></tr>
+                  <tr><th scope="row">setJackpot</th><td data-label="What">Sets the jackpot odds and multiple. A multiple of zero, as at launch, is off. Refused outside the jackpot limit, or with odds shorter than 1 in 10.</td></tr>
+                  <tr><th scope="row">setMinStake</th><td data-label="What">Sets the minimum stake a runner, at once. It cannot be zero.</td></tr>
+                  <tr><th scope="row">setMaxPot</th><td data-label="What">Sets the pot cap, at once. Zero removes it.</td></tr>
+                  <tr><th scope="row">setPaused</th><td data-label="What">Pauses or resumes new entries.</td></tr>
+                  <tr><th scope="row">setTreasury</th><td data-label="What">Changes the address fees are paid to. Fees collected so far are sent to the old address in the same call. If it cannot be paid they go into the jackpot, never to the new address. Later fees go to the new address.</td></tr>
+                  <tr><th scope="row">proposeKeeper</th><td data-label="What">Names a new keeper, who can only take over a day later.</td></tr>
+                  <tr><th scope="row">revokeKeeper</th><td data-label="What">Removes the keeper at once.</td></tr>
+                  <tr><th scope="row">proposeOwner</th><td data-label="What">Names a new owner, who must accept.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>A change to the fee or the jackpot terms reaches only rounds that have no entry yet. The minimum stake, the pot cap and the pause act on the next entry. There is no function that sets the limit of 24 times a stake: <code>winMult</code> is a constant.</p>
+
+            <h3 class="h-sub" id="contract-events">The game: events</h3>
+            <div class="table-wrap">
+              <table class="table doc-stack doc-fn">
+                <caption class="sr-only">Game events</caption>
+                <thead><tr><th scope="col">Event</th><th scope="col">What it records</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Entered</th><td data-label="Records">An entry: the round, the player, the runners and the amounts.</td></tr>
+                  <tr><th scope="row">Settled</th><td data-label="Records">A settled round: the winning runner, the top scoring runner of all 25, the pool, the fee, what went to the jackpot (zero at launch), any jackpot payment, what each runner's backers were paid, and all 25 opens and closes.</td></tr>
+                  <tr><th scope="row">Voided</th><td data-label="Records">A cancelled round and its reason: 0 by the keeper, 1 no backed market moved, 2 timed out, 3 one player only.</td></tr>
+                  <tr><th scope="row">FlatPrices</th><td data-label="Records">The posted opens and closes of a round cancelled because no backed market moved.</td></tr>
+                  <tr><th scope="row">Claimed</th><td data-label="Records">A player collecting from a round, and the amount.</td></tr>
+                  <tr><th scope="row">CardSet</th><td data-label="Records">A new card: the round it applies from, the markets and the usual moves.</td></tr>
+                  <tr><th scope="row">TreasuryPaid</th><td data-label="Records">Collected fees sent to the address fees are paid to.</td></tr>
+                  <tr><th scope="row">JackpotSeeded</th><td data-label="Records">HYPE added to the jackpot, and by whom.</td></tr>
+                  <tr><th scope="row">Setting</th><td data-label="Records">A change to a setting, to the keeper or to the owner.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="h-sub" id="contract-burn">The burn fund: functions</h3>
+            <div class="table-wrap">
+              <table class="table doc-stack doc-fn">
+                <caption class="sr-only">Burn fund functions</caption>
+                <thead><tr><th scope="col">Function</th><th scope="col">Who</th><th scope="col">What it does</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">receive</th><td data-label="Who">Anyone who sends it HYPE. In the game's flow, the game</td><td data-label="What">Adds what arrives to the balance set aside to buy and burn. The contract can also set a part aside for the project. As built that part is zero.</td></tr>
+                  <tr><th scope="row">buyAndBurn</th><td data-label="Who">The owner. The operator too, but only while a floor price is set</td><td data-label="What">Spends an amount of the balance through the swap route to buy the token, and sends everything bought to a dead address. Refused until a token is named and before <code>buyFrom</code>, two days after it was named. The caller names the amount and the least token to accept, which must be at or above the floor price for that amount. The fund counts the tokens that actually arrive and refuses the buy if they are fewer.</td></tr>
+                  <tr><th scope="row">returnToPlayers</th><td data-label="Who">Anyone, after the deadline, if no token has been named and a game has been named</td><td data-label="What">Sends the whole balance set aside for burning into that game's jackpot. With the jackpot switched off it stays there until the owner switches the jackpot on.</td></tr>
+                  <tr><th scope="row">withdraw</th><td data-label="Who">Anyone</td><td data-label="What">Pays any project share to the payee address, whoever calls it. As built there is none. It does not touch the balance set aside to buy and burn.</td></tr>
+                  <tr><th scope="row">setToken</th><td data-label="Who">Owner, once, before the deadline</td><td data-label="What">Names the token and the first swap route. The token can never be changed. Nothing can be bought for two days after.</td></tr>
+                  <tr><th scope="row">proposeSwapper, acceptSwapper</th><td data-label="Who">Owner</td><td data-label="What">Change the swap route once a token is set. A new route can be accepted two days after it is proposed, not before. A proposal never lapses.</td></tr>
+                  <tr><th scope="row">setFloor</th><td data-label="Who">Owner</td><td data-label="What">Sets the floor price: the fewest token units a buy must ask for per whole HYPE. Acts at once. Zero stops the operator buying and leaves the owner free to accept any price.</td></tr>
+                  <tr><th scope="row">setGrid</th><td data-label="Who">Owner, once</td><td data-label="What">Names the game whose jackpot receives the balance if no token is named in time. The contract cannot check that the address is the real game.</td></tr>
+                  <tr><th scope="row">setOperator</th><td data-label="Who">Owner</td><td data-label="What">Names the operator, a second address that can trigger a buy while a floor price is set, or removes it.</td></tr>
+                  <tr><th scope="row">setPayee</th><td data-label="Who">Owner</td><td data-label="What">Changes the address a project share would be paid to. As built there is no project share.</td></tr>
+                  <tr><th scope="row">proposeOwner, acceptOwner</th><td data-label="Who">Owner, then the address it named</td><td data-label="What">Change the owner in two steps.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>The burn fund writes its own events: <code>Received</code>, <code>PayeePaid</code>, <code>Burned</code>, <code>Returned</code>, <code>TokenSet</code>, <code>SwapperProposed</code>, <code>SwapperSet</code> and <code>Setting</code>.</p>
+
+            <h3 class="h-sub" id="contract-burn-read">The burn fund: read only</h3>
+            <div class="table-wrap">
+              <table class="table doc-stack doc-fn">
+                <caption class="sr-only">Burn fund read only functions</caption>
+                <thead><tr><th scope="col">Function</th><th scope="col">What it returns</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">burnBps</th><td data-label="Returns">The share of what the fund receives that is set aside to buy and burn. Fixed at deployment.</td></tr>
+                  <tr><th scope="row">burnReserve</th><td data-label="Returns">The HYPE set aside to buy and burn now.</td></tr>
+                  <tr><th scope="row">payeeOwed</th><td data-label="Returns">A project share not yet paid out. As built it stays at zero.</td></tr>
+                  <tr><th scope="row">totalSpent, totalBurned</th><td data-label="Returns">The HYPE spent on buys so far, and the tokens burned so far.</td></tr>
+                  <tr><th scope="row">token, swapper</th><td data-label="Returns">The token and the swap route, once they are set.</td></tr>
+                  <tr><th scope="row">buyFrom</th><td data-label="Returns">The time from which the first buy can happen: two days after the token is named.</td></tr>
+                  <tr><th scope="row">floor</th><td data-label="Returns">The floor price: the fewest token units a buy must ask for per whole HYPE. Zero means none is set.</td></tr>
+                  <tr><th scope="row">pendingSwapper, swapperAt</th><td data-label="Returns">A swap route that has been proposed and not yet accepted, and the time from which it can be accepted.</td></tr>
+                  <tr><th scope="row">tokenDeadline</th><td data-label="Returns">The time after which, if no token has been named, the balance can be sent into the game's jackpot and no token can be named.</td></tr>
+                  <tr><th scope="row">operator, payee, owner</th><td data-label="Returns">The operator, the address a project share would be paid to, and the owner. The game named to receive the balance is read with the function the code calls <code>grid</code>.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="h-sub" id="contract-can">What the owner can do</h3>
+            <ul>
+              <li>Change the fee, up to 15%, and the jackpot share, odds and multiple, inside the jackpot limit. That includes switching the jackpot on. A change reaches only races that have no entry yet.</li>
+              <li>Change the minimum stake and the pot cap at once, and pause new entries. These act on the next entry and can only refuse new money.</li>
+              <li>Remove the keeper at once.</li>
+              <li>Name a new keeper, who can only take over a day later.</li>
+              <li>Change the address fees are paid to, so future fees can be sent anywhere.</li>
+              <li>In the burn fund: name the token, once. Name the swap route, and change it with two days of notice. Set the floor price at once. Trigger a buy, or never buy. Name the operator, and name the game, once. Change the payee address, which receives nothing as built.</li>
+              <li>Through the swap route it names, or by trading around its own buys, take what the burn fund holds.</li>
+              <li>Hand the owner role to another address, in two steps.</li>
+            </ul>
+
+            <h3 class="h-sub" id="contract-cannot">What the owner cannot do</h3>
+            <ul>
+              <li>Move stakes. The game has no owner function that moves player HYPE.</li>
+              <li>Change the fee or the jackpot terms of a race that already has an entry.</li>
+              <li>Raise the fee above 15%, or set a jackpot outside the limit.</li>
+              <li>Change the limit of 24 times a stake. It follows from the rule.</li>
+              <li>Put a new keeper in place in less than a day.</li>
+              <li>Change the token once it is named, or change the burn fund's split or its deadline.</li>
+              <li>Use a swap route inside two days of naming it, or call anything that pays the burn fund's balance out directly.</li>
+              <li>Upgrade either contract.</li>
+            </ul>
+
+            <h3 class="h-sub" id="contract-terms">The terms and who can change them</h3>
+            <div class="table-wrap">
+              <table class="table doc-stack doc-terms">
+                <caption class="sr-only">The terms at launch and who can change them</caption>
+                <thead><tr><th scope="col">Term</th><th scope="col">At launch</th><th scope="col">Who can change it</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Fee</th><td data-label="At launch">10% of what the winners take from the other runners</td><td data-label="Changed by">Owner, 15% at most</td></tr>
+                  <tr><th scope="row">Where the fee goes</th><td data-label="At launch">All of it to the burn fund</td><td data-label="Changed by">Owner, at once, for fees not yet collected</td></tr>
+                  <tr><th scope="row">Jackpot</th><td data-label="At launch">Switched off: no share of the fee, no payment</td><td data-label="Changed by">Owner, inside the jackpot limit</td></tr>
+                  <tr><th scope="row">Jackpot limit</th><td data-label="At launch">A race's expected jackpot payment is at or below what it paid in</td><td data-label="Changed by">Nobody</td></tr>
+                  <tr><th scope="row">The most a stake can take</th><td data-label="At launch">24 times itself, one stake from each other runner</td><td data-label="Changed by">Nobody. It follows from the rule</td></tr>
+                  <tr><th scope="row">Pot cap</th><td data-label="At launch">5 HYPE a race at first, removed on 1 Dec 2026</td><td data-label="Changed by">Owner, at once. Can set, raise, lower or remove one</td></tr>
+                  <tr><th scope="row">Minimum stake</th><td data-label="At launch">0.001 HYPE a runner</td><td data-label="Changed by">Owner, at once. Never zero</td></tr>
+                  <tr><th scope="row">Entries close</th><td data-label="At launch">5 seconds before the race starts</td><td data-label="Changed by">Nobody</td></tr>
+                  <tr><th scope="row">New keeper</th><td data-label="At launch">Takes over a day after being named, not before</td><td data-label="Changed by">Nobody</td></tr>
+                  <tr><th scope="row">Cancel by anyone</th><td data-label="At launch">After a race has been unsettled for one hour</td><td data-label="Changed by">Nobody</td></tr>
+                  <tr><th scope="row">Burn fund split</th><td data-label="At launch">All of it set aside to buy and burn</td><td data-label="Changed by">Nobody. Fixed at deployment</td></tr>
+                  <tr><th scope="row">Token</th><td data-label="At launch">Not set</td><td data-label="Changed by">Owner, once</td></tr>
+                  <tr><th scope="row">Token deadline</th><td data-label="At launch">90 days from deployment</td><td data-label="Changed by">Nobody. Fixed at deployment</td></tr>
+                  <tr><th scope="row">Swap route</th><td data-label="At launch">Not set</td><td data-label="Changed by">Owner. Two days of notice, the first route included</td></tr>
+                  <tr><th scope="row">Floor price</th><td data-label="At launch">Not set</td><td data-label="Changed by">Owner, at once</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9 Risks -->
+    <section class="sec doc-sec" id="risks" aria-labelledby="h-risks">
+      <div class="wrap">
+        <div class="ticks" aria-hidden="true"></div>
+        <div class="cols">
+          <div class="a4 doc-side">
+            <div class="doc-stick">
+              <h2 class="h-section" id="h-risks">Risks</h2>
+              <ul class="doc-sub" aria-label="Related">
+                <li><a class="up" href="/risk">Risk and terms, the player's summary</a></li>
+                <li><a class="up" href="#contents">All sections</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="a8 doc-body">
+            <p>Read this before putting money on a runner, once money is accepted. The same ground is covered for a player, with the terms, on <a href="/risk">Risk and terms</a>.</p>
+            <dl class="ruled doc-points">
+              <div><dt>You can lose everything you put on a runner</dt><dd>If another runner wins and holds at least as much as yours, your whole stake on that runner is taken. If the winner holds less, you lose that much and the rest comes back.</dd></div>
+              <div><dt>It is a game of skill and chance, and the chances are not equal</dt><dd>Runners do not win equally often. In a recent sample of 3,536 minutes, two markets each had the best reading in about 11% of minutes and one major market in under 1%, where even would be 4%. In that sample, simply backing the runner that scored best the minute before won a head to head race about six times in ten.</dd></div>
+              <div><dt>Players who read form better, and bots, will take money from casual players</dt><dd>This is a pool: what one player wins, other players lost, and the fee comes out on top. A player or a bot that reads form better, or enters late with more information, will take money from casual players.</dd></div>
+              <div><dt>Other players move last</dt><dd>Anyone can enter until 5 seconds before the race starts, so the amounts on the racecard when you enter are not final. More stake on your runner means a smaller share for you, and more stake on the others means more of yours is matched.</dd></div>
+              <div><dt>Backing several runners costs a fee on your own money</dt><dd>Your winning runner takes from your own other runners too, and the fee is charged on that, once a second wallet is in the race.</dd></div>
+              <div><dt>The keeper</dt><dd>It posts the Hyperliquid prices that decide every race and can cancel any race after seeing the result, so a dishonest keeper with a stake of its own can pick winners and void its losses. The contract does not check the prices. Any race can be checked against Hyperliquid by anyone.</dd></div>
+              <div><dt>The owner</dt><dd>It can pause entries, change the minimum stake and the pot cap at once, set the fee up to 15% for races not yet entered, send future fees anywhere, and replace the keeper after a day of notice. Only the change of keeper carries notice. It has no function that moves stakes.</dd></div>
+              <div><dt>The operator</dt><dd>The keeper's key at launch. It chooses when and how much the burn fund buys and can push each buy down to the owner's floor price.</dd></div>
+              <div><dt>The swap route</dt><dd>The owner names the token and the contract that buys it, and through that route, or by trading around its own buys, the owner can take what the burn fund holds. <span data-token-hide>There is no token yet.</span><span data-token hidden>The token is <b data-token-sym></b>; the route to buy it has not been named yet.</span></dd></div>
+              <div><dt>The sequencer</dt><dd>Elysium's sequencer orders transactions and stamps block times, so it can delay or drop an entry or a claim and could admit an entry after the result is known.</dd></div>
+              <div><dt>The contracts are new</dt><dd>They have not been tried with the public's money, and a bug could lock or lose funds. There is no cap on a race's pool, so nothing but the size of your own stake limits what a fault could cost you.</dd></div>
+              <div><dt>No outside audit</dt><dd>The contracts had two independent internal reviews on 1 Dec 2026. No one outside the project has reviewed them. They cannot be upgraded, so a fault could not be fixed in place.</dd></div>
+              <div><dt>The jackpot is switched off</dt><dd>The contract contains a jackpot feature that is off at launch. Nothing feeds it and nothing is paid from it. The owner can switch it on later for races that have no entry yet.</dd></div>
+              <div><dt>A win is limited</dt><dd>You can never win more from a runner than is staked on yours. The most a stake can take is 24 times itself, and only when all 24 other runners hold at least as much.</dd></div>
+              <div><dt>Ties</dt><dd>If two runners tie exactly, the lower numbered runner wins.</dd></div>
+              <div><dt>Thin markets can be pushed</dt><dd>A small market can be moved for a minute by someone willing to pay for it. The list is the 25 most traded markets and the pool is public, but a large enough pool can pay for a push.</dd></div>
+              <div><dt>It may be restricted where you live</dt><dd>You are responsible for checking the rules that apply to you.</dd></div>
+              <div><dt>Not affiliated</dt><dd>Tremor is not affiliated with Elysium, Kinetiq or Hyperliquid.</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 Practice mode -->
+    <section class="sec doc-sec" id="practice" aria-labelledby="h-practice" data-live-hide>
+      <div class="wrap">
+        <div class="ticks" aria-hidden="true"></div>
+        <div class="cols">
+          <div class="a4 doc-side">
+            <div class="doc-stick">
+              <h2 class="h-section" id="h-practice">Practice mode</h2>
+            </div>
+          </div>
+          <div class="a8 doc-body">
+            <p>In practice mode you play alone, so there is no pool. A pick counts as a hit only if your runner is the top mover of all 25, by reading. With real players it only has to beat the other runners that were backed, which is easier.</p>
+            <div class="doc-two">
+              <div>
+                <h3 class="h-sub">It does</h3>
+                <ul>
+                  <li>Show the live race on real Hyperliquid prices.</li>
+                  <li>Let you lock picks for the next race and score them against the real result.</li>
+                  <li>Keep a record of your hits in your browser.</li>
+                  <li>Use the same scoring rule as the contract.</li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="h-sub">It does not</h3>
+                <ul>
+                  <li>Accept money, connect a wallet, or pay anything out.</li>
+                  <li>Have a pool, a fee or a burn fund.</li>
+                  <li>Send your picks anywhere. They stay in your browser.</li>
+                  <li>Use the contracts. None is deployed for the public.</li>
+                </ul>
+              </div>
+            </div>
+            <p>The market list and usual moves in practice mode come from a card built from Hyperliquid's public data, in the same way as the keeper builds it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 Questions -->
+    <section class="sec doc-sec" id="questions" aria-labelledby="h-questions">
+      <div class="wrap">
+        <div class="ticks" aria-hidden="true"></div>
+        <div class="cols">
+          <div class="a4 doc-side">
+            <div class="doc-stick">
+              <h2 class="h-section" id="h-questions">Questions</h2>
+            </div>
+          </div>
+          <div class="a8 doc-body">
+            <div class="qa">
+              <details><summary>Does it cost anything?</summary><p>Yes. Stakes are real HYPE, plus a little gas. The fee is 10% of what the winners take from the other runners.</p></details>
+              <details><summary>Is it a 1 in 25 chance?</summary><p>No. Only a runner that somebody backed can win, so the chance depends on how many runners are backed, not on the 25 on the card. With two players on two different runners, one of those two wins, and the winner takes the smaller of the two stakes less the fee: close to an even money bet. Only when every runner is backed for at least as much as yours is it a long shot, and then a win returns up to 22.6 times the stake. Runners do not win equally often, so reading form matters.</p></details>
+              <details><summary>Why can I not back a runner while its race is running?</summary><p>Entries for a race close 5 seconds before it starts, and that race's own candle decides. So nobody can back a move they can already see.</p></details>
+              <details><summary>Why is a quiet market sometimes the winner?</summary><p>The reading is the move divided by the market's usual move. A small market moving far beyond its normal minute can beat a big market moving as usual.</p></details>
+              <details><summary>Why did a runner that moved less win?</summary><p>There are two possible reasons. Moves are measured against each market's usual move, so a smaller move can be the better reading. And with real players the winner is the best scoring runner that somebody backed: if the market that moved most had no HYPE on it, the best one that was backed wins.</p></details>
+              <details><summary>Can I back more than one runner?</summary><p>Yes, up to all 25 in one entry. Each needs at least the minimum stake. Your own runners are matched against each other: the one that wins takes from your others, and the fee is charged on that once a second wallet is in the race. So covering more runners costs a fee on your own money.</p></details>
+              <details><summary>What if nobody backed the market that moved most?</summary><p>Then the best one that was backed wins. A runner with no HYPE on it cannot win. If none of the backed markets moved at all, every stake is returned.</p></details>
+              <details><summary>Why did I get my whole stake back?</summary><p>One of four things happened. You were the only wallet in that race. Or none of the backed markets moved at all. Or the keeper cancelled the race. Or the race went unsettled for an hour and somebody cancelled it. In each case every stake in that race is returned in full and no fee is taken.</p></details>
+              <details><summary>Why did I get part of my stake back?</summary><p>Your runner lost to a runner with less on it than yours. The winner's backers can take from your runner only as much as is staked on theirs. The rest was never matched, so it comes back to you with no fee.</p></details>
+              <details><summary>Is there a jackpot?</summary><p>Not at launch. The contract contains a jackpot feature that is switched off: nothing feeds it and nothing is paid from it. The owner can switch it on later for races that have no entry yet.</p></details>
+              <details><summary>What is the burn fund?</summary><p>A separate public contract that receives the whole fee. Nothing goes to the project. What it holds can only leave by buying the token the owner names and burning it, or, if no token is named within 90 days of deployment, by being sent into the game's jackpot. <span data-token-hide>There is no token yet, so for now it builds up.</span><span data-token hidden>It has not been pointed at the token yet, so for now it builds up.</span> The owner names the token and the contract that buys it, so you are trusting the owner here (see <a href="#token-trust">What you are trusting</a>).</p></details>
+              <details><summary>Who decides the prices?</summary><p>Hyperliquid's candles decide them. The keeper copies them to the contract and is trusted to do so honestly. You can check any race against Hyperliquid yourself.</p></details>
+              <details><summary>Can the owner take my stake?</summary><p>The game has no owner function that moves stakes. The owner can change the fee, up to 15%, and the jackpot terms, but only for races that have no entry yet. The owner can also change the minimum stake and the pot cap at once and pause new entries, which can only refuse new money. The burn fund is different: through the swap route it names, the owner can take what that fund holds.</p></details>
+              <details><summary>What if the keeper stops?</summary><p>Races stop settling. After one hour anyone can cancel an unsettled race, and every stake comes back.</p></details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 Changelog -->
+    <section class="sec doc-sec" id="changelog" aria-labelledby="h-changelog">
+      <div class="wrap">
+        <div class="ticks" aria-hidden="true"></div>
+        <div class="cols">
+          <div class="a4 doc-side">
+            <div class="doc-stick">
+              <h2 class="h-section" id="h-changelog">Changelog</h2>
+            </div>
+          </div>
+          <div class="a8 doc-body">
+            <dl class="doc-log">
+              <div><dt><span class="fig">0.7</span></dt><dd>A fairer usual move, and no pool cap.
+                <ul>
+                  <li>The usual move now leans on the last hour and is refreshed every five minutes. It was the plain average of the day, refreshed hourly. On a replay of 3,479 real minutes, backing the market that had moved most lately beat a blind pick in 67 races of 100 under the old rule and 59 under the new one.</li>
+                  <li>The cap on a race's pool was removed. The owner can set one again at once.</li>
+                  <li>The page reads the chain through a cached endpoint of our own, so a wallet is no longer refused by the public node for sending too many requests.</li>
+                  <li>Every finished race has its own page, and the game page shows stakes that are still in play and when their result is due.</li>
+                </ul></dd></div>
+              <div><dt><span class="fig">0.6</span></dt><dd>Live on Elysium. The game and burn fund contracts are deployed and their source is verified, with the pool capped at 5 HYPE a race. The whole fee goes to the burn fund. Wallets connect through Privy. The page now reads the chain in one combined request, after a wallet's stake was refused by the node as too many requests.</dd></div>
+              <div><dt><span class="fig">0.5</span></dt><dd>The site was redrawn as a race, and the payout rule changed. Nothing is deployed for the public and no money is accepted.
+                <ul>
+                  <li>Redrawn as a race with a racecard. A market on the card is a runner, each minute is a race, and the stakes on a race are its pool. The pages now show runners, a racecard, form and the finish of each race. The entries below were written before this and keep the old words.</li>
+                  <li>The payout rule is now matched stakes. The winner's backers take from every other runner an amount equal to the stake on the winner, or all of that runner's stake if it holds less, and whatever was not taken goes back. Under the earlier rule a wallet that entered late could beat the players who entered early. Under this one a stake can never win more from a runner than is staked on its own.</li>
+                  <li>The whole fee goes to the burn fund. Nothing goes to the project.</li>
+                  <li>The jackpot is switched off at launch. The contract still contains it, and the owner can switch it on later.</li>
+                  <li>Two additions. <a href="/risk">Risk and terms</a> is a new page in plain language, and these docs have a new section on how to check a result yourself.</li>
+                  <li>The address is tremor.markets.</li>
+                </ul></dd></div>
+              <div><dt><span class="fig">0.4</span></dt><dd>New money rules. The review in the entry below found that the old ones did not work with a small crowd. The contracts were written and reviewed by independent internal reviewers on 1 Dec 2026. No outside audit. Nothing is deployed and no money is accepted.
+                <ul>
+                  <li>The payout rule. The winner is now the best scoring square that somebody picked, and every minute pays out in full. Before, when two or more players were in a minute and nobody was on the top square, the stakes rolled into the jackpot. If the 25 times cap leaves money in the pot, it now passes to the next best picked square. Nothing rolls over and nothing is held back.</li>
+                  <li>The jackpot. It takes in 20% of the fee, and in about one settled minute in 1,000 it pays the winners up to 200 times that minute's fee. A limit in the contract keeps a minute's expected jackpot payout at or below what that minute paid in, so it cannot be farmed by playing against yourself. Pots no longer roll into it, so it can no longer lock stakes away.</li>
+                  <li>The burn fund. The other 80% of the fee is paid to a separate public contract. All of it can only buy and burn the project's token, or go back to players through the jackpot if no token is set within 90 days of deployment. The other half goes to the project. There is no token yet.</li>
+                  <li>The pot cap. Because the contracts are new, each minute's pot is capped, 5 HYPE at launch.</li>
+                  <li>One player alone is refunded. If you are the only player in a minute, your stake is returned and no fee is taken.</li>
+                  <li>The token reward is removed. There is no token reward for playing. The burn fund is now the only link between the game and a token.</li>
+                  <li>In live mode the page now follows the chain's clock, the clock the contract uses to decide whether an entry is in time.</li>
+                </ul></dd></div>
+              <div><dt><span class="fig">0.3.2</span></dt><dd>A review of the whole product, and what it found.
+                <ul>
+                  <li>The jackpot rule does not work with a small crowd. Replayed on 58.9 hours of real prices, players got back about a third of their stakes with five players a minute, and the jackpot paid out under 5% of what it took in. The settle rule will be changed before any money is accepted. Nothing was ever deployed, so no player money was affected.</li>
+                  <li>The page now reads the wallet's network before every transaction and names the chain in it, and follows a change of account or a disconnect. Before, the network was checked once when the wallet connected, so a wallet that had moved to another chain could have sent a stake there.</li>
+                  <li>The keeper never works out a usual move from price history with a gap in it. Before, a market added to the list a day after the keeper first read it would have been given the lowest possible usual move and won most minutes.</li>
+                  <li>The keeper no longer settles the occasional minute a minute late when its timer fired a few milliseconds early.</li>
+                </ul></dd></div>
+              <div><dt><span class="fig">0.3.1</span></dt><dd>One clock for every player. The page now reads the server clock three times when it opens, again every five minutes and whenever a tab wakes up, and corrects any device, however small its error. Before this a device less than two seconds out was left alone, so two players could see countdowns a second or two apart. Tested with five browsers whose clocks were wrong by 1.5 seconds to 9 hours: all showed the same minute and the same seconds left, within about a tenth of a second.</dd></div>
+              <div><dt><span class="fig">0.3</span></dt><dd>The contract and keeper were hardened after an independent internal review. No outside audit. The player visible changes:
+                <ul>
+                  <li>An entry names its minute and is refused if it arrives late. Entries close 5 seconds before the minute ends.</li>
+                  <li>A minute's terms are fixed by its first entry. Later setting changes reach later minutes only.</li>
+                  <li>Winners take at most 25 times the winning stake from the losing stakes. The rest rolls into the jackpot.</li>
+                  <li>A jackpot hit pays at most 100 times the winning stake, and a minute with one player cannot win it.</li>
+                  <li>A lone player whose squares miss is refunded. With two or more players the stakes roll into the jackpot.</li>
+                  <li>The token reward follows what winners took from others. If a token refuses a transfer, the HYPE is still paid.</li>
+                  <li>The keeper posts only final minutes, cancels a minute it cannot settle after 50 minutes, and cannot settle after the hour. A new keeper waits a day, and the owner can remove one at once.</li>
+                  <li>The usual move is computed in whole numbers over the 24 hours ending on a minute edge, needs about a day of history, and has a floor.</li>
+                </ul></dd></div>
+              <div><dt><span class="fig">0.2</span></dt><dd>Practice site with the home page, the app and these docs. The contract, keeper and site are built and tested on a local chain. Nothing is deployed, there is no token and no money is accepted.</dd></div>
+              <div><dt><span class="fig">0.1</span></dt><dd>First practice page on live Hyperliquid prices, and the scoring rule. A replay of six hours of one minute candles decided it: by raw move one market won 56.8% of 361 minutes and ten of the 25 never won. Dividing each move by the market's own usual move brought the top market down to 21.9% of 360 minutes, and all 25 won at least once. The odds are still not equal, and the docs say so.</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="ticks" aria-hidden="true"></div>
+    <div class="foot-in">
+      <div class="foot-about">
+        <a class="brand" href="/" aria-label="Tremor home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 17a8.5 8.5 0 0 1 17 0"/><path d="M7.5 17a4.5 4.5 0 0 1 9 0"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg>
+          <span data-brand>Tremor</span>
+        </a>
+        <p>A one minute pool game on 25 Hyperliquid markets, built for Elysium</p>
+      </div>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="/play">Racecard</a>
+        <a href="/#results">Results</a>
+        <a href="/#scoring">Scoring</a>
+        <a href="/docs">Docs</a>
+        <a href="/risk">Risk and terms</a>
+        <a href="/docs#changelog">Changelog</a>
+        <a href="https://elysium.kinetiq.xyz" target="_blank" rel="noopener">Elysium</a>
+        <a href="https://hyperliquid.xyz" target="_blank" rel="noopener">Hyperliquid</a>
+        <a href="https://x.com/TremorMarkets" target="_blank" rel="noopener">X</a>
+      </nav>
+    </div>
+    <div class="foot-base">
+      <span data-foot-status>Practice mode, no money accepted</span>
+      <span>You can lose everything you put on a runner. Not affiliated with Elysium, Kinetiq or Hyperliquid</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/config.js?v=50"></script>
+<script src="/shell.js?v=50"></script>
+<script>
+(() => {
+  "use strict";
+  // The bar that carries the index on a phone: close it after a choice, and name the section being read.
+  const bar = document.querySelector(".doc-bar");
+  if (bar) {
+    const links = [...bar.querySelectorAll("a")];
+    const now = bar.querySelector(".doc-now");
+    bar.addEventListener("click", (e) => { if (e.target.closest("a")) bar.open = false; });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && bar.open) { bar.open = false; bar.querySelector("summary").focus(); } });
+    const secs = links.map((a) => document.getElementById(a.getAttribute("href").slice(1))).filter(Boolean);
+    // The section being read is the last one whose top has passed under the bar. Worked out on scroll, only while the bar is shown.
+    const pick = () => {
+      if (getComputedStyle(bar).display === "none") return;
+      let cur = null;
+      for (const s of secs) { if (s.getBoundingClientRect().top <= 120) cur = s; else break; }
+      for (const a of links) {
+        if (cur && a.getAttribute("href") === "#" + cur.id) { a.setAttribute("aria-current", "true"); if (now && now.textContent !== a.textContent) now.textContent = a.textContent; } else a.removeAttribute("aria-current");
+      }
+      if (!cur && now && now.textContent) now.textContent = "";
+    };
+    let queued = false;
+    const ask = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; pick(); }); };
+    window.addEventListener("scroll", ask, { passive: true });
+    window.addEventListener("resize", ask);
+    pick();
+  }
+
+  // "Run it": sends the request printed on the page, for a minute that ended at least a minute ago, and prints
+  // the open and close that come back. One request, only when the button is pressed.
+  const run = document.getElementById("req-run");
+  const pre = document.getElementById("req-body");
+  const out = document.getElementById("req-out");
+  const note = document.getElementById("req-note");
+  if (run && pre && out && note && window.fetch) {
+    const C = window.GRID_CONFIG || {};
+    const api = C.hlApi || "https://api.hyperliquid.xyz/info";
+    const two = (n) => String(n).padStart(2, "0");
+    const put = (key, text) => { out.querySelector('[data-r="' + key + '"]').textContent = text; };
+    const print = (t) => {
+      const code = document.createElement("code");
+      const fig = (n) => { const s = document.createElement("span"); s.className = "fig"; s.textContent = String(n); return s; };
+      code.append('{\n    "type": "candleSnapshot",\n    "req": {\n        "coin": "BTC",\n        "interval": "1m",\n        "startTime": ', fig(t), ',\n        "endTime": ', fig(t + 59999), "\n    }\n}");
+      pre.replaceChildren(code);
+      const d = new Date(t);
+      document.getElementById("req-when").textContent = d.getUTCFullYear() + "-" + two(d.getUTCMonth() + 1) + "-" + two(d.getUTCDate()) + " " + two(d.getUTCHours()) + ":" + two(d.getUTCMinutes()) + ":00";
+      return two(d.getUTCHours()) + ":" + two(d.getUTCMinutes());
+    };
+    run.hidden = false;
+    run.addEventListener("click", async () => {
+      const t = Math.floor(Date.now() / 60000) * 60000 - 120000;
+      const hhmm = print(t);
+      run.disabled = true;
+      note.textContent = "Asking Hyperliquid";
+      try {
+        const r = await fetch(api, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ type: "candleSnapshot", req: { coin: "BTC", interval: "1m", startTime: t, endTime: t + 59999 } }) });
+        if (!r.ok) throw new Error("refused");
+        const list = await r.json();
+        const k = Array.isArray(list) ? list.find((x) => x && Number(x.t) === t) : null;
+        if (!k) {
+          out.hidden = true;
+          note.textContent = "No candle came back for " + hhmm + " UTC. Check this device's clock, or try again in a minute";
+        } else {
+          const o = Number(k.o), c = Number(k.c);
+          put("t", hhmm);
+          put("o", String(k.o));
+          put("c", String(k.c));
+          put("m", o > 0 ? (Math.abs(c - o) / o * 100).toFixed(4) + "%" : "");
+          out.hidden = false;
+          note.textContent = "";
+        }
+      } catch (e) {
+        out.hidden = true;
+        note.textContent = "Hyperliquid did not answer. Try again";
+      }
+      run.disabled = false;
+    });
+  }
+})();
+</script>
+</body>
+</html>

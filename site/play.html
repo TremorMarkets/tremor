@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Racecard · Tremor</title>
+<meta name="description" content="The racecard for the next race. 25 Hyperliquid markets race for one minute. Back runners before it starts. Of the runners that were backed, the biggest move against its usual move wins.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://tremor.markets/play">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tremor">
+<meta property="og:url" content="https://tremor.markets/play">
+<meta property="og:title" content="Racecard · Tremor">
+<meta property="og:description" content="25 Hyperliquid markets race for one minute. Back a runner before it starts.">
+<meta property="og:image" content="https://tremor.markets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@TremorMarkets">
+<meta name="twitter:title" content="Racecard · Tremor">
+<meta name="twitter:description" content="25 Hyperliquid markets race for one minute. Back a runner before it starts.">
+<meta name="twitter:image" content="https://tremor.markets/og.png">
+<meta name="theme-color" content="#03070d">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/system.css?v=50">
+<link rel="stylesheet" href="/play.css?v=50">
+</head>
+<body class="pl">
+<a class="skip" href="#card">Skip to the racecard</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Tremor home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 17a8.5 8.5 0 0 1 17 0"/><path d="M7.5 17a4.5 4.5 0 0 1 9 0"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg>
+      <span data-brand>Tremor</span>
+    </a>
+    <span class="chip" data-mode>Practice mode</span>
+    <div class="head-right">
+      <nav class="nav" aria-label="Main">
+        <a href="/play">Race</a>
+        <a href="/#results">Results</a>
+        <a href="/#scoring">Scoring</a>
+        <a href="/docs">Docs</a>
+      </nav>
+      <button class="btn primary" type="button" id="wallet" hidden>Connect<span class="from-720">&nbsp;wallet</span></button>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="menu" id="menu" aria-label="Menu" hidden>
+    <a href="/play">Race</a>
+    <a href="/#results">Results</a>
+    <a href="/#scoring">Scoring</a>
+    <a href="/docs">Docs</a>
+    <a href="/risk">Risk and terms</a>
+  </nav>
+</header>
+
+<main id="main" class="pl-main">
+  <h1 class="sr-only">Tremor racecard</h1>
+
+  <div class="pl-deck" id="deck">
+    <div class="pl-left" id="left">
+
+      <!-- the readout: the one thing that stays on a phone screen -->
+      <div class="pl-readout" id="readout">
+        <div class="pl-readout-in">
+          <p class="pl-clock"><span class="fig pl-time" id="clock">-:--</span> <span class="pl-clock-for"><span id="clockK">left in</span> <span class="fig" id="clockMin">--:--</span></span></p>
+          <p class="pl-lead"><span id="leadK">Reading the runner list</span> <span id="lead"><b id="leadCoin"></b> <span class="fig" id="leadVal"></span></span></p>
+        </div>
+        <div class="ticks run" aria-hidden="true"><i id="run"></i></div>
+      </div>
+
+      <!-- the sheet: the race being run, with finished races beside it on a wide screen -->
+      <figure class="sheet pl-sheet" id="sheetFig">
+        <canvas id="sheet"></canvas>
+        <figcaption class="pl-cap from-720">Dashed: not recorded by this browser. Marked: leading, or won. Brighter: your runners</figcaption>
+      </figure>
+
+      <div class="pl-under" id="under">
+        <p class="pl-call" id="call"></p>
+        <div class="pl-order-row">
+          <h2 class="pl-k" id="orderT">Running order</h2>
+          <p class="pl-order-line" id="orderLine" aria-hidden="true"></p>
+          <button class="pl-all" id="orderAll" type="button" aria-expanded="false" aria-controls="tower">All 25</button>
+        </div>
+      </div>
+      <ol class="pl-tower" id="tower" aria-labelledby="orderT"></ol>
+    </div>
+
+    <!-- the racecard for the race open for entries -->
+    <section class="pl-card" id="card" aria-labelledby="cardT">
+      <div class="pl-card-head">
+        <h2 class="pl-title" id="cardT">Racecard for <span class="fig" data-next>--:--</span></h2>
+        <p class="pl-off">Off in <span class="fig" id="offIn">-:--</span></p>
+      </div>
+      <p class="pl-pool" id="poolLine"><span data-practice>No pool in practice. You play alone, so a pick only counts if your runner is the top mover of all 25. Picks are scored and no money moves</span></p>
+
+      <section class="pl-slip is-empty" id="slip" aria-labelledby="slipT">
+        <div class="pl-slip-a">
+          <h3 class="pl-slip-t" id="slipT">Slip for the <span class="fig" data-next>--:--</span></h3>
+          <p class="pl-slip-hint" id="slipHint">Tap a runner to back it</p>
+          <ul class="pl-picks" id="picks" aria-label="Picked runners" hidden></ul>
+          <p class="pl-slip-sum" id="slipSum" hidden><span id="slipN"></span><span data-real hidden>, total <b id="slipTotal">-</b></span></p>
+        </div>
+        <div class="pl-slip-b">
+          <div class="pl-stake" data-real hidden>
+            <label class="sr-only" for="stake">Stake on each runner, in <span data-sym>HYPE</span></label>
+            <div class="pl-field">
+              <span class="pl-field-k" aria-hidden="true"><span class="from-720">Stake on </span>each</span>
+              <input class="fig" id="stake" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.01" aria-describedby="slipNote">
+              <span class="pl-sym" data-sym aria-hidden="true">HYPE</span>
+            </div>
+            <div class="seg" role="group" aria-label="Quick amounts">
+              <button type="button" data-stake="0.01" aria-pressed="true"><span class="fig">0.01</span></button>
+              <button type="button" data-stake="0.1" aria-pressed="false"><span class="fig">0.1</span></button>
+              <button type="button" data-stake="1" aria-pressed="false"><span class="fig">1</span></button>
+            </div>
+          </div>
+          <button class="btn ghost pl-clear" id="clear" type="button" disabled>Clear</button>
+          <button class="btn primary pl-go" id="go" type="button" disabled>Pick a runner first</button>
+        </div>
+        <div class="pl-says">
+          <p class="pl-status" id="status" role="status" aria-live="polite"></p>
+          <p class="pl-slip-note" id="slipNote"></p>
+        </div>
+      </section>
+
+      <div class="pl-fail" id="cardFail" hidden>
+        <p class="pl-fail-title">The runner list did not load</p>
+        <p class="note">The racecard needs today's 25 markets and their usual moves. Check your connection and try again</p>
+        <button class="btn ghost" type="button" id="retry">Retry</button>
+      </div>
+
+      <div class="pl-tote" id="tote" role="group" aria-labelledby="cardT">
+        <div class="pl-col" id="colA">
+          <div class="pl-heads" aria-hidden="true"><span>No</span><span>Runner</span><span>Now</span><span>Form</span><span>Pool</span><span>Pays</span></div>
+        </div>
+        <div class="pl-col" id="colB">
+          <div class="pl-heads pl-heads-b" aria-hidden="true"><span>No</span><span>Runner</span><span>Now</span><span>Form</span><span>Pool</span><span>Pays</span></div>
+        </div>
+      </div>
+      <p class="pl-key">How a win pays: the winner's backers take from each other runner at most what is staked on theirs, less the fee, and the rest of a losing stake goes back. <a href="/#stakes">See an example</a></p>
+      <p class="pl-key">Now is the runner's reading in the race being run: its move divided by its usual one minute move. Form is its place in each of the last ten races, oldest at the left: a taller stick is a better place, a marked stick won<span data-real hidden>. Favourite is the runner with most of the pool on it, long shot the backed runner with least. A dash means nobody has backed the runner yet. Entries close 5 seconds before the off</span></p>
+    </section>
+
+    <!-- collected by the page script into the left column on a wide screen -->
+    <div class="pl-acct" id="acct">
+      <div class="pl-win" id="win" hidden><p id="winText"></p><button class="btn ghost sm" id="winCard" type="button">Save card</button></div>
+      <div class="pl-money" data-real hidden>
+        <dl class="pl-facts">
+          <div id="jackpotRow" hidden><dt>Jackpot</dt><dd id="jackpot">-</dd></div>
+          <div id="burnRow" hidden><dt>Burn fund</dt><dd id="burn">-</dd></div>
+          <div><dt>To collect</dt><dd id="owed">-</dd></div>
+        </dl>
+        <div class="pl-inplay" id="inplay" hidden></div>
+        <button class="btn ghost" id="collect" type="button" disabled>Connect a wallet to collect</button>
+      </div>
+      <p class="pl-record" data-practice><span id="record"></span></p>
+    </div>
+  </div>
+
+  <!-- finished races -->
+  <section class="sec pl-results" id="log" aria-labelledby="logTitle">
+    <div class="wrap">
+      <div class="ticks" aria-hidden="true"></div>
+      <div class="pl-res-head">
+        <h2 class="pl-title" id="logTitle">Results</h2>
+        <p class="note" id="logNote"><span data-practice>Finished races, newest first, scored in this browser from Hyperliquid's one minute candles. In practice the winner is the top mover of all 25</span><span data-real hidden>Finished races that had a stake, newest first, as the contract settled them. The winner is the best placed runner that somebody backed</span></p>
+      </div>
+      <p class="pl-check" id="logCheck" hidden></p>
+      <div class="table-wrap">
+        <table class="table pl-table" id="logTable">
+          <caption class="sr-only">Finished races, newest first</caption>
+          <thead>
+            <tr>
+              <th scope="col">Race</th>
+              <th scope="col">Winner</th>
+              <th scope="col" class="num">Move</th>
+              <th scope="col" class="num">Usual move</th>
+              <th scope="col" class="num">Reading</th>
+              <th scope="col" id="finHead">Second and third</th>
+              <th scope="col" class="pl-th-field">All 25, card order</th>
+              <th scope="col" class="num" data-real hidden>Pool</th>
+              <th scope="col" data-real hidden>Recomputed</th>
+              <th scope="col" class="num">You</th>
+            </tr>
+          </thead>
+          <tbody id="logBody"><tr class="pl-wait"><td colspan="10">Reading the last races</td></tr></tbody>
+        </table>
+      </div>
+      <p class="pl-log-empty" id="logEmpty" hidden></p>
+      <p class="pl-more"><a class="link-arrow" href="/docs#fees">Rules and fees</a><a class="link-arrow" href="/risk">Risk and terms</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="ticks" aria-hidden="true"></div>
+    <div class="foot-in">
+      <div class="foot-about">
+        <a class="brand" href="/" aria-label="Tremor home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 17a8.5 8.5 0 0 1 17 0"/><path d="M7.5 17a4.5 4.5 0 0 1 9 0"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg>
+          <span data-brand>Tremor</span>
+        </a>
+        <p>A one minute pool game on 25 Hyperliquid markets, built for Elysium</p>
+      </div>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="/play">Racecard</a>
+        <a href="/#results">Results</a>
+        <a href="/#scoring">Scoring</a>
+        <a href="/docs">Docs</a>
+        <a href="/risk">Risk and terms</a>
+        <a href="/docs#changelog">Changelog</a>
+        <a href="https://elysium.kinetiq.xyz" target="_blank" rel="noopener">Elysium</a>
+        <a href="https://hyperliquid.xyz" target="_blank" rel="noopener">Hyperliquid</a>
+        <a href="https://x.com/TremorMarkets" target="_blank" rel="noopener">X</a>
+      </nav>
+    </div>
+    <div class="foot-base">
+      <span data-foot-status>Practice mode, no money accepted</span>
+      <span>You can lose everything you put on a runner. Not affiliated with Elysium, Kinetiq or Hyperliquid</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/config.js?v=50"></script>
+<script src="/shell.js?v=50"></script>
+<script src="/core.js?v=50"></script>
+<script src="/sheet.js?v=50"></script>
+<script src="/play.js?v=50"></script>
+</body>
+</html>

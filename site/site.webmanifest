@@ -1,0 +1,13 @@
+{
+  "name": "Tremor",
+  "short_name": "Tremor",
+  "description": "A one minute pool game on 25 Hyperliquid markets, built for Elysium",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#03070d",
+  "background_color": "#03070d",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

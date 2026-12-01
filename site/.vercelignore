@@ -1,0 +1,10 @@
+_*.html
+app.js
+styles.css
+og.html
+
+_v3
+_v3/**
+# served by api/race-page.js (it adds the per race preview tags), so the static copy is not published
+race.html
+node_modules

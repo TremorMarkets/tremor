@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found · Tremor</title>
+<meta name="description" content="Nothing was recorded at this address">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#03070d">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/system.css?v=50">
+<style>
+  /* Page not found. The sheet with nothing on it: every pen still on the zero line. Class prefix: nf- */
+  .nf { padding: 20px 0 var(--sec); }
+  .nf .lede { margin-top: 16px; }
+  .nf-act { margin-top: 20px; display: grid; gap: 4px; }
+  .nf-act .link { justify-content: center; }
+  .nf-sheet { margin-top: 28px; }
+  .nf-plate { position: relative; height: 200px; background: var(--panel); border-top: 1px solid var(--hair-2); border-bottom: 1px solid var(--hair-2); overflow: hidden; }
+  .nf-plate .ticks { position: absolute; left: 0; right: 0; top: 0; border-top: 0; }
+  /* the scale lines of the sheet, with the zero line one weight up */
+  .nf-plate i { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--hair-2); }
+  .nf-plate i:nth-of-type(1) { top: 25%; }
+  .nf-plate i:nth-of-type(2) { top: 75%; }
+  .nf-plate i.nf-zero { top: 50%; border-top: 1px solid rgba(160, 220, 240, 0.34); }
+  /* the trace: flat, and the carriage that would be writing it */
+  .nf-trace { position: absolute; left: 0; right: 22%; top: 50%; height: 2px; margin-top: -1px; background: var(--text); }
+  .nf-trace::after { content: ""; position: absolute; right: -4px; top: -3px; width: 8px; height: 8px; background: var(--text); }
+  .nf-now { position: absolute; top: 0; bottom: 0; right: 22%; border-left: 1px solid var(--hair-2); }
+  .nf-zero-l { position: absolute; left: max(var(--gutter), calc((100% - var(--max)) / 2)); top: 50%; margin-top: 6px; font: 400 13px/1 var(--mono); color: var(--text-2); }
+  .nf-path { overflow-wrap: anywhere; }
+  @media (min-width: 720px) {
+    .nf { padding-top: 40px; }
+    .nf-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 350px); column-gap: 40px; align-items: start; }
+    .nf-head > div { padding-top: 12px; }
+    .nf .lede { margin-top: 0; }
+    .nf-act { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; }
+    .nf-sheet { margin-top: 44px; }
+    .nf-plate { height: clamp(260px, 36vh, 360px); }
+    /* system.css gives the footer text column no width between 720 and about 900 px. Remove once it is corrected there. */
+    .site-foot .foot-in { grid-template-columns: minmax(240px, 1fr) minmax(0, auto); }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Tremor home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 17a8.5 8.5 0 0 1 17 0"/><path d="M7.5 17a4.5 4.5 0 0 1 9 0"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg>
+      <span data-brand>Tremor</span>
+    </a>
+    <span class="chip" data-mode>Practice mode</span>
+    <div class="head-right">
+      <nav class="nav" aria-label="Main">
+        <a href="/play">Race</a>
+        <a href="/#results">Results</a>
+        <a href="/#scoring">Scoring</a>
+        <a href="/docs">Docs</a>
+      </nav>
+      <a class="btn primary" href="/play">Racecard</a>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="menu" id="menu" aria-label="Menu" hidden>
+    <a href="/play">Race</a>
+    <a href="/#results">Results</a>
+    <a href="/#scoring">Scoring</a>
+    <a href="/docs">Docs</a>
+    <a href="/risk">Risk and terms</a>
+  </nav>
+</header>
+
+<main id="main" class="nf">
+  <div class="wrap nf-head">
+    <h1 class="h-display">Nothing was recorded at this address</h1>
+    <div>
+      <p class="lede">The page you asked for does not exist, or it has moved. The race is still running.</p>
+      <div class="nf-act">
+        <a class="btn primary lg" href="/">Go to the start</a>
+        <a class="link" href="/docs">Read the docs</a>
+      </div>
+    </div>
+  </div>
+  <figure class="sheet nf-sheet">
+    <div class="nf-plate" aria-hidden="true">
+      <div class="ticks"></div>
+      <i></i><i></i><i class="nf-zero"></i>
+      <span class="nf-now"></span>
+      <span class="nf-trace"></span>
+      <span class="nf-zero-l">0</span>
+    </div>
+    <figcaption class="wrap"><p class="sheet-cap">A flat line is a sheet with nothing on it. <span id="nf-asked" hidden>You asked for <span class="nf-path" id="nf-path"></span></span></p></figcaption>
+  </figure>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="ticks" aria-hidden="true"></div>
+    <div class="foot-in">
+      <div class="foot-about">
+        <a class="brand" href="/" aria-label="Tremor home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 17a8.5 8.5 0 0 1 17 0"/><path d="M7.5 17a4.5 4.5 0 0 1 9 0"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg>
+          <span data-brand>Tremor</span>
+        </a>
+        <p>A one minute pool game on 25 Hyperliquid markets, built for Elysium</p>
+      </div>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="/play">Racecard</a>
+        <a href="/#results">Results</a>
+        <a href="/#scoring">Scoring</a>
+        <a href="/docs">Docs</a>
+        <a href="/risk">Risk and terms</a>
+        <a href="/docs#changelog">Changelog</a>
+        <a href="https://elysium.kinetiq.xyz" target="_blank" rel="noopener">Elysium</a>
+        <a href="https://hyperliquid.xyz" target="_blank" rel="noopener">Hyperliquid</a>
+        <a href="https://x.com/TremorMarkets" target="_blank" rel="noopener">X</a>
+      </nav>
+    </div>
+    <div class="foot-base">
+      <span data-foot-status>Practice mode, no money accepted</span>
+      <span>You can lose everything you put on a runner. Not affiliated with Elysium, Kinetiq or Hyperliquid</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/config.js?v=50"></script>
+<script src="/shell.js?v=50"></script>
+<script>
+(() => {
+  // Say which address was asked for. Text only, and cut short: it comes from the address bar.
+  const path = location.pathname || "";
+  if (path.length < 2) return;
+  document.getElementById("nf-path").textContent = path.length > 80 ? path.slice(0, 80) + "..." : path;
+  document.getElementById("nf-asked").hidden = false;
+})();
+</script>
+</body>
+</html>

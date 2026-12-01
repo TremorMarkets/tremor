@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tremor: back the biggest tremor of the next minute</title>
+<meta name="description" content="A one minute pool game built for Elysium. 25 Hyperliquid markets race, each handicapped by its usual move, and of the runners that were backed, the biggest move for its size wins. Practice mode, no money.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://tremor.markets/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tremor">
+<meta property="og:url" content="https://tremor.markets/">
+<meta property="og:title" content="Tremor: back the biggest tremor of the next minute">
+<meta property="og:description" content="A one minute pool game built for Elysium. 25 Hyperliquid markets race, each handicapped by its usual move, and of the runners that were backed, the biggest move for its size wins. Practice mode, no money.">
+<meta property="og:image" content="https://tremor.markets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@TremorMarkets">
+<meta name="twitter:title" content="Tremor: back the biggest tremor of the next minute">
+<meta name="twitter:description" content="A one minute pool game built for Elysium. 25 Hyperliquid markets race, each handicapped by its usual move, and of the runners that were backed, the biggest move for its size wins. Practice mode, no money.">
+<meta name="twitter:image" content="https://tremor.markets/og.png">
+<meta name="theme-color" content="#03070d">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/system.css?v=50">
+<link rel="stylesheet" href="/home.css?v=50">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Tremor home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 17a8.5 8.5 0 0 1 17 0"/><path d="M7.5 17a4.5 4.5 0 0 1 9 0"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg>
+      <span data-brand>Tremor</span>
+    </a>
+    <span class="chip" data-mode>Practice mode</span>
+    <div class="head-right">
+      <nav class="nav" aria-label="Main">
+        <a href="/play">Race</a>
+        <a href="/#results">Results</a>
+        <a href="/#scoring">Scoring</a>
+        <a href="/docs">Docs</a>
+      </nav>
+      <a class="btn primary" href="/play">Racecard</a>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="menu" id="menu" aria-label="Menu" hidden>
+    <a href="/play">Race</a>
+    <a href="/#results">Results</a>
+    <a href="/#scoring">Scoring</a>
+    <a href="/docs">Docs</a>
+    <a href="/risk">Risk and terms</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- 1. First screen: the headline, one sentence, the sheet -->
+  <section class="h-hero" aria-labelledby="h-title">
+    <div class="wrap h-head">
+      <h1 class="h-display" id="h-title"><span>Back the biggest tremor</span> <span>of the next minute</span></h1>
+      <div class="h-side">
+        <p class="lede">25 Hyperliquid markets race each minute, handicapped by their usual move. Back a runner before the start. It is a pool: of those backed, the furthest from level wins</p>
+        <div class="h-act">
+          <a class="btn primary lg" href="/play" data-live="Back a runner">Open the racecard</a>
+          <a class="link from-720" href="#scoring">How a race is scored</a>
+        </div>
+        <p class="note h-mode" data-live="Live on Elysium with real HYPE. You can lose everything you put on a runner" data-test="A rehearsal with test HYPE, which has no value">Practice mode on live Hyperliquid prices. Built for Elysium. No wallet, no money</p>
+      </div>
+    </div>
+
+    <figure class="sheet">
+      <div class="wrap">
+        <div class="sheet-read">
+          <span><b class="fig" id="r-min" data-racing>--:--</b> UTC <span class="fig" id="r-left"></span> <span id="r-left-w"></span></span>
+          <span><span id="r-label"></span> <span id="r-lead"><b id="r-coin"></b> <span class="fig" id="r-val"></span></span></span>
+        </div>
+        <p class="h-call" id="r-call" aria-live="polite"></p>
+        <div class="ticks run" aria-hidden="true"><i id="r-run"></i></div>
+      </div>
+      <div class="h-canvas">
+        <canvas id="record"></canvas>
+        <div class="h-sheet-msg" id="h-sheet-msg" hidden>
+          <p>The runner list did not load</p>
+          <button class="btn ghost sm" type="button" data-retry>Retry</button>
+        </div>
+      </div>
+      <figcaption class="wrap"><p class="sheet-cap" data-live="A straight line is a finished race, drawn from its open to its close. A line that wiggles was recorded in this browser, twice a second. A dashed line joins two points this browser did not watch between. The marked line is the winner the contract settled. The scale is multiples of each market's usual one minute move">A straight line is a finished race, drawn from its open to its close. A line that wiggles was recorded in this browser, twice a second. A dashed line joins two points this browser did not watch between. The marked line won. The scale is multiples of each market's usual one minute move</p></figcaption>
+    </figure>
+  </section>
+
+  <!-- Live figures: shown only when a contract is configured, read from Tremor.state.stats -->
+  <section class="sec h-live" id="live" aria-labelledby="lv-t" hidden>
+    <div class="wrap">
+      <h2 class="sr-only" id="lv-t">The game in figures</h2>
+      <dl class="h-live-grid">
+        <div><dt>Staked in the last 24 hours</dt><dd id="lv-staked">-</dd></div>
+        <div><dt>Races with a stake, last 24 hours</dt><dd id="lv-races">-</dd><dd class="h-live-s" id="lv-races-s"></dd></div>
+        <div><dt>Fees taken, last 24 hours</dt><dd id="lv-fees">-</dd></div>
+        <div><dt>In the burn fund</dt><dd id="lv-burn">-</dd><dd class="h-live-s"><a class="link-arrow" id="lv-burn-link" href="#burn">About the burn fund</a></dd></div>
+      </dl>
+      <p class="h-live-keeper" id="lv-keeper">Last result posted: -</p>
+    </div>
+  </section>
+
+  <!-- 2. How a race is scored -->
+  <section class="sec light" id="scoring" aria-labelledby="sc-t">
+    <div class="wrap">
+      <div class="ticks" aria-hidden="true"></div>
+      <div class="cols">
+        <div class="a5 h-copy h-stick">
+          <h2 class="h-section" id="sc-t">How a race is scored</h2>
+          <p class="body">Every round takes two minutes: one to back, one to race. A new round opens every minute, so the next one is never far away</p>
+        </div>
+        <div class="a7">
+          <ol class="h-steps">
+            <li>
+              <h3 class="h-sub">Back runners while the minute is open</h3>
+              <p class="h-when"><span class="fig" id="st-a">--:--:--</span> to <span class="fig" id="st-b">--:--:--</span></p>
+              <p class="h-step">Choose one or more of the 25 markets. Entries close 5 seconds before that minute ends, before the race starts, so nobody can enter on a move that has already happened</p>
+            </li>
+            <li>
+              <h3 class="h-sub">The next minute is the race</h3>
+              <p class="h-when"><span class="fig" id="st-c">--:--:--</span> to <span class="fig" id="st-d">--:--:--</span></p>
+              <p class="h-step">Each runner is read off its own Hyperliquid one minute candle, open to close, up or down. The move is divided by that market's usual move. That is its reading</p>
+            </li>
+            <li>
+              <h3 class="h-sub">The best backed runner wins</h3>
+              <p class="h-when">From <span class="fig" id="st-e">--:--:--</span></p>
+              <div class="h-step">
+                <p>The winner is the best scoring runner that somebody backed. If the market that moved most had nobody on it, the best one that was backed wins. Its backers keep their stake and take from every other runner an amount equal to the stake on theirs, or all of it if that runner holds less. A <span data-t="fee">10%</span> fee comes out of what they take, and whatever was not taken goes back</p>
+                <p>Only a backed runner can win. So two players on two different runners is close to an even money bet, and a stake can take <span data-t="winmult">24</span> times itself only when every other runner holds at least as much</p>
+                <p data-live-hide>In practice mode you play alone, so a pick only counts if your runner is the top mover of all 25. With real players it only has to beat the other runners that were backed, which is easier</p>
+              </div>
+            </li>
+          </ol>
+          <p class="note h-after">The times are the round that is open now, in UTC</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. The handicap: worked on the last race, then the replay -->
+  <section class="sec light" id="handicap" aria-labelledby="hc-t">
+    <div class="wrap">
+      <div class="ticks" aria-hidden="true"></div>
+      <div class="cols">
+        <div class="a5 h-copy h-hc-a">
+          <h2 class="h-section" id="hc-t">A quiet market and a wild one start level</h2>
+          <p class="body">A small coin moves more in a quiet minute than Bitcoin does in a busy one. Scored on raw percentage, the same coin would win most races. So each move is divided by the market's usual move: an average of its one minute moves that leans on the last hour, refreshed every five minutes</p>
+          <p class="body">A reading of <b class="fig">1.00&times;</b> is that market's average minute. Up and down both count</p>
+        </div>
+        <div class="a7 h-hc-b">
+          <p class="note h-before" id="eq-cap">The last finished race, worked for the quietest and the wildest runner on today's card</p>
+          <div class="table-wrap">
+            <table class="table h-eq" id="h-eq">
+              <caption class="sr-only">The handicap worked on the last finished race: move divided by usual move gives the reading</caption>
+              <thead><tr><th scope="col">Runner</th><th scope="col" class="num">Moved</th><th aria-hidden="true"></th><th scope="col" class="num">Its usual</th><th aria-hidden="true"></th><th scope="col" class="num">Reading</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><b data-eq="n0">-</b> <span>quietest</span></th><td class="num" data-eq="m0">-</td><td class="h-op" aria-hidden="true">&divide;</td><td class="num" data-eq="u0">-</td><td class="h-op" aria-hidden="true">=</td><td class="num h-big" data-eq="r0">-</td></tr>
+                <tr><th scope="row"><b data-eq="n1">-</b> <span>wildest</span></th><td class="num" data-eq="m1">-</td><td class="h-op" aria-hidden="true">&divide;</td><td class="num" data-eq="u1">-</td><td class="h-op" aria-hidden="true">=</td><td class="num h-big" data-eq="r1">-</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="h-pairs">
+            <div>
+              <h3 class="h-bars-t">Distance moved, in percent</h3>
+              <table class="h-bars h-bars-2" id="h-pair-raw"><caption class="sr-only">Distance moved in the last finished race, in percent</caption><colgroup><col class="h-c1"><col><col class="h-c3"></colgroup><tbody></tbody></table>
+            </div>
+            <div>
+              <h3 class="h-bars-t">The same race, as readings</h3>
+              <table class="h-bars h-bars-2" id="h-pair-rel"><caption class="sr-only">The same race as readings, in multiples of each market's usual move</caption><colgroup><col class="h-c1"><col><col class="h-c3"></colgroup><tbody></tbody></table>
+            </div>
+          </div>
+        </div>
+
+        <div class="a5 h-card" id="h-usual" hidden>
+          <p class="note h-before">The usual one minute move of the runners on today's card, on one scale</p>
+          <div class="h-card-2">
+            <div>
+              <h3 class="h-bars-t">Quietest five</h3>
+              <table class="h-bars" id="h-card-lo"><caption class="sr-only">The five runners with the smallest usual one minute move on today's card</caption><colgroup><col class="h-c1"><col><col class="h-c3"></colgroup><tbody></tbody></table>
+            </div>
+            <div>
+              <h3 class="h-bars-t">Wildest five</h3>
+              <table class="h-bars" id="h-card-hi"><caption class="sr-only">The five runners with the largest usual one minute move on today's card</caption><colgroup><col class="h-c1"><col><col class="h-c3"></colgroup><tbody></tbody></table>
+            </div>
+          </div>
+        </div>
+
+        <div class="a12 h-replay">
+          <h3 class="h-sub">Six hours of minutes, scored both ways</h3>
+          <div class="h-charts">
+            <figure class="h-chart">
+              <figcaption><b>Raw percentage move</b><span><span class="fig">361</span> minutes. <span class="fig">15</span> of <span class="fig">25</span> markets ever won</span></figcaption>
+              <table class="h-bars" id="h-bars-raw"><caption class="sr-only">Raw percentage move: share of 361 minutes in which each market came top of all 25</caption><colgroup><col class="h-c1"><col><col class="h-c3"></colgroup><tbody></tbody></table>
+              <button class="btn ghost sm h-more" type="button" aria-expanded="false" aria-controls="h-bars-raw">Show all 25 markets</button>
+            </figure>
+            <figure class="h-chart">
+              <figcaption><b>Move divided by usual, the rule we use</b><span><span class="fig">360</span> minutes. <span class="fig">25</span> of <span class="fig">25</span> markets won</span></figcaption>
+              <table class="h-bars" id="h-bars-hc"><caption class="sr-only">Move divided by usual move: share of 360 minutes in which each market came top of all 25</caption><colgroup><col class="h-c1"><col><col class="h-c3"></colgroup><tbody></tbody></table>
+              <button class="btn ghost sm h-more" type="button" aria-expanded="false" aria-controls="h-bars-hc">Show all 25 markets</button>
+            </figure>
+          </div>
+          <p class="note h-cap">Share of minutes in which each market came top of all 25, both charts on one scale. Replay of the 6 hours of one minute Hyperliquid candles ending about 21:10 UTC on 30 Nov 2026, top 25 perp markets by 24 hour volume. XTEN, the most volatile, is drawn heavier. This is one six hour sample: it shows the handicap spreads the wins, not that the odds are equal. They are not. The most volatile market still won about one minute in five. In a longer sample of 3,536 minutes, two markets each came top in about 11% of minutes and one major market in under 1%, where even would be 4%. With players only a runner that somebody backed can win, so real results also depend on what people back</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Where the stakes go -->
+  <section class="sec light" id="stakes" aria-labelledby="st-t">
+    <div class="wrap">
+      <div class="ticks" aria-hidden="true"></div>
+      <div class="cols">
+        <div class="a5 h-copy h-stick">
+          <h2 class="h-section" id="st-t">The winners take from the losers, less <span data-t="fee">10%</span></h2>
+          <p class="body">This is how the contract is built. If a runner wins, its backers keep their own stake and take from every other runner an amount equal to the stake on theirs, or all of it if that runner holds less. The fee comes out of what they take. Whatever a losing runner holds beyond that goes back to its backers</p>
+          <p class="body">An example at the <span data-t="fee">10%</span> fee. One player puts 1 <span data-sym>HYPE</span> on TRUMP. Two players put 1 each on HYPE</p>
+          <div class="table-wrap">
+            <table class="table h-ex">
+              <thead><tr><th scope="col">If this runner wins</th><th scope="col" class="num">TRUMP's backer gets</th><th scope="col" class="num">Each HYPE backer gets</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">TRUMP</th><td class="num fig">1.90</td><td class="num fig">0.50</td></tr>
+                <tr><th scope="row">HYPE</th><td class="num fig">0.00</td><td class="num fig">1.45</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="body">TRUMP's backer staked 1, so the most they can win is 1. HYPE had 2 on it, so the second 1 goes back to its backers even when they lose</p>
+          <p class="body">So you can never win more from a runner than is staked on yours, and a big stake against small ones mostly comes back unplayed<span data-live-hide>. Nothing is deployed for the public yet, and in practice mode no stakes are taken</span></p>
+        </div>
+        <div class="a7">
+          <p class="note h-before">Where every 100 <span data-sym>HYPE</span> the winners take from the other runners goes in a settled race</p>
+          <ol class="h-flow" id="h-flow">
+
+          </ol>
+          <p class="h-flow-back" id="h-flow-back">Stakes that nobody could match are not in this picture. They go back to the players who staked them, with no fee. Nothing goes to the project or a jackpot</p>
+          <p class="note h-after" id="h-flow-cap">Terms as built in the contract. Nothing is deployed for the public yet</p>
+
+          <dl class="ruled h-terms">
+            <div><dt>Fee</dt><dd><span data-t="fee">10%</span> of what the winning runner's backers take from the other runners. A stake that goes back to its backers pays no fee, and a winner's own stake is never charged. The code caps the fee at 15%</dd></div>
+            <div><dt>The most a stake can win</dt><dd><span data-t="winmult">24</span> times itself: one stake from each of the other <span data-t="others">24</span> runners, when each of them holds at least as much. After the <span data-t="fee">10%</span> fee, 1 <span data-sym>HYPE</span> on the winner returns <span data-t="winmax">22.6</span> at most, itself included</dd></div>
+            <div><dt>Backing several runners</dt><dd>Your winning runner takes from your own other runners too, and the fee is charged on that, once a second wallet is in the race. So covering more runners costs a fee on your own money</dd></div>
+            <div><dt>Jackpot</dt><dd><span data-jack="on" hidden><span data-t="share">20%</span> of each fee feeds it. About one settled race in <span data-t="odds">1,000</span> is a jackpot race, decided by a hash of that race's posted prices. Its winners are also paid from it, up to <span data-t="mult">200</span> times that race's fee, which is <span data-t="jmax">20</span> times what they took at a <span data-t="fee">10%</span> fee, limited by what the jackpot holds. It needs at least two players and a fee</span><span data-jack="fed" hidden><span data-t="share">20%</span> of each fee is set aside in it, and no race pays from it at these terms</span><span data-jack="off">Switched off at launch: no part of the fee feeds it and no race pays from it. The contract contains the feature, and the owner can switch it on later for races that have no entry yet</span></dd></div>
+            <div><dt>Stakes returned</dt><dd>If only one wallet entered, if no backed runner moved at all, or if the race is cancelled, every stake goes back in full and no fee is taken. In a settled race, the part of a stake that nobody could match goes back too</dd></div>
+            <div><dt>Keeper offline</dt><dd>The keeper can cancel a race it has not settled, and every stake comes back. If the keeper never returns, anyone can cancel an unsettled race after one hour</dd></div>
+            <div><dt>Cap and minimum stake</dt><dd>There is no cap on a race's pool today. The owner can set one at once, and while one is set an entry that would take the pool over it is refused. The minimum stake is <span data-t="min">0.001 HYPE</span> a runner</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. The burn fund and the token -->
+  <section class="sec light" id="burn" aria-labelledby="bf-t">
+    <div class="wrap">
+      <div class="ticks" aria-hidden="true"></div>
+      <div class="cols">
+        <div class="a5 h-copy">
+          <h2 class="h-section" id="bf-t">The burn fund and the token</h2>
+          <p class="body"><span data-token-hide>There is no token yet, and no token reward for playing.</span><span data-token hidden>The token is <b data-token-sym></b> on Elysium, at <code class="fig" data-token-addr></code>. There is no token reward for playing.</span> The whole fee is paid to a separate public contract, the burn fund. Nothing goes to the project</p>
+          <p class="body">What it sets aside can only leave in two ways: by buying the token the owner names and sending it to a dead address, or, if no token is named within 90 days of deployment, by going into the game's jackpot</p>
+          <p class="body">The owner names the token and the contract that buys it. So this rests on trust: through that route, or by trading around its own buys, the owner could take it</p>
+          <a class="link-arrow" href="/docs#token">The burn fund in the docs</a>
+        </div>
+        <dl class="a7 ruled h-facts" aria-label="The burn fund in figures">
+          <div><dt>In the burn fund</dt><dd><span class="h-v" id="b-reserve">Not public yet</span><span class="h-s" id="b-reserve-s">Anyone can read it on chain once the public contract is deployed</span></dd></div>
+          <div><dt>Paid into it</dt><dd><span class="h-v fig" data-t="burn">10%</span><span class="h-s">of what the winners take in each settled race</span></dd></div>
+          <div><dt>Token</dt><dd><span class="h-v" id="b-token">None yet</span><span class="h-s" id="b-token-s">Until there is one the burn fund simply builds up</span></dd></div>
+          <div><dt>First buy</dt><dd><span class="h-v">Two days</span><span class="h-s">after the token is named, not before</span></dd></div>
+          <div><dt>No token in 90 days</dt><dd><span class="h-v">Into the jackpot</span><span class="h-s">which is switched off at launch, so it would stay there until the owner switches it on. The 90 days run from deployment</span></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Recent results -->
+  <section class="sec" id="results" aria-labelledby="rc-t">
+    <div class="wrap">
+      <div class="ticks" aria-hidden="true"></div>
+      <div class="cols">
+        <div class="a7">
+          <h2 class="h-section" id="rc-t">Recent results</h2>
+        </div>
+        <p class="a5 end body" id="rc-lede">Newest first, scored in this browser from Hyperliquid's public one minute candles. Each row is the top mover of all 25 runners, then the next two home</p>
+        <div class="a12">
+          <div class="table-wrap">
+            <table class="table h-res" id="h-res">
+              <caption class="sr-only" id="rc-cap">The last finished races, newest first, with the finish order</caption>
+              <thead id="h-res-head">
+                <tr><th scope="col">Race</th><th scope="col">Winner</th><th scope="col" class="num">Reading</th><th scope="col" class="num">Won by</th><th scope="col" class="from-720 h-gap">Second</th><th scope="col" class="from-720">Third</th><th scope="col" class="from-720 h-fin-h">All 25 at the close, level to the winner</th></tr>
+              </thead>
+              <tbody id="h-res-body">
+                <tr class="h-msg"><td colspan="7">Reading the last races from Hyperliquid</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note h-after" id="rc-note">A reading is the move divided by that market's usual move. Won by is the gap to the runner behind, in the same unit</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Check any result yourself -->
+  <section class="sec" id="check" aria-labelledby="ck-t">
+    <div class="wrap">
+      <div class="ticks" aria-hidden="true"></div>
+      <div class="cols">
+        <div class="a5 h-copy">
+          <h2 class="h-section" id="ck-t">Check any result yourself</h2>
+          <p class="body" data-live="A result is one division on a public Hyperliquid candle. This browser asked Hyperliquid for that candle and did the sum again, for the last settled race">A result is one division on a public Hyperliquid candle. This browser asked for that candle and did the sum, for the last finished race</p>
+          <a class="link-arrow" href="/docs#keeper">How to check a usual move</a>
+        </div>
+        <div class="a7">
+          <dl class="ruled h-check" id="h-check">
+            <div><dt>Race</dt><dd><span class="fig" data-c="race">-</span></dd></div>
+            <div><dt>Winner</dt><dd><b data-c="coin">-</b></dd></div>
+            <div><dt>Open</dt><dd><span class="fig" data-c="open">-</span></dd></div>
+            <div><dt>Close</dt><dd><span class="fig" data-c="close">-</span></dd></div>
+            <div><dt>Move</dt><dd><span class="fig" data-c="move">-</span></dd></div>
+            <div><dt>Its usual move</dt><dd><span class="fig" data-c="usual">-</span></dd></div>
+            <div class="h-total"><dt>Reading</dt><dd><span class="fig" data-c="reading">-</span></dd></div>
+            <div><dt id="ck-extra-l">Runner up</dt><dd data-c="extra">-</dd></div>
+          </dl>
+          <p class="note h-after" id="ck-note" hidden></p>
+          <div class="h-req">
+            <p class="note" id="ck-req-l">The one request that returns this candle</p>
+            <p class="h-req-line">POST https://api.hyperliquid.xyz/info with Content-Type: application/json</p>
+            <p class="h-req-body" id="ck-body">Waiting for a finished race</p>
+            <p class="h-req-line">In the reply, o is the open and c is the close. Reading = (close &minus; open) &divide; open &divide; usual move</p>
+            <button class="btn ghost sm" type="button" id="ck-copy" hidden>Copy as a curl command</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. What you are trusting -->
+  <section class="sec light" id="trust" aria-labelledby="tr-t">
+    <div class="wrap">
+      <div class="ticks" aria-hidden="true"></div>
+      <div class="cols">
+        <div class="a5 h-copy h-stick">
+          <h2 class="h-section" id="tr-t">What you are trusting</h2>
+          <p class="body">Six things a player should know before money is ever on a runner. The game contract is <span id="h-contract">not deployed for the public yet</span></p>
+        </div>
+        <dl class="a7 ruled h-trust">
+          <div>
+            <dt>The keeper posts the prices</dt>
+            <dd><p>The keeper posts the Hyperliquid prices that decide every race and can cancel any race after seeing the result. So a dishonest keeper with a stake of its own could pick winners and void its losses<span data-jack="on" hidden>. The prices it posts also decide whether a race is a jackpot race</span>. Anyone can check any race against Hyperliquid</p><a class="link-arrow" href="/docs#keeper">Prices and the keeper</a></dd>
+          </div>
+          <div>
+            <dt>The owner sets the terms</dt>
+            <dd><p>The owner can pause entries, change the minimum stake and the cap on the pool at once, set the fee up to 15% for races not yet entered, send future fees anywhere, and replace the keeper after a day of notice. It has no function that moves stakes</p><a class="link-arrow" href="/docs#contract">The contracts</a></dd>
+          </div>
+          <div>
+            <dt>The burn fund rests on the owner</dt>
+            <dd><p>The owner names the token and the contract that buys it, and through that route, or by trading around its own buys, the owner can take what the burn fund holds. The operator, the keeper's key at launch, chooses when and how much the fund buys and can push each buy down to the owner's floor price</p><a class="link-arrow" href="/docs#token">The burn fund</a></dd>
+          </div>
+          <div>
+            <dt>The sequencer orders the entries</dt>
+            <dd><p>Elysium's sequencer orders transactions and stamps block times. It can delay or drop an entry or a claim, and could admit an entry after the result is known</p><a class="link-arrow" href="/risk#trust">Who is trusted</a></dd>
+          </div>
+          <div>
+            <dt>Runners do not win equally often</dt>
+            <dd><p>This is a game of skill and chance. Players who read form better, and bots, will take money from casual players. A small market can also be pushed for a minute by someone with size</p><a class="link-arrow" href="/risk#players">Risk and terms</a></dd>
+          </div>
+          <div>
+            <dt>No outside audit</dt>
+            <dd><p>No outside audit has been done. The contracts had two independent internal reviews on 1 Dec 2026. They cannot be upgraded</p><a class="link-arrow" href="/docs#contract">Audit status</a></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Questions -->
+  <section class="sec light" id="questions" aria-labelledby="q-t">
+    <div class="wrap">
+      <div class="ticks" aria-hidden="true"></div>
+      <div class="cols">
+        <div class="a5 h-copy h-stick">
+          <h2 class="h-section" id="q-t">Questions</h2>
+          <a class="link-arrow" href="/docs">The longer answers are in the docs</a>
+        </div>
+        <div class="a7 qa">
+          <details>
+            <summary>Is it live?</summary>
+            <p data-live="Yes. Connect a wallet on the racecard, pick runners and enter HYPE. The contracts cannot be upgraded and have had no outside audit, and there is no cap on a race's pool. You can lose everything you put on a runner" data-test="This is a rehearsal on a test network. The HYPE in it is test HYPE and has no value">Not with money. The page runs in practice mode on real Hyperliquid prices: you pick runners, the race is scored, and nothing is paid. The contracts are written and have had two internal reviews, but nothing is deployed for the public and no money is accepted today</p>
+          </details>
+          <details>
+            <summary>Is it a 1 in 25 chance?</summary>
+            <p>No. Only a runner that somebody backed can win, so the chance depends on how many runners are backed, not on the 25 on the card. With two players on two different runners, one of those two wins and takes the smaller of the two stakes, less the fee: close to an even money bet. It is a long shot only when every runner is backed for at least as much as yours, and then a win returns up to <span data-t="winmax">22.6</span> times the stake. Runners do not win equally often, so reading form matters</p>
+                      <div class="table-wrap">
+              <table class="table h-ex">
+                <caption>Picking blind, with the same stake on every backed runner</caption>
+                <thead><tr><th scope="col">Runners backed</th><th scope="col" class="num">Your chance</th><th scope="col" class="num">A win returns</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">2</th><td class="num">about 1 in 2</td><td class="num fig">1.9 times</td></tr>
+                  <tr><th scope="row">5</th><td class="num">about 1 in 5</td><td class="num fig">4.6 times</td></tr>
+                  <tr><th scope="row">10</th><td class="num">about 1 in 10</td><td class="num fig">9.1 times</td></tr>
+                  <tr><th scope="row">25</th><td class="num">about 1 in 25</td><td class="num fig">22.6 times</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details>
+            <summary>What does it cost?</summary>
+            <p><span data-live="You">Nothing in practice. As the contract is built, you</span> put HYPE on each runner you back, at least <span data-t="min">0.001 HYPE</span> a runner. If your runner wins you keep your stake and take from every other runner at most what is staked on yours, less a <span data-t="fee">10%</span> fee on what you take. If it loses, you can lose everything you put on it</p>
+          </details>
+          <details>
+            <summary>How is the winner decided?</summary>
+            <p>Each runner's reading is the move of its one minute Hyperliquid candle, open to close, divided by its usual one minute move, an average of the last day that leans on the last hour. Up and down both count. The best scoring runner that somebody backed wins. If the market that moved most had no HYPE on it, the best one that was backed wins. On an exact tie the lower numbered runner wins</p>
+          </details>
+          <details>
+            <summary>What if I am the only player?</summary>
+            <p>Every stake goes back in full and no fee is taken. The same happens if no backed runner moved at all, or if the race is cancelled. Otherwise every race pays out in full: each stake is taken by the winners, paid as the fee or returned. Nothing rolls over</p>
+          </details>
+          <details>
+            <summary>Is there a token?</summary>
+            <p><span data-token-hide>Not yet, and there is no token reward for playing.</span><span data-token hidden>Yes: <b data-token-sym></b> on Elysium, at <code class="fig" data-token-addr></code>. <a data-token-buy href="#" rel="noopener">Where it trades</a>. It is sold on the open market, not by this site, and there is no token reward for playing. The burn fund has not been pointed at it yet. The owner does that once and it cannot be undone, and the first buy and burn can come no sooner than two days after.</span> The only link between the game and a token is the burn fund. Of every 100 HYPE the winners take, <span data-t="burn-n">10</span> go to the burn fund. What it sets aside can only leave by buying the token the owner names and burning it, or, if no token is named within 90 days of deployment, by going into the game's jackpot. The owner names the token and the contract that buys it, so this rests on trust in the owner</p>
+          </details>
+          <details>
+            <summary>Can the owner take the pool?</summary>
+            <p>The game has no owner function that moves stakes. The owner can set the fee, 15% at most, and switch the jackpot on, for races that have no entry yet. The owner can also change the minimum stake and the cap on the pool at once, pause new entries, remove the keeper at once and send future fees anywhere. If the keeper never returns, anyone can cancel an unsettled race after one hour and every stake comes back. The burn fund is different: through the swap route it names, the owner could take what that fund holds</p>
+          </details>
+          <details>
+            <summary>Why Elysium?</summary>
+            <p>The game is played in HYPE on Hyperliquid prices, and Elysium is a chain built around Hyperliquid that uses HYPE for gas. Prices are posted by a keeper today. Kinetiq has said contracts on Elysium will be able to read Hyperliquid prices on chain; that was not live on 1 Dec 2026 and nothing here is built for it yet</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Closing -->
+  <section class="h-close" aria-labelledby="cl-t">
+    <div class="wrap">
+      <div class="ticks" aria-hidden="true"></div>
+      <h2 class="h-display" id="cl-t">The <span class="fig" id="c-min">--:--</span> race <span class="nb">is off in <span class="fig" data-left>0:00</span></span></h2>
+      <div class="h-close-row">
+        <a class="btn primary lg" href="/play" data-live="Back a runner">Open the racecard</a>
+        <p class="lede" data-live="Real HYPE on Elysium. You can lose what you stake" data-test="A rehearsal with test HYPE, which has no value">Practice on live Hyperliquid prices. No wallet, no money</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="ticks" aria-hidden="true"></div>
+    <div class="foot-in">
+      <div class="foot-about">
+        <a class="brand" href="/" aria-label="Tremor home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 17a8.5 8.5 0 0 1 17 0"/><path d="M7.5 17a4.5 4.5 0 0 1 9 0"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg>
+          <span data-brand>Tremor</span>
+        </a>
+        <p>A one minute pool game on 25 Hyperliquid markets, built for Elysium</p>
+      </div>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="/play">Racecard</a>
+        <a href="/#results">Results</a>
+        <a href="/#scoring">Scoring</a>
+        <a href="/docs">Docs</a>
+        <a href="/risk">Risk and terms</a>
+        <a href="/docs#changelog">Changelog</a>
+        <a href="https://elysium.kinetiq.xyz" target="_blank" rel="noopener">Elysium</a>
+        <a href="https://hyperliquid.xyz" target="_blank" rel="noopener">Hyperliquid</a>
+        <a href="https://x.com/TremorMarkets" target="_blank" rel="noopener">X</a>
+      </nav>
+    </div>
+    <div class="foot-base">
+      <span data-foot-status>Practice mode, no money accepted</span>
+      <span>You can lose everything you put on a runner. Not affiliated with Elysium, Kinetiq or Hyperliquid</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/config.js?v=50"></script>
+<script src="/shell.js?v=50"></script>
+<script src="/core.js?v=50"></script>
+<script src="/sheet.js?v=50"></script>
+<script src="/home.js?v=50"></script>
+</body>
+</html>

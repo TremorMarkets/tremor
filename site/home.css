@@ -1,0 +1,233 @@
+/* Home page only, version 0.5. The recorder layout in the locked brand. Uses system.css tokens and classes.
+   Every class here starts with h- (plus .is-real, set on <html> by home.js when a contract is live).
+
+   One drawing language for every figure on the page: a ruled line with a tick at its end (.h-track).
+   The accent is used once outside the sheet: the winner's tick in a finish strip. */
+
+/* ---- 1 first screen ---- */
+.h-hero { padding: 20px 0 48px; }
+.h-side .lede { margin-top: 16px; max-width: 38ch; }
+.h-act { margin-top: 20px; display: grid; gap: 4px; }
+/* On a phone the header already says which mode this is, so the whole sheet fits on the first screen.
+   With real money the line is a warning and always shows. */
+.h-mode { display: none; margin-top: 12px; max-width: 44ch; }
+.is-real .h-mode { display: block; }
+.h-hero .sheet { margin-top: 24px; }
+.h-hero .sheet-read { padding-bottom: 2px; min-height: 26px; white-space: nowrap; }
+.h-call { min-height: 20px; padding-bottom: 10px; box-sizing: content-box; font-size: 13px; line-height: 20px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.h-call .fig { color: var(--text); }
+.h-canvas { position: relative; }
+.h-sheet-msg { position: absolute; left: 0; right: 0; top: 17px; bottom: 27px; display: grid; place-content: center; justify-items: center; gap: 12px; background: var(--panel); color: var(--text-2); font-size: 15px; }
+
+/* ---- shared section parts ---- */
+.h-copy > * + * { margin-top: 16px; }
+.h-copy > .link-arrow { margin-top: 8px; font-size: 15px; }
+.h-before { margin-bottom: 10px; }
+.h-after { margin-top: 12px; }
+
+/* a ruled line with a tick at its end: every bar on the page */
+.h-track { display: block; position: relative; height: 10px; }
+.h-track i { position: absolute; left: 0; top: 4px; height: 2px; min-width: 2px; background: var(--ink); }
+.h-track i::after { content: ""; position: absolute; right: 0; top: -4px; width: 2px; height: 10px; background: var(--ink); }
+
+/* rows of label, line, figure. A real table: the line is decoration, the figure is the fact */
+.h-bars { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 14px; }
+.h-bars th, .h-bars td { height: 27px; padding: 0; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+.h-bars col.h-c1 { width: 82px; }
+.h-bars col.h-c3 { width: 78px; }
+.h-bars th { text-align: left; font-weight: 500; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.h-bars td.num { text-align: right; font: 400 13px/1 var(--mono); font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+.h-bars td.num.h-none { font-family: var(--sans); color: var(--ink-2); }
+.h-bars tr.is-top th { font-weight: 600; }
+.h-bars tr.is-top .h-track i { top: 3px; height: 4px; }
+.h-bars-t { font: 400 13px/1.4 var(--sans); color: var(--ink-2); padding-bottom: 6px; border-bottom: 1px solid var(--ink-3); }
+.h-bars-2 th, .h-bars-2 td { height: 32px; }
+
+/* ---- live figures band ---- */
+.h-live { padding-bottom: 40px; }
+.h-live-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; border-top: 1px solid var(--hair-2); }
+.h-live-grid > div { display: grid; align-content: start; gap: 4px; padding: 14px 0 16px; border-bottom: 1px solid var(--hair); }
+.h-live-grid dt { font-size: 13px; line-height: 1.4; color: var(--text-2); }
+.h-live-grid dd { font: 400 22px/1.2 var(--mono); font-variant-numeric: tabular-nums; color: var(--text); overflow-wrap: anywhere; }
+.h-live-grid dd .u { font: 400 14px/1.2 var(--sans); color: var(--text-2); }
+.h-live-grid dd.h-live-s { font: 400 13px/1.4 var(--sans); color: var(--text-2); }
+.h-live-grid .link-arrow { font-size: 14px; display: inline-flex; align-items: center; min-height: 40px; }
+.h-live-keeper { margin-top: 14px; font-size: 14px; line-height: 1.45; color: var(--text-2); }
+.h-live-keeper .fig { color: var(--text); }
+@media (min-width: 720px) {
+  .h-live-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; }
+  .h-live-grid dd { font-size: 26px; }
+}
+
+/* ---- 2 how a race is scored ---- */
+.h-steps { border-top: 1px solid var(--ink-3); }
+.h-steps li { display: grid; row-gap: 6px; padding: 18px 0 20px; border-bottom: 1px solid var(--rule); }
+.h-when { font-size: 13px; line-height: 1.4; color: var(--ink-2); }
+.h-when .fig { color: var(--ink); }
+.h-step, .h-step p { font-size: 17px; line-height: 1.55; color: var(--ink-2); max-width: 60ch; }
+.h-step p + p { margin-top: 10px; }
+
+/* ---- 3 the handicap ---- */
+.h-card-2 { display: grid; gap: 20px; }
+.h-eq { font-size: 15px; }
+.h-eq th, .h-eq td { padding-right: 0; }
+.h-eq thead th.num, .h-eq td.num { width: 1%; padding-left: 10px; }
+.h-eq tbody th { text-align: left; padding: 10px 0; border-bottom: 1px solid var(--rule); font: 400 13px/1.3 var(--sans); color: var(--ink-2); white-space: nowrap; vertical-align: middle; }
+.light .h-eq tbody th { border-bottom-color: var(--rule); }
+.h-eq tbody th b { display: block; font: 600 17px/1.2 var(--sans); color: var(--ink); }
+.h-eq td { height: 64px; }
+.h-eq td.h-op { width: 1%; padding-left: 10px; text-align: center; color: var(--ink-2); font-size: 17px; }
+.h-eq td.h-big { font-size: 19px; font-weight: 500; }
+.h-pairs { margin-top: 28px; display: grid; gap: 24px; }
+.h-replay { margin-top: 20px; padding-top: 28px; border-top: 1px solid var(--rule); }
+.h-charts { margin-top: 20px; display: grid; gap: 36px; }
+.h-chart figcaption { display: grid; gap: 2px; padding-bottom: 10px; border-bottom: 1px solid var(--ink-3); }
+.h-chart figcaption b { font: 600 17px/1.3 var(--sans); letter-spacing: -0.01em; }
+.h-chart figcaption > span { font-size: 13px; color: var(--ink-2); }
+.h-more { margin-top: 12px; }
+.h-bars:not(.is-open) tr.h-rest { display: none; }
+.h-cap { margin-top: 24px; max-width: 96ch; }
+
+/* ---- 4 where the stakes go ---- */
+.h-flow { border-top: 1px solid var(--ink-3); }
+.h-flow li { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "n v" "bar bar" "s s"; column-gap: 16px; row-gap: 7px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.h-flow-n { grid-area: n; font-size: 17px; font-weight: 500; }
+.h-flow-v { grid-area: v; font-size: 26px; line-height: 1; font-weight: 500; text-align: right; }
+.h-flow .h-track { grid-area: bar; }
+.h-flow-s { grid-area: s; font-size: 13px; line-height: 1.4; color: var(--ink-2); }
+/* what the picture leaves out, said beside it: the stakes nobody could match */
+.h-flow-back { margin-top: 16px; font-size: 17px; line-height: 1.55; color: var(--ink); max-width: 60ch; }
+.h-terms { margin-top: 40px; }
+.h-terms dt, .h-trust dt { font: 500 17px/1.35 var(--sans); letter-spacing: -0.005em; color: var(--ink); }
+.h-terms dd, .h-trust dd p { font-size: 17px; line-height: 1.55; color: var(--ink-2); max-width: 60ch; }
+.light .h-terms dt, .light .h-trust dt { color: var(--ink); }
+
+/* ---- 5 the burn fund ---- */
+.h-facts dd { display: grid; gap: 2px; }
+.h-v { font: 500 20px/1.3 var(--sans); letter-spacing: -0.01em; color: var(--ink); }
+.h-v.fig { font-family: var(--mono); font-weight: 400; letter-spacing: 0; }
+.h-s { font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+
+/* ---- 6 recent results ---- */
+.h-res td { height: 56px; }
+.h-res td.h-void { white-space: normal; color: var(--text-2); }
+.h-res td.h-win { white-space: normal; padding-top: 8px; padding-bottom: 8px; }
+.h-res td b { font-weight: 600; }
+.h-then { display: block; font-size: 13px; line-height: 1.35; color: var(--text-2); }
+.h-res td.h-place .fig { margin-left: 6px; color: var(--text-2); }
+.h-res tr.h-msg td { height: 72px; color: var(--text-2); white-space: normal; }
+.h-res tr.h-msg .btn { margin-left: 12px; }
+.h-gap { padding-left: 24px !important; }
+.h-fin, .h-fin-h { width: 30%; min-width: 240px; }
+/* The finish of one race on one line: level at the left, the winner at the right, a tick for each of the 25. */
+.h-strip { display: block; position: relative; height: 18px; border-bottom: 1px solid var(--hair-2); }
+.h-strip i { position: absolute; bottom: 0; width: 1px; height: 7px; background: var(--text); opacity: 0.5; }
+.h-strip i.h-top { height: 13px; width: 2px; margin-left: -2px; opacity: 1; }
+.h-strip i.h-won { height: 18px; width: 3px; margin-left: -3px; background: var(--accent); opacity: 1; }
+
+/* ---- 7 check any result ---- */
+.h-check > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; }
+.h-check dt { font-size: 14px; flex: none; }
+.h-check dd { font-size: 16px; text-align: right; min-width: 0; overflow-wrap: anywhere; }
+.h-check dd b { font-weight: 600; }
+.h-check .h-total dt { font-size: 17px; color: var(--text); font-weight: 500; }
+.h-check .h-total dd { font-size: 24px; line-height: 1.1; }
+.h-req { margin-top: 28px; display: grid; gap: 10px; justify-items: start; }
+.h-req-line { font-size: 15px; line-height: 1.5; color: var(--text-2); overflow-wrap: anywhere; max-width: 68ch; }
+.h-req-body { width: 100%; padding: 12px 14px; background: var(--panel); border: 1px solid var(--hair-2); border-radius: var(--r); font-size: 15px; line-height: 1.6; color: var(--text); overflow-wrap: anywhere; }
+
+/* ---- 8 what you are trusting, 9 questions ---- */
+.h-trust dd .link-arrow { margin-top: 2px; font-size: 15px; }
+.qa summary { text-wrap: balance; }
+.qa details p { text-wrap: pretty; }
+
+/* ---- 10 closing ---- */
+.h-close { padding-bottom: 64px; }
+.h-close .ticks { margin-bottom: 40px; }
+.h-close .h-display { max-width: 12ch; }
+.h-close .h-display .fig { font-family: var(--sans); font-variant-numeric: tabular-nums; letter-spacing: inherit; }
+.h-close-row { margin-top: 28px; display: grid; gap: 14px; }
+.h-close-row .lede { max-width: 36ch; }
+
+/* ---- phone only ---- */
+@media (max-width: 719.98px) {
+  .h-res th, .h-res td { padding-right: 12px; }
+  .h-res th:nth-child(4), .h-res td:nth-child(4) { padding-right: 0; }
+  /* with a contract live the line can name a second market: two lines are kept for it, so nothing moves */
+  .is-real .h-call { white-space: normal; min-height: 40px; }
+  .h-eq td.num { font-size: 14px; }
+  .h-eq td.h-big { font-size: 17px; }
+}
+
+/* ---- from 720 px ---- */
+@media (min-width: 720px) {
+  .h-hero { padding: 40px 0 80px; }
+  #h-title > span { display: block; white-space: nowrap; }
+  .h-side { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 40px; align-items: end; }
+  .h-side .lede { margin-top: 0; grid-row: span 2; }
+  .h-act { margin-top: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; }
+  .h-mode { display: block; grid-column: 2; margin-top: 8px; max-width: 40ch; }
+  .h-hero .sheet { margin-top: 44px; }
+  .h-call { font-size: 14px; padding-bottom: 12px; }
+  .h-sheet-msg { font-size: 17px; }
+
+  .h-copy > * + * { margin-top: 20px; }
+  .h-stick { position: sticky; top: 32px; align-self: start; }
+
+  .h-steps li { grid-template-columns: 220px minmax(0, 1fr); grid-template-areas: "when title" "when text"; column-gap: 24px; row-gap: 8px; padding: 22px 0 24px; }
+  .h-steps .h-sub { grid-area: title; }
+  .h-when { grid-area: when; padding-top: 5px; font-size: 14px; }
+  .h-step { grid-area: text; }
+
+  .h-eq { font-size: 17px; }
+  .h-eq td { height: 76px; }
+  .h-eq thead th.num, .h-eq td.num, .h-eq td.h-op { padding-left: 18px; }
+  .h-eq td.h-big { font-size: 26px; }
+  .h-eq tbody th b { font-size: 20px; }
+  .h-pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; margin-top: 32px; }
+  /* phone order is heading, worked race, card, replay. On a wide screen the card sits under the heading */
+  .cols > .h-hc-a { grid-column: 1 / span 5; grid-row: 1; }
+  .cols > .h-hc-b { grid-column: 6 / span 7; grid-row: 1 / span 2; }
+  .cols > .h-card { grid-column: 1 / span 5; grid-row: 2; align-self: start; }
+  .h-card-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+  .h-card .h-bars col.h-c1 { width: 84px; }
+  .h-card .h-bars col.h-c3 { width: 64px; }
+  .h-replay { margin-top: 32px; padding-top: 40px; }
+  .h-charts { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 64px; margin-top: 28px; }
+  .h-bars tr.h-rest { display: table-row !important; }
+  .h-more { display: none; }
+  .h-bars col.h-c1 { width: 104px; }
+
+  .h-flow li { grid-template-columns: 220px minmax(0, 1fr) 64px; grid-template-areas: "n bar v" ". s s"; column-gap: 24px; row-gap: 4px; align-items: center; padding: 16px 0; }
+  .h-flow-v { font-size: 30px; }
+  .h-terms { margin-top: 56px; }
+
+  .h-res td { height: 52px; }
+  .h-then.h-phone { display: none; }
+
+  .h-check .h-total dd { font-size: 30px; }
+
+  .h-close { padding-bottom: 112px; }
+  .h-close .ticks { margin-bottom: 64px; }
+  .h-close .h-display { max-width: none; }
+  .h-close-row { margin-top: 40px; display: flex; align-items: center; gap: 28px; }
+  .h-close-row .lede { max-width: none; }
+}
+
+/* ---- wide: the headline and its sentence side by side, as on the sheet's own margin ---- */
+@media (min-width: 1080px) {
+  .h-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 372px); column-gap: 40px; align-items: start; }
+  .h-side { margin-top: 0; padding-top: 12px; display: block; }
+  .h-act { margin-top: 20px; }
+  .h-mode { margin-top: 10px; }
+}
+
+/* Two small worked tables: an example of a payout, and chance against payout. */
+.h-ex { margin: 4px 0 18px; }
+.h-ex th[scope="row"] { font: 600 15px/1.3 var(--sans); color: inherit; height: 44px; border-bottom: 1px solid var(--rule); }
+.h-ex td, .h-ex th { white-space: normal; }
+.h-ex td.num, .h-ex th.num { text-align: right; }
+
+/* A finished race's time links to that race's own page. */
+a.c-race, a.h-race { color: inherit; text-decoration: underline; text-decoration-color: var(--hair-2); text-underline-offset: 3px; }
+a.c-race:hover, a.h-race:hover { text-decoration-color: currentColor; }
