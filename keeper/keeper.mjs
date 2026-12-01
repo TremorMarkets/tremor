@@ -147,7 +147,9 @@ async function refreshCard() {
   const latest = await grid.cardFor(cur + 1400);          // the newest card, queued or in force
   const latestFrom = Number(latest.fromRound);
   if (latestFrom > cur) return;                           // one is already queued
-  if (cur - latestFrom < CARD_EVERY) return;
+  // A card posted now starts three rounds from now. Post when that start is CARD_EVERY rounds after the last card's
+  // start (the earlier test compared against now, which made the gap eight rounds, not five).
+  if (cur + 3 - latestFrom < CARD_EVERY) return;
   const endMs = Math.floor(Date.now() / 60000) * 60000;   // the usual move window ends on this minute edge
   let coins = latest.coins.map(name);
 

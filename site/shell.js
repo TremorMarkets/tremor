@@ -27,6 +27,9 @@
   if (live) {
     for (const n of document.querySelectorAll("[data-live]")) n.textContent = (test && n.getAttribute("data-test")) || n.getAttribute("data-live");
     for (const n of document.querySelectorAll("[data-live-hide]")) n.hidden = true;
+    // Shown only with a live contract: proof links, with the contract's page on the explorer filled in.
+    for (const n of document.querySelectorAll("[data-live-show]")) n.hidden = false;
+    if (C.chain.explorer && C.grid) for (const n of document.querySelectorAll("a[data-contract-link]")) n.href = C.chain.explorer.replace(/\/$/, "") + "/address/" + C.grid;
   }
 
   // Once the token exists (config.js "token"), the sentences that said there was none give way to the ones that

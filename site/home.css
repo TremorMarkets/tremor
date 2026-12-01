@@ -231,3 +231,8 @@
 /* A finished race's time links to that race's own page. */
 a.c-race, a.h-race { color: inherit; text-decoration: underline; text-decoration-color: var(--hair-2); text-underline-offset: 3px; }
 a.c-race:hover, a.h-race:hover { text-decoration-color: currentColor; }
+
+/* First screen: where to check the contract, read the source and follow updates. Live mode only. */
+.h-proof { margin-top: 6px; }
+.h-proof a { color: inherit; text-decoration: underline; text-decoration-color: var(--hair-2); text-underline-offset: 3px; }
+.h-proof a:hover { text-decoration-color: currentColor; color: var(--text); }
