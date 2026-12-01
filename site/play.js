@@ -349,9 +349,19 @@
 
   // ---------------------------------------------------------------- wallet and money
   N.wallet.addEventListener("click", () => T.connect());
+  // If the sign in window fails or is closed and this browser has a wallet of its own, offer that wallet directly.
+  let direct = null;
+  T.on("walletHelp", () => {
+    if (direct || S.account) return;
+    direct = el("button", "pl-direct", "Trouble signing in? Use this browser's wallet directly");
+    direct.type = "button";
+    direct.addEventListener("click", () => T.connect({ direct: true }));
+    N.status.after(direct);
+  });
   // The wallet can change account or disconnect while the page is open: show the new address, or the button again.
   let chip = null;
   T.on("account", (a) => {
+    if (a && direct) { direct.remove(); direct = null; }
     if (!a) { if (chip) { chip.replaceWith(N.wallet); chip = null; } renderAction(); renderChain(); return; }
     // The address is a button: one press asks, a second within four seconds disconnects.
     const next = el("button", "chip fig pl-addr", fmt.short(a));
@@ -501,7 +511,7 @@
     else if (!tote) setPool([chainFailed ? "The chain is not answering. The pool will appear when it does" : "Reading the pool from the chain"]);
     else if (tote.total === 0n) {
       setPool(["Nobody has backed a runner in the ", [at, "fig"], " yet", tote.cap ? ". While the game is new the pool is capped, at " : "", tote.cap ? [fmt.num3(tote.cap), "fig"] : "", tote.cap ? " " + T.SYM + " a race" : "", T.C.house && T.C.house.address
-        ? ". If you are the only player, the house wallet backs another runner against you for up to " + T.C.house.maxStake + " " + T.SYM + ", when your entry arrives before second 50. It picks by recent form"
+        ? ". If you are the only player, the house wallet usually backs another runner against you, for up to " + T.C.house.maxStake + " " + T.SYM + ", when your entry arrives before second 50. It picks by recent form"
         : ". A lone player is refunded"]);
     } else if (tote.cap && tote.total >= tote.cap) {
       setPool([[fmt.num3(tote.total), "b"], " " + T.SYM + " in the pool for the ", [at, "fig"], ", which is the cap. An entry that would take the pool over the cap is refused and nothing is taken"]);

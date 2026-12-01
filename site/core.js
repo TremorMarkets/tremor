@@ -884,19 +884,22 @@
     } catch (e) { /* the numbers stay as they were, or absent */ }
   }
 
-  async function connect() {
+  async function connect(opts) {
     if (!REAL) return;
+    const direct = !!(opts && opts.direct);
     try {
       if (LOCAL && qs.get("devkey")) {
         S.signer = new E.Wallet(qs.get("devkey"), provider);
       } else {
         // With a Privy app set, Connect opens its sign in window (browser wallet or phone wallet) and the wallet it returns is used from then on. Without one, the browser's own wallet is used.
-        if (C.privyAppId) {
+        if (C.privyAppId && !direct) {
           note("Opening sign in");
           try {
             await loadWallet();
             walletEth = (await window.TremorWallet.connect({ appId: C.privyAppId, chain: { id: C.chain.id, name: C.chain.name, rpc: C.chain.rpc, explorer: C.chain.explorer, symbol: SYM } })).provider;
           } catch (e) {
+            // The sign in service can fail or be full. A browser that has its own wallet can still connect with it.
+            if (window.ethereum) emit("walletHelp", true);
             if (e && e.code === "closed") note(""); else note("Sign in did not finish. Try again", true);
             return;
           }

@@ -26,8 +26,8 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/system.css?v=51">
-<link rel="stylesheet" href="/home.css?v=51">
+<link rel="stylesheet" href="/system.css?v=52">
+<link rel="stylesheet" href="/home.css?v=52">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -204,12 +204,12 @@
               <button class="btn ghost sm h-more" type="button" aria-expanded="false" aria-controls="h-bars-raw">Show all 25 markets</button>
             </figure>
             <figure class="h-chart">
-              <figcaption><b>Move divided by usual, the rule we use</b><span><span class="fig">360</span> minutes. <span class="fig">25</span> of <span class="fig">25</span> markets won</span></figcaption>
+              <figcaption><b>Move divided by the day's average, the rule as first built</b><span><span class="fig">360</span> minutes. <span class="fig">25</span> of <span class="fig">25</span> markets won</span></figcaption>
               <table class="h-bars" id="h-bars-hc"><caption class="sr-only">Move divided by usual move: share of 360 minutes in which each market came top of all 25</caption><colgroup><col class="h-c1"><col><col class="h-c3"></colgroup><tbody></tbody></table>
               <button class="btn ghost sm h-more" type="button" aria-expanded="false" aria-controls="h-bars-hc">Show all 25 markets</button>
             </figure>
           </div>
-          <p class="note h-cap">Share of minutes in which each market came top of all 25, both charts on one scale. Replay of the 6 hours of one minute Hyperliquid candles ending about 21:10 UTC on 30 Nov 2026, top 25 perp markets by 24 hour volume. XTEN, the most volatile, is drawn heavier. This is one six hour sample: it shows the handicap spreads the wins, not that the odds are equal. They are not. The most volatile market still won about one minute in five. In a longer sample of 3,536 minutes, two markets each came top in about 11% of minutes and one major market in under 1%, where even would be 4%. With players only a runner that somebody backed can win, so real results also depend on what people back</p>
+          <p class="note h-cap">Share of minutes in which each market came top of all 25, both charts on one scale. Replay of the 6 hours of one minute Hyperliquid candles ending about 21:10 UTC on 30 Nov 2026, top 25 perp markets by 24 hour volume. XTEN, the most volatile, is drawn heavier. This is one six hour sample: it shows the handicap spreads the wins, not that the odds are equal. They are not. The most volatile market still won about one minute in five. In a longer sample of 3,536 minutes, two markets each came top in about 11% of minutes and one major market in under 1%, where even would be 4%. With players only a runner that somebody backed can win, so real results also depend on what people back. Since 1 Dec 2026 the usual move leans on the last hour and is refreshed every five minutes, which this replay predates</p>
         </div>
       </div>
     </div>
@@ -265,7 +265,7 @@
       <div class="cols">
         <div class="a5 h-copy">
           <h2 class="h-section" id="bf-t">The burn fund and the token</h2>
-          <p class="body"><span data-token-hide>There is no token yet, and no token reward for playing.</span><span data-token hidden>The token is <b data-token-sym></b> on Elysium, at <code class="fig" data-token-addr></code>. There is no token reward for playing.</span> The whole fee is paid to a separate public contract, the burn fund. Nothing goes to the project</p>
+          <p class="body"><span data-token-hide>The token's address is not posted here yet. Trust only an address that appears on this page and on <a href="https://x.com/TremorMarkets" target="_blank" rel="noopener">our X account</a>. There is no token reward for playing.</span><span data-token hidden>The token is <b data-token-sym></b> on Elysium, at <code class="fig" data-token-addr></code>. There is no token reward for playing.</span> The whole fee is paid to a separate public contract, the burn fund. Nothing goes to the project</p>
           <p class="body">What it sets aside can only leave in two ways: by buying the token the owner names and sending it to a dead address, or, if no token is named within 90 days of deployment, by going into the game's jackpot</p>
           <p class="body">The owner names the token and the contract that buys it. So this rests on trust: through that route, or by trading around its own buys, the owner could take it</p>
           <a class="link-arrow" href="/docs#token">The burn fund in the docs</a>
@@ -273,7 +273,7 @@
         <dl class="a7 ruled h-facts" aria-label="The burn fund in figures">
           <div><dt>In the burn fund</dt><dd><span class="h-v" id="b-reserve">Not public yet</span><span class="h-s" id="b-reserve-s">Anyone can read it on chain once the public contract is deployed</span></dd></div>
           <div><dt>Paid into it</dt><dd><span class="h-v fig" data-t="burn">10%</span><span class="h-s">of what the winners take in each settled race</span></dd></div>
-          <div><dt>Token</dt><dd><span class="h-v" id="b-token">None yet</span><span class="h-s" id="b-token-s">Until there is one the burn fund simply builds up</span></dd></div>
+          <div><dt>Token</dt><dd><span class="h-v" id="b-token">Not named yet</span><span class="h-s" id="b-token-s">Until the owner names one the burn fund simply builds up</span></dd></div>
           <div><dt>First buy</dt><dd><span class="h-v">Two days</span><span class="h-s">after the token is named, not before</span></dd></div>
           <div><dt>No token in 90 days</dt><dd><span class="h-v">Into the jackpot</span><span class="h-s">which is switched off at launch, so it would stay there until the owner switches it on. The 90 days run from deployment</span></dd></div>
         </dl>
@@ -425,7 +425,7 @@
           </details>
           <details>
             <summary>Is there a token?</summary>
-            <p><span data-token-hide>Not yet, and there is no token reward for playing.</span><span data-token hidden>Yes: <b data-token-sym></b> on Elysium, at <code class="fig" data-token-addr></code>. <a data-token-buy href="#" rel="noopener">Where it trades</a>. It is sold on the open market, not by this site, and there is no token reward for playing. The burn fund has not been pointed at it yet. The owner does that once and it cannot be undone, and the first buy and burn can come no sooner than two days after.</span> The only link between the game and a token is the burn fund. Of every 100 HYPE the winners take, <span data-t="burn-n">10</span> go to the burn fund. What it sets aside can only leave by buying the token the owner names and burning it, or, if no token is named within 90 days of deployment, by going into the game's jackpot. The owner names the token and the contract that buys it, so this rests on trust in the owner</p>
+            <p><span data-token-hide>Its address is not posted here yet. When it is, it will be on this page and on <a href="https://x.com/TremorMarkets" target="_blank" rel="noopener">our X account</a>. Do not trust an address from anywhere else. There is no token reward for playing.</span><span data-token hidden>Yes: <b data-token-sym></b> on Elysium, at <code class="fig" data-token-addr></code>. <a data-token-buy href="#" rel="noopener">Where it trades</a>. It is sold on the open market, not by this site, and there is no token reward for playing. The burn fund has not been pointed at it yet. The owner does that once and it cannot be undone, and the first buy and burn can come no sooner than two days after.</span> The only link between the game and a token is the burn fund. Of every 100 HYPE the winners take, <span data-t="burn-n">10</span> go to the burn fund. What it sets aside can only leave by buying the token the owner names and burning it, or, if no token is named within 90 days of deployment, by going into the game's jackpot. The owner names the token and the contract that buys it, so this rests on trust in the owner</p>
           </details>
           <details>
             <summary>Can the owner take the pool?</summary>
@@ -485,10 +485,10 @@
   </div>
 </footer>
 
-<script src="/config.js?v=51"></script>
-<script src="/shell.js?v=51"></script>
-<script src="/core.js?v=51"></script>
-<script src="/sheet.js?v=51"></script>
-<script src="/home.js?v=51"></script>
+<script src="/config.js?v=52"></script>
+<script src="/shell.js?v=52"></script>
+<script src="/core.js?v=52"></script>
+<script src="/sheet.js?v=52"></script>
+<script src="/home.js?v=52"></script>
 </body>
 </html>

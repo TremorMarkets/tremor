@@ -26,8 +26,8 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/system.css?v=51">
-<link rel="stylesheet" href="/docs.css?v=51">
+<link rel="stylesheet" href="/system.css?v=52">
+<link rel="stylesheet" href="/docs.css?v=52">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -71,7 +71,7 @@
         </div>
         <div>
           <p class="lede">How a race is run, scored and paid, who you would be trusting, and how to check any result yourself.</p>
-          <p class="doc-notice"><b>Live on Elysium since 1 Dec 2026.</b> Stakes are real HYPE and can be lost. There is no cap on a race's pool. <span data-token-hide>There is no token yet and no outside audit.</span><span data-token hidden>The token is <b data-token-sym></b>. There is no outside audit.</span></p>
+          <p class="doc-notice"><b>Live on Elysium since 1 Dec 2026.</b> Stakes are real HYPE and can be lost. There is no cap on a race's pool. <span data-token-hide>No token address is posted here yet, and there has been no outside audit.</span><span data-token hidden>The token is <b data-token-sym></b>. There is no outside audit.</span></p>
         </div>
       </div>
       <nav class="doc-index" id="contents" aria-label="On this page">
@@ -126,12 +126,12 @@
           <div class="a8 doc-body">
             <p>Tremor is a one minute pool game on 25 Hyperliquid perpetual markets. Every clock minute is a race, and each market is a runner. Before a race starts, players put HYPE on one or more runners. The next minute's candle decides. The best scoring runner that somebody backed wins. Its backers keep their own stakes and take from every other runner an amount equal to the stake on the winner, or all of that runner's stake if it holds less. The fee comes out of what they take, and whatever was not taken goes back to the players who staked it.</p>
             <p>The game is built for the Elysium chain. Prices come from Hyperliquid's public one minute candles. A program called the keeper posts them to the game contract, and anyone can re-check them (see <a href="#check">Check a result yourself</a>).</p>
-            <p>The whole fee is paid to a second public contract, the burn fund. Nothing goes to the project. <span data-token-hide>There is no token yet and no token reward for playing</span><span data-token hidden>The token is <b data-token-sym></b>, and there is no token reward for playing</span> (see <a href="#token">Token and the burn fund</a>).</p>
+            <p>The whole fee is paid to a second public contract, the burn fund. Nothing goes to the project. <span data-token-hide>No token address is posted here yet, and there is no token reward for playing</span><span data-token hidden>The token is <b data-token-sym></b>, and there is no token reward for playing</span> (see <a href="#token">Token and the burn fund</a>).</p>
             <p>It is a game of skill and chance. Runners do not win equally often, and players who read form better, and bots, will take money from casual players (see <a href="#risks">Risks</a>).</p>
             <dl class="ruled">
               <div><dt>Today</dt><dd>Live on Elysium. Stakes are real HYPE, and there is no cap on a race's pool.</dd></div>
               <div><dt>Built</dt><dd>Two contracts, the game and the burn fund, plus the keeper and this site. The contracts cannot be upgraded.</dd></div>
-              <div><dt>Not done</dt><dd><span data-token-hide>There is no token yet, so the burn fund only collects for now.</span><span data-token hidden>The burn fund has not been pointed at the token yet, so it only collects for now.</span> There is no outside audit: the contracts had two independent internal reviews on 1 Dec 2026. The owner and the keeper are the same team and, for now, the same wallet.</dd></div>
+              <div><dt>Not done</dt><dd><span data-token-hide>The burn fund has not been pointed at a token yet, so it only collects for now.</span><span data-token hidden>The burn fund has not been pointed at the token yet, so it only collects for now.</span> There is no outside audit: the contracts had two independent internal reviews on 1 Dec 2026. The owner and the keeper are the same team and, for now, the same wallet.</dd></div>
             </dl>
             <h3 class="h-sub" id="overview-words">The words used here</h3>
             <dl class="ruled">
@@ -230,7 +230,7 @@
             <dl class="ruled">
               <div><dt>One wallet only</dt><dd>Only one wallet entered the race, on however many runners.</dd></div>
               <div><dt>No backed market moved</dt><dd>None of the runners with a stake on them moved at all.</dd></div>
-              <div data-house hidden><dt>The house wallet</dt><dd>A wallet run by the project, <code class="fig" data-house-addr></code>, takes the other side when a player would otherwise be alone in a race, for up to <span class="fig" data-house-max>0.05</span> HYPE a race. It enters before the race starts, through the same contract, and pays the same fee as anyone. It backs the runner in the best recent form that nobody else has backed, worked out from the same public prices the racecard shows. That is an edge over a blind pick: on about two days of saved prices, a wallet picking this way beat a random pick in about 6 races in 10. A player who reads form and picks first takes that edge away. The same project also runs the keeper, which can cancel a race it has not settled.</dd></div>
+              <div data-house hidden><dt>The house wallet</dt><dd>A wallet run by the project, <code class="fig" data-house-addr></code>, takes the other side when a player would otherwise be alone in a race, for up to <span class="fig" data-house-max>0.05</span> HYPE a race. It stops when it has lost a set amount or runs low, and a lone player is then refunded as before. It enters before the race starts, through the same contract, and pays the same fee as anyone. It backs the runner in the best recent form that nobody else has backed, worked out from the same public prices the racecard shows. That is an edge over a blind pick: on about two days of saved prices, a wallet picking this way beat a random pick in about 6 races in 10. A player who reads form and picks first takes that edge away. The same project also runs the keeper, which can cancel a race it has not settled.</dd></div>
               <div><dt>The keeper cancels</dt><dd>The keeper can cancel any race it has not settled, once the race has ended.</dd></div>
               <div><dt>The keeper never returns</dt><dd>If a race is still unsettled after one hour, anyone can cancel it.</dd></div>
             </dl>
@@ -434,7 +434,7 @@
             </div>
           </div>
           <div class="a8 doc-body">
-            <p><span data-token-hide><strong>There is no token yet.</strong> Nothing is for sale.</span><span data-token hidden><strong>The token is <b data-token-sym></b></strong>, at <code class="fig" data-token-addr></code> on Elysium. <a data-token-buy href="#" rel="noopener">Where it trades</a>. It is sold on the open market, not by this site. The burn fund has not been pointed at it yet. The owner does that once and it cannot be undone, and the first buy and burn can come no sooner than two days after.</span> There is no token reward for playing. The only link between the game and a token is the burn fund.</p>
+            <p><span data-token-hide><strong>No token address is posted here yet.</strong> Trust only an address that appears here and on <a href="https://x.com/TremorMarkets" target="_blank" rel="noopener">our X account</a>. Nothing is sold by this site.</span><span data-token hidden><strong>The token is <b data-token-sym></b></strong>, at <code class="fig" data-token-addr></code> on Elysium. <a data-token-buy href="#" rel="noopener">Where it trades</a>. It is sold on the open market, not by this site. The burn fund has not been pointed at it yet. The owner does that once and it cannot be undone, and the first buy and burn can come no sooner than two days after.</span> There is no token reward for playing. The only link between the game and a token is the burn fund.</p>
 
             <h3 class="h-sub" id="token-fund">What the burn fund is</h3>
             <p>A separate public contract. The game pays its whole fee to it, and as built everything the fund receives is set aside to buy and burn. That split is fixed when the fund is deployed.</p>
@@ -839,7 +839,7 @@
               <div><dt>The keeper</dt><dd>It posts the Hyperliquid prices that decide every race and can cancel any race after seeing the result, so a dishonest keeper with a stake of its own can pick winners and void its losses. The contract does not check the prices. Any race can be checked against Hyperliquid by anyone.</dd></div>
               <div><dt>The owner</dt><dd>It can pause entries, change the minimum stake and the pot cap at once, set the fee up to 15% for races not yet entered, send future fees anywhere, and replace the keeper after a day of notice. Only the change of keeper carries notice. It has no function that moves stakes.</dd></div>
               <div><dt>The operator</dt><dd>The keeper's key at launch. It chooses when and how much the burn fund buys and can push each buy down to the owner's floor price.</dd></div>
-              <div><dt>The swap route</dt><dd>The owner names the token and the contract that buys it, and through that route, or by trading around its own buys, the owner can take what the burn fund holds. <span data-token-hide>There is no token yet.</span><span data-token hidden>The token is <b data-token-sym></b>; the route to buy it has not been named yet.</span></dd></div>
+              <div><dt>The swap route</dt><dd>The owner names the token and the contract that buys it, and through that route, or by trading around its own buys, the owner can take what the burn fund holds. <span data-token-hide>No token has been named to the burn fund yet.</span><span data-token hidden>The token is <b data-token-sym></b>; the route to buy it has not been named yet.</span></dd></div>
               <div><dt>The sequencer</dt><dd>Elysium's sequencer orders transactions and stamps block times, so it can delay or drop an entry or a claim and could admit an entry after the result is known.</dd></div>
               <div><dt>The contracts are new</dt><dd>They have not been tried with the public's money, and a bug could lock or lose funds. There is no cap on a race's pool, so nothing but the size of your own stake limits what a fault could cost you.</dd></div>
               <div><dt>No outside audit</dt><dd>The contracts had two independent internal reviews on 1 Dec 2026. No one outside the project has reviewed them. They cannot be upgraded, so a fault could not be fixed in place.</dd></div>
@@ -915,7 +915,7 @@
               <details><summary>Why did I get my whole stake back?</summary><p>One of four things happened. You were the only wallet in that race. Or none of the backed markets moved at all. Or the keeper cancelled the race. Or the race went unsettled for an hour and somebody cancelled it. In each case every stake in that race is returned in full and no fee is taken.</p></details>
               <details><summary>Why did I get part of my stake back?</summary><p>Your runner lost to a runner with less on it than yours. The winner's backers can take from your runner only as much as is staked on theirs. The rest was never matched, so it comes back to you with no fee.</p></details>
               <details><summary>Is there a jackpot?</summary><p>Not at launch. The contract contains a jackpot feature that is switched off: nothing feeds it and nothing is paid from it. The owner can switch it on later for races that have no entry yet.</p></details>
-              <details><summary>What is the burn fund?</summary><p>A separate public contract that receives the whole fee. Nothing goes to the project. What it holds can only leave by buying the token the owner names and burning it, or, if no token is named within 90 days of deployment, by being sent into the game's jackpot. <span data-token-hide>There is no token yet, so for now it builds up.</span><span data-token hidden>It has not been pointed at the token yet, so for now it builds up.</span> The owner names the token and the contract that buys it, so you are trusting the owner here (see <a href="#token-trust">What you are trusting</a>).</p></details>
+              <details><summary>What is the burn fund?</summary><p>A separate public contract that receives the whole fee. Nothing goes to the project. What it holds can only leave by buying the token the owner names and burning it, or, if no token is named within 90 days of deployment, by being sent into the game's jackpot. <span data-token-hide>No token has been named to it yet, so for now it builds up.</span><span data-token hidden>It has not been pointed at the token yet, so for now it builds up.</span> The owner names the token and the contract that buys it, so you are trusting the owner here (see <a href="#token-trust">What you are trusting</a>).</p></details>
               <details><summary>Who decides the prices?</summary><p>Hyperliquid's candles decide them. The keeper copies them to the contract and is trusted to do so honestly. You can check any race against Hyperliquid yourself.</p></details>
               <details><summary>Can the owner take my stake?</summary><p>The game has no owner function that moves stakes. The owner can change the fee, up to 15%, and the jackpot terms, but only for races that have no entry yet. The owner can also change the minimum stake and the pot cap at once and pause new entries, which can only refuse new money. The burn fund is different: through the swap route it names, the owner can take what that fund holds.</p></details>
               <details><summary>What if the keeper stops?</summary><p>Races stop settling. After one hour anyone can cancel an unsettled race, and every stake comes back.</p></details>
@@ -1025,8 +1025,8 @@
   </div>
 </footer>
 
-<script src="/config.js?v=51"></script>
-<script src="/shell.js?v=51"></script>
+<script src="/config.js?v=52"></script>
+<script src="/shell.js?v=52"></script>
 <script>
 (() => {
   "use strict";

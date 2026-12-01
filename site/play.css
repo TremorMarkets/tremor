@@ -367,3 +367,7 @@ button.pl-addr:focus-visible { outline: 2px solid var(--accent); outline-offset:
 /* A finished race's time links to that race's own page. */
 a.c-race, a.h-race { color: inherit; text-decoration: underline; text-decoration-color: var(--hair-2); text-underline-offset: 3px; }
 a.c-race:hover, a.h-race:hover { text-decoration-color: currentColor; }
+
+/* Offered only after the sign in window failed or was closed: connect the browser's own wallet. */
+.pl-direct { display: block; margin-top: 8px; padding: 0; border: 0; background: none; font: inherit; font-size: 14px; color: var(--text-2); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 40px; text-align: left; }
+.pl-direct:hover { color: var(--text); }
