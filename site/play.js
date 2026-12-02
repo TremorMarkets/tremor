@@ -785,6 +785,19 @@
   }
   T.on("log", renderLog);
 
+  // ---------------------------------------------------------------- free practice
+  // On the live site the racecard offers practice to a visitor with no HYPE yet (/play?practice=1: no wallet, no
+  // money, picks scored in this browser). In practice reached that way, the line leads back to the live game.
+  (() => {
+    const n = document.getElementById("practiceLine");
+    if (!n) return;
+    const link = (text, href) => { const a = el("a", "", text); a.href = href; return a; };
+    if (C.practiceByChoice) n.append("Free practice, scored in this browser against live prices. ", link("Play the live game for " + T.SYM, "/play"));
+    else if (REAL && C.chain && C.chain.id === 99901 && !C.chain.test && !C.chain.rehearsal) n.append("No " + T.SYM + " on " + C.chain.name + " yet? ", link("Practise free, no wallet needed", "/play?practice=1"));
+    else return;
+    n.hidden = false;
+  })();
+
   // ---------------------------------------------------------------- feature races
   // Config "feature.every" (minutes; 0 = none). The race whose minute falls on a multiple of it is a feature race:
   // the house wallet enters it first. The line says whether the race taking entries is one, or when the next one is.

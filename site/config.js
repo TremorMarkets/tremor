@@ -44,6 +44,15 @@ window.GRID_CONFIG = {
     C.privyAppId = ""; // the local chain is tested with the browser's own wallet
     return;
   }
+  // Free practice on the live site: /play?practice=1 (the racecard only) runs this one page view with no contract, so picks are scored
+  // against live prices in the browser and no wallet or money is involved. The live game's address is kept in
+  // C.liveGrid so the page can say that a real game exists and link to it.
+  if (q.get("practice") === "1" && C.grid && /^\/play(\.html)?\/?$/.test(location.pathname)) {
+    C.liveGrid = C.grid;
+    C.grid = ""; C.burn = "";
+    C.practiceByChoice = true;
+    return;
+  }
   // The real chain: the addresses come from this file, never from the link.
   if (q.get("rehearsal") === "1" && addr(C.rehearsal.grid) && !C.grid) {
     C.grid = C.rehearsal.grid;

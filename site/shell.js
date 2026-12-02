@@ -14,11 +14,11 @@
   for (const chip of document.querySelectorAll("[data-mode]")) {
     chip.textContent = "";
     chip.append(test ? "Test network" : rehearsal ? "Rehearsal" : live ? "Live on " + C.chain.name : "Practice mode");
-    chip.title = test ? "Rehearsal on Elysium's test network. Test HYPE only, it has no value" : rehearsal ? "A capped rehearsal on " + C.chain.name + " with real HYPE. Not the public launch" : live ? "The contract is deployed on " + C.chain.name : "No contract is live. Picks are scored and no money moves";
+    chip.title = test ? "Rehearsal on Elysium's test network. Test HYPE only, it has no value" : rehearsal ? "A capped rehearsal on " + C.chain.name + " with real HYPE. Not the public launch" : live ? "The contract is deployed on " + C.chain.name : C.practiceByChoice ? "Practice: picks are scored in this browser and no money moves. The live game is on the racecard" : "No contract is live. Picks are scored and no money moves";
   }
 
   for (const n of document.querySelectorAll("[data-foot-status]")) {
-    n.textContent = (test ? "Rehearsal on Elysium's test network, test HYPE only" : rehearsal ? "Capped rehearsal on " + C.chain.name + ", real HYPE" : live ? "Live on " + C.chain.name : "Practice mode, no money accepted") + " · " + (live ? "Contract " + C.grid : "No public contract yet") + " · Version " + VERSION;
+    n.textContent = (test ? "Rehearsal on Elysium's test network, test HYPE only" : rehearsal ? "Capped rehearsal on " + C.chain.name + ", real HYPE" : live ? "Live on " + C.chain.name : "Practice mode, no money accepted") + " · " + (live ? "Contract " + C.grid : C.practiceByChoice ? "The live game is on the racecard" : "No public contract yet") + " · Version " + VERSION;
   }
 
   // Wording that is only true in one mode. An element can carry the words for a live contract (data-live), for
