@@ -196,7 +196,9 @@
   }
   const secondsLeft = () => 60 - ((nowS() - S.genesis) % 60);
   const fmt = {
-    hhmm: (ms) => new Date(ms).toISOString().slice(11, 16),
+    hhmm: (ms) => (window.TremorTime ? window.TremorTime.hhmm(ms) : new Date(ms).toISOString().slice(11, 16)), // the visitor's local time (shell.js)
+    utc: (ms) => new Date(ms).toISOString().slice(11, 16),
+    zone: (window.TremorTime && window.TremorTime.zone) || "UTC",
     mmss: (s) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0"),
     hype: (wei) => wei === null || wei === undefined ? "-" : Number(E.formatEther(wei)).toFixed(3) + " " + SYM,
     num3: (wei) => Number(E.formatEther(wei)).toFixed(3),

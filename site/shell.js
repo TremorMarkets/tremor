@@ -7,7 +7,20 @@
   const test = live && !!(C.chain && C.chain.test);
   // The capped rehearsal on the real chain (/play?rehearsal=1): real HYPE, a small pot cap, not the public launch.
   const rehearsal = live && !test && !!(C.chain && C.chain.rehearsal);
-  const VERSION = "0.8" + (!live ? " practice" : test || rehearsal ? " rehearsal" : "");
+  const VERSION = "0.9" + (!live ? " practice" : test || rehearsal ? " rehearsal" : "");
+
+  // Times on the pages are the visitor's own local time, named by its short zone ("GMT", "CET", "GMT+5:30").
+  // Link previews and the docs' worked examples stay in UTC and say so.
+  const p2 = (n) => String(n).padStart(2, "0");
+  let zone = "local time";
+  try { zone = new Intl.DateTimeFormat(undefined, { timeZoneName: "short" }).formatToParts(new Date()).find((p) => p.type === "timeZoneName").value || zone; } catch (e) { /* keeps the plain words */ }
+  window.TremorTime = {
+    zone,
+    hhmm: (ms) => { const d = new Date(ms); return p2(d.getHours()) + ":" + p2(d.getMinutes()); },
+    hhmmss: (ms) => { const d = new Date(ms); return p2(d.getHours()) + ":" + p2(d.getMinutes()) + ":" + p2(d.getSeconds()); },
+    utc: (ms) => new Date(ms).toISOString().slice(11, 16)
+  };
+  for (const n of document.querySelectorAll("[data-tz]")) n.textContent = zone;
 
   for (const n of document.querySelectorAll("[data-brand]")) n.textContent = C.name || "Tremor";
 
@@ -61,12 +74,33 @@
   const fe = live && C.house && C.house.address && C.feature && Number(C.feature.every) > 0 ? Math.floor(Number(C.feature.every)) : 0;
   if (fe) {
     const every = fe === 60 ? "every hour, on the hour" : fe === 30 ? "every half hour" : "every " + fe + " minutes";
-    const nextAt = () => new Date(Math.ceil((Date.now() + 1000) / (fe * 60000)) * fe * 60000).toISOString().slice(11, 16);
+    const nextAt = () => window.TremorTime.hhmm(Math.ceil((Date.now() + 1000) / (fe * 60000)) * fe * 60000);
     for (const n of document.querySelectorAll("[data-feature]")) n.hidden = false;
     for (const n of document.querySelectorAll("[data-feature-every]")) n.textContent = every;
     for (const n of document.querySelectorAll("[data-feature-stake]")) n.textContent = String(C.feature.stake || "0.01");
     const tick = () => { for (const n of document.querySelectorAll("[data-feature-next]")) n.textContent = nextAt(); };
     tick(); setInterval(tick, 15000);
+  }
+
+  // The replacement burn fund (config.js "burnNext"): its addresses and the first moment it may buy.
+  if (C.burnNext) {
+    const X = (a) => (C.chain && C.chain.explorer ? C.chain.explorer.replace(/\/$/, "") + "/address/" + a : "");
+    for (const [k, v] of [["fund", C.burnNext.fund], ["sink", C.burnNext.sink], ["route", C.burnNext.route]]) {
+      for (const n of document.querySelectorAll("[data-next-" + k + "]")) { n.textContent = v; if (n.tagName === "A" && X(v)) n.href = X(v); }
+    }
+    for (const n of document.querySelectorAll("[data-next-from]")) n.textContent = C.burnNext.from;
+  }
+
+  // Tables (config.js "tables"): the links, the docs section and the racecard line show only once the bond
+  // contract's address is set there, which is done when the contract is deployed and the owner says go.
+  const tablesOn = live && C.tables && /^0x[0-9a-fA-F]{40}$/.test(C.tables.bond || "");
+  if (tablesOn) {
+    for (const n of document.querySelectorAll("[data-tables]")) n.hidden = false;
+    for (const n of document.querySelectorAll("[data-bond-addr]")) n.textContent = C.tables.bond;
+    for (const n of document.querySelectorAll("[data-bond-tokens]")) n.textContent = Number(C.tables.bondTokens || 1000000).toLocaleString("en-GB");
+    for (const n of document.querySelectorAll("[data-kick-pct]")) n.textContent = String(C.tables.kickbackPct || 30) + "%";
+    for (const n of document.querySelectorAll("[data-cover-hype]")) n.textContent = String(C.tables.coverHypePerMillion || 5);
+    if (C.tables.now) for (const n of document.querySelectorAll("[data-tables-now]")) { n.textContent = C.tables.now; n.hidden = false; }
   }
 
   // The house wallet's running result, read from the contract through /api/player, with a link to its record page.

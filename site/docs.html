@@ -25,8 +25,8 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/system.css?v=62">
-<link rel="stylesheet" href="/docs.css?v=62">
+<link rel="stylesheet" href="/system.css?v=68">
+<link rel="stylesheet" href="/docs.css?v=68">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -42,6 +42,7 @@
         <a href="/play">Race</a>
         <a href="/#results">Results</a>
         <a href="/#scoring">Scoring</a>
+        <a href="/tables" data-tables hidden>Tables</a>
         <a href="/docs">Docs</a>
       </nav>
       <a class="btn primary" href="/play">Racecard</a>
@@ -54,6 +55,7 @@
     <a href="/play">Race</a>
     <a href="/#results">Results</a>
     <a href="/#scoring">Scoring</a>
+    <a href="/tables" data-tables hidden>Tables</a>
     <a href="/docs">Docs</a>
     <a href="/risk">Risk and terms</a>
   </nav>
@@ -66,7 +68,7 @@
       <div class="doc-head">
         <div>
           <h1 class="h-display" id="doc-title">Docs</h1>
-          <p class="doc-meta">Version 0.8. Last updated <span class="nb">2 Dec 2026</span></p>
+          <p class="doc-meta">Version 0.9. Last updated <span class="nb">2 Dec 2026</span></p>
         </div>
         <div>
           <p class="lede">How a race is run, scored and paid, who you would be trusting, and how to check any result yourself.</p>
@@ -81,6 +83,7 @@
           <li><a href="#scoring">Scoring and the usual move</a></li>
           <li><a href="#fees">Payouts and the fee</a></li>
           <li><a href="#token">Token and the burn fund</a></li>
+          <li data-tables hidden><a href="#tables">Tables</a></li>
           <li><a href="#keeper">Prices and the keeper</a></li>
           <li><a href="#check">Check a result yourself</a></li>
           <li><a href="#contract">The contracts</a></li>
@@ -102,6 +105,7 @@
         <li><a href="#scoring">Scoring and the usual move</a></li>
         <li><a href="#fees">Payouts and the fee</a></li>
         <li><a href="#token">Token and the burn fund</a></li>
+          <li data-tables hidden><a href="#tables">Tables</a></li>
         <li><a href="#keeper">Prices and the keeper</a></li>
         <li><a href="#check">Check a result yourself</a></li>
         <li><a href="#contract">The contracts</a></li>
@@ -130,7 +134,7 @@
             <dl class="ruled">
               <div><dt>Today</dt><dd>Live on Elysium. Stakes are real HYPE, and there is no cap on a race's pool.</dd></div>
               <div><dt>Built</dt><dd>Two contracts, the game and the burn fund, plus the keeper and this site. The contracts cannot be upgraded.</dd></div>
-              <div><dt>Not done</dt><dd><span data-token-hide>The burn fund has not been pointed at a token yet, so it only collects for now.</span><span data-token hidden>The burn fund has not been pointed at the token yet, so it only collects for now.</span> There is no outside audit: the contracts had two independent internal reviews on 1 Dec 2026. The owner and the keeper are run by the same team, on separate wallets.</dd></div>
+              <div><dt>Not done</dt><dd><span data-token-hide>The burn fund has not been pointed at a token yet, so it only collects for now.</span><span data-token hidden>Nothing has been burned yet. The first burn fund cannot burn <b data-token-sym></b>: the token refuses a transfer to the address that fund burns to, so it only collects. A replacement fund was deployed on <span class="nb">2 Dec 2026</span> and can make its first buy from <span class="nb" data-next-from>4 Dec 2026</span>. The game's fee is still paid to the first fund and moves to the new one only after it has burned once.</span> There is no outside audit: the contracts had two independent internal reviews on 1 Dec 2026. The owner and the keeper are run by the same team, on separate wallets.</dd></div>
             </dl>
             <h3 class="h-sub" id="overview-words">The words used here</h3>
             <dl class="ruled">
@@ -433,7 +437,7 @@
             </div>
           </div>
           <div class="a8 doc-body">
-            <p><span data-token-hide><strong>No token address is posted here yet.</strong> Trust only an address that appears here and on <a href="https://x.com/TremorMarkets" target="_blank" rel="noopener">our X account</a>. Nothing is sold by this site.</span><span data-token hidden><strong>The token is <b data-token-sym></b></strong>, at <code class="fig" data-token-addr></code> on Elysium. <a data-token-buy href="#" rel="noopener">Where it trades</a>. It is sold on the open market, not by this site. The burn fund has not been pointed at it yet. The owner does that once and it cannot be undone, and the first buy and burn can come no sooner than two days after.</span> There is no token reward for playing. The only link between the game and a token is the burn fund.</p>
+            <p><span data-token-hide><strong>No token address is posted here yet.</strong> Trust only an address that appears here and on <a href="https://x.com/TremorMarkets" target="_blank" rel="noopener">our X account</a>. Nothing is sold by this site.</span><span data-token hidden><strong>The token is <b data-token-sym></b></strong>, at <code class="fig" data-token-addr></code> on Elysium. <a data-token-buy href="#" rel="noopener">Where it trades</a>. It is sold on the open market, not by this site. The first burn fund, the one the game pays today, cannot burn it: the token refuses a transfer to the address that fund burns to. A replacement fund was deployed on <span class="nb">2 Dec 2026</span> at <code class="fig" data-next-fund></code>, with the same rules, and the token was named on it, which cannot be undone. Its first buy can come from <span class="nb" data-next-from>4 Dec 2026</span>. It burns by sending what it buys to a sink, <code class="fig" data-next-sink></code>: a contract with no functions, so nothing can ever be moved out of it. Burned here means locked there for good. The token's total supply figure does not fall. The game's fee is still paid to the first fund, and the owner moves it to the new one only after the new one has burned once. The new fund, its sink and its buy route had one independent internal review on <span class="nb">2 Dec 2026</span> and no outside audit. Their source is public on the explorer.</span> There is no token reward for playing. The only link between the game and a token is the burn fund.</p>
 
             <h3 class="h-sub" id="token-fund">What the burn fund is</h3>
             <p>A separate public contract. The game pays its whole fee to it, and as built everything the fund receives is set aside to buy and burn. That split is fixed when the fund is deployed.</p>
@@ -441,7 +445,7 @@
               <div>
                 <h3 class="h-sub">The balance set aside can only leave by</h3>
                 <ul>
-                  <li>Buying the token the owner names and sending what was bought to a dead address, which burns it. The first buy cannot happen until two days after the token is named.</li>
+                  <li>Buying the token the owner names and sending what was bought to an address nothing can be moved out of, which burns it: a dead address on the first fund, a sink contract on the replacement. The first buy cannot happen until two days after the token is named.</li>
                   <li>Or, if no token is named within 90 days of deployment, being sent into the game's jackpot. Anyone can trigger that once the 90 days have passed. It goes into the jackpot, and with the jackpot switched off it stays there until the owner switches the jackpot on.</li>
                 </ul>
               </div>
@@ -463,14 +467,63 @@
             <h3 class="h-sub" id="token-trust">What you are trusting</h3>
             <ul>
               <li><strong>The owner names the token.</strong> It does so once, and the token can never be changed. A token that stops working, or was built to fail, would leave the balance stuck: there is no way back once it is named.</li>
-              <li><strong>The swap route.</strong> The owner names the contract that does the buying. It is not one of the two contracts described here, so read its code. A route can be used only two days after it is named, the first one included. A proposed change of route never lapses: read <code>pendingSwapper</code> and <code>swapperAt</code>.</li>
+              <li><strong>The swap route.</strong> The owner names the contract that does the buying. It is not one of the two contracts described here, so read its code. A route can be used only two days after it is named, the first one included. A proposed change of route never lapses: read <code>pendingSwapper</code> and <code>swapperAt</code>.<span data-token hidden> The route named on the replacement fund is <code class="fig" data-next-route></code>. It buys in the one pool the token trades in and can do nothing else.</span></li>
               <li><strong>The floor price.</strong> The owner sets the fewest tokens a buy must ask for per HYPE, and can change it at once to anything, zero included. The floor guards against the operator. It does not guard against the owner.</li>
-              <li><strong>Who triggers a buy.</strong> The owner, or the operator while a floor price is set. The operator is the keeper's key at launch. It chooses when and how much the fund buys and can push each buy down to the floor price. The fund does not buy by itself, and nothing makes the owner buy at all.</li>
+              <li><strong>Who triggers a buy.</strong> The owner, or the operator while a floor price is set. The operator is the keeper's key at launch. It chooses when and how much the fund buys and can push each buy down to the floor price. The fund does not buy by itself, and nothing makes the owner buy at all.<span data-token hidden> On the replacement fund no operator is named yet, so only the owner can trigger a buy, and an operator there is held to 1 HYPE a buy.</span></li>
               <li><strong>Which game it would go to.</strong> The owner names, once, the game whose jackpot would receive the balance if no token is named in time. The contract cannot check that this address is the real game. It is the owner's word, public from the moment it is set.</li>
               <li><strong>The fee address.</strong> The owner can change the address the game pays its fee to. Fees already collected still go to the old address, and all later fees would go to the new one and not to the burn fund. What the burn fund already holds would stay under its own rules.</li>
               <li><strong>No project share.</strong> The contract can split what it receives between the balance set aside to buy and burn and a project address. As built the project's part is zero, and that cannot be changed after deployment.</li>
             </ul>
             <p>None of this is a promise about the price of any token.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tables: shown once the bond contract's address is set in config.js -->
+    <section class="sec doc-sec" id="tables" aria-labelledby="h-tables" data-tables hidden>
+      <div class="wrap">
+        <div class="ticks" aria-hidden="true"></div>
+        <div class="cols">
+          <div class="a4 doc-side">
+            <div class="doc-stick">
+              <h2 class="h-section" id="h-tables">Tables</h2>
+              <ul class="doc-sub" aria-label="In this section">
+                <li><a href="#tables-bond">The bond</a></li>
+                <li><a href="#tables-join">Joining</a></li>
+                <li><a href="#tables-pay">What the host is paid</a></li>
+                <li><a href="#tables-close">When a table closes</a></li>
+                <li><a href="#tables-trust">What you are trusting</a></li>
+                <li><a class="up" href="#contents">All sections</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="a8 doc-body">
+            <p>A table is a group of players brought in by one host. The host locks a bond of <b data-token-sym>$TREMOR</b> in a public contract and shares a link. Players stake exactly as before, from their own wallets and through the same game contract: the host never holds anyone's money. Holding the token earns nothing. Locking it and bringing players does. <a href="/tables">See the tables</a>.</p>
+            <p data-tables-now hidden></p>
+
+            <h3 class="h-sub" id="tables-bond">The bond</h3>
+            <p>To open a table a wallet needs at least <span class="fig" data-bond-tokens>1,000,000</span> <span data-token-sym>$TREMOR</span> locked in the bond contract, <code class="fig" data-bond-addr></code>. The contract has no owner and cannot be upgraded. Tokens come out only by notice: giving notice on an amount stops it counting at once, and it can be taken out 7 days later. Notice can be withdrawn. Giving notice on more restarts the wait for everything already under notice. Tokens sent to the contract by a plain transfer, without its lock function, cannot be got back.</p>
+
+            <h3 class="h-sub" id="tables-join">Joining</h3>
+            <p>A wallet joins a table by signing a message in the wallet itself. It costs nothing and moves no money. The first join is for good and cannot be moved to another table. A table takes members only while its host's bond is at least the size above.</p>
+
+            <h3 class="h-sub" id="tables-pay">What the host is paid</h3>
+            <ul>
+              <li>Each race's fee is shared among the wallets in it in proportion to their stakes, and a table is credited with its members' shares. All of the fee still goes to the burn fund as before: the host is paid from the project's own tokens, not from the fee.</li>
+              <li>The host's own play never counts for its own table. A race the house wallet was in counts for no table. A cancelled race has no fee.</li>
+              <li>A race counts for a table only if the host's bond was at least the size when the race was settled.</li>
+              <li>The kickback is <span class="fig" data-kick-pct>30%</span> of the credited fees, on at most <span class="fig" data-cover-hype>5</span> HYPE of a week's fees for each 1,000,000 tokens of the lowest bond the host held that week. In a table's first week the lowest bond is taken from the moment it opened.</li>
+              <li>It is paid in the token at that week's price: the HYPE the burn fund spent that week divided by the tokens it burned. In a week in which the burn fund did not buy, no kickback accrues.</li>
+              <li>The project pays it by hand once a week from a public purse of tokens. At most 5% of what the purse holds is paid in one week, and if the claims come to more, all are scaled down together. Every statement and payment is on the table's page.</li>
+              <li>A week runs from Monday 00:00 to the next Monday 00:00 UTC.</li>
+            </ul>
+
+            <h3 class="h-sub" id="tables-close">When a table closes</h3>
+            <p>A table whose host's bond was under the size for the whole of two weeks in a row is closed. It earns nothing and takes no members, and its members are free to join another table.</p>
+
+            <h3 class="h-sub" id="tables-trust">What you are trusting</h3>
+            <p>The bond contract has had one independent review and no outside audit. The kickback is a promise by the project, paid by hand for now from a purse that is finite. A host is paid to bring players to a real money game that has no licence. That may be unlawful where the host or the players are, and the risk is the host's own.</p>
           </div>
         </div>
       </div>
@@ -925,7 +978,7 @@
               <details><summary>Why did I get my whole stake back?</summary><p>One of four things happened. You were the only wallet in that race. Or none of the backed markets moved at all. Or the keeper cancelled the race. Or the race went unsettled for an hour and somebody cancelled it. In each case every stake in that race is returned in full and no fee is taken.</p></details>
               <details><summary>Why did I get part of my stake back?</summary><p>Your runner lost to a runner with less on it than yours. The winner's backers can take from your runner only as much as is staked on theirs. The rest was never matched, so it comes back to you with no fee.</p></details>
               <details><summary>Is there a jackpot?</summary><p>Not at launch. The contract contains a jackpot feature that is switched off: nothing feeds it and nothing is paid from it. The owner can switch it on later for races that have no entry yet.</p></details>
-              <details><summary>What is the burn fund?</summary><p>A separate public contract that receives the whole fee. Nothing goes to the project. What it holds can only leave by buying the token the owner names and burning it, or, if no token is named within 90 days of deployment, by being sent into the game's jackpot. <span data-token-hide>No token has been named to it yet, so for now it builds up.</span><span data-token hidden>It has not been pointed at the token yet, so for now it builds up.</span> The owner names the token and the contract that buys it, so you are trusting the owner here (see <a href="#token-trust">What you are trusting</a>).</p></details>
+              <details><summary>What is the burn fund?</summary><p>A separate public contract that receives the whole fee. Nothing goes to the project. What it holds can only leave by buying the token the owner names and burning it, or, if no token is named within 90 days of deployment, by being sent into the game's jackpot. <span data-token-hide>No token has been named to it yet, so for now it builds up.</span><span data-token hidden>The first fund cannot burn the token (the token refuses the transfer that fund burns with), so for now it builds up. A replacement fund was deployed on <span class="nb">2 Dec 2026</span>, can make its first buy from <span class="nb" data-next-from>4 Dec 2026</span>, and takes over the game's fee once it has burned once.</span> The owner names the token and the contract that buys it, so you are trusting the owner here (see <a href="#token-trust">What you are trusting</a>).</p></details>
               <details><summary>Who decides the prices?</summary><p>Hyperliquid's candles decide them. The keeper copies them to the contract and is trusted to do so honestly. You can check any race against Hyperliquid yourself.</p></details>
               <details><summary>Can the owner take my stake?</summary><p>The game has no owner function that moves stakes. The owner can change the fee, up to 15%, and the jackpot terms, but only for races that have no entry yet. The owner can also change the minimum stake and the pool cap at once and pause new entries, which can only refuse new money. The burn fund is different: through the swap route it names, the owner can take what that fund holds.</p></details>
               <details><summary>What if the keeper stops?</summary><p>Races stop settling. After one hour anyone can cancel an unsettled race, and every stake comes back.</p></details>
@@ -947,6 +1000,12 @@
           </div>
           <div class="a8 doc-body">
             <dl class="doc-log">
+              <div><dt><span class="fig">0.9</span></dt><dd>Tables, and a burn fund that can burn the token.
+                <ul>
+                  <li>Tables are open. A host locks a bond of the token in a public contract, shares a link, and is paid a share of the fees its players generate. Players stake exactly as before. <a href="#tables">The rules for tables</a>.</li>
+                  <li>The first burn fund cannot burn the token, because the token refuses the transfer that fund burns with. A replacement fund, its sink and its buy route are deployed, and the token is named on the new fund. Nothing has been burned yet. <a href="#token">Where the burn stands</a>.</li>
+                </ul>
+              </dd></div>
               <div><dt><span class="fig">0.8</span></dt><dd>Your record on the racecard, and the fixes from a full review.
                 <ul>
                   <li>With a wallet connected the racecard shows your record: races won of races run, what you staked on them and what came back. It is read from the contract, and every wallet has a public record page with the same figures, the house wallet included.</li>
@@ -959,6 +1018,8 @@
                   <li>Links to the contracts go to Kinetiq's explorer, which shows the verified source.</li>
                   <li>The house wallet's running result is shown beside its disclosure, wins and losses alike. It now also stays out against a wallet that has won a set amount from it within a day, so one player cannot use up its whole limit.</li>
                   <li>A visitor with no HYPE yet can practise free on the racecard: no wallet and no money, with picks scored in the browser against live prices.</li>
+                  <li>Times on the pages are shown in your own time zone, with its name beside them. Link previews, saved result cards and the worked examples in these docs stay in UTC.</li>
+                  <li>The home page opens on a calm first screen. The live race and the rest follow below it.</li>
                   <li>On the home page the day's figures are held back until a day's stakes pass 1 HYPE. They stay public at <code>/api/stats</code>.</li>
                 </ul>
               </dd></div>
@@ -1032,6 +1093,7 @@
       </div>
       <nav class="foot-nav" aria-label="Footer">
         <a href="/play">Racecard</a>
+        <a href="/tables" data-tables hidden>Tables</a>
         <a href="/#results">Results</a>
         <a href="/#scoring">Scoring</a>
         <a href="/docs">Docs</a>
@@ -1050,8 +1112,8 @@
   </div>
 </footer>
 
-<script src="/config.js?v=62"></script>
-<script src="/shell.js?v=62"></script>
+<script src="/config.js?v=68"></script>
+<script src="/shell.js?v=68"></script>
 <script>
 (() => {
   "use strict";

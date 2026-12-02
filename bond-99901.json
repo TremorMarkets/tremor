@@ -1,0 +1,14 @@
+{
+  "chainId": 99901,
+  "address": "0x7Ae96cC23EbD5a6eC0AaDaeC393380A38945c1dc",
+  "token": "0x5b601A07748cE9868dD46012EbC7F7ecFb640871",
+  "symbol": "TREMOR",
+  "noticeSeconds": 604800,
+  "args": [
+    "0x5b601A07748cE9868dD46012EbC7F7ecFb640871",
+    604800
+  ],
+  "block": 15220086,
+  "gasUsed": "603786",
+  "deployedAt": "2026-12-02T07:43:45.951Z"
+}

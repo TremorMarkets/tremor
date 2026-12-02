@@ -20,7 +20,14 @@ window.GRID_CONFIG = {
   privyAppId: "cmx4xyo2900480gi9e2r8p8cx", // Privy app id (public). Empty = use the browser's own wallet.
   // A capped rehearsal on Elysium before the public switch: fill these, then open /play?rehearsal=1.
   rehearsal: { grid: "0x2a4Dc474f00E54c8d48425b958747c3B6fb83F2d", burn: "0x7e0f59F19Ed5011cCbf4F2bE45E7B7c7DE783C0B" },
-  token: { symbol: "", address: "", buyUrl: "" },
+  token: { symbol: "TREMOR", address: "0x5b601A07748cE9868dD46012EbC7F7ecFb640871", buyUrl: "" },
+  // Tables (hosts who lock a bond and bring players). An empty bond means tables are not open. bondTokens is whole tokens.
+  // "now" is where things stand today, shown on the tables pages and in Docs. Empty it when it stops being true.
+  tables: { bond: "0x7Ae96cC23EbD5a6eC0AaDaeC393380A38945c1dc", bondTokens: "1000000", kickbackPct: 30, coverHypePerMillion: 5,
+    now: "Where it stands today: nothing has been paid and nothing is accruing yet. The kickback is priced from the burn fund's own buys, and the fund that can burn the token makes its first buy no sooner than 4 Dec 2026. The purse that pays hosts has not been funded yet" },
+  // The replacement burn fund (deployed 2 Dec 2026). The game's fee still goes to "burn" above until this one has
+  // burned once. "from" is the first moment it may buy: two days after the token was named on it.
+  burnNext: { fund: "0xfc75B490E000121D7e92BbdA75210B6fdf78f76D", sink: "0x8F71186a9AEB566bFc6dCc5026D3C1a82d09C07f", route: "0xeB6E3cDE599058DBDBa0759523174630bdB28695", from: "4 Dec 2026, 07:44 UTC" },
   hlApi: "https://api.hyperliquid.xyz/info",
   hlWs: "wss://api.hyperliquid.xyz/ws",
   // As built in Grid.sol and BurnFund.sol. Shown before a contract is live, then read from the contracts.

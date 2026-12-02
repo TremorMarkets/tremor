@@ -15,9 +15,11 @@
   const round = rawR !== null && /^\d{1,9}$/.test(rawR) ? Number(rawR) : null;
 
   // ---- formatting
-  const hhmm = (ms) => new Date(ms).toISOString().slice(11, 16);
+  // The visitor's local time and its short zone name (shell.js). Link previews made on the server stay in UTC.
+  const TT = window.TremorTime || { hhmm: (ms) => new Date(ms).toISOString().slice(11, 16), zone: "UTC" };
+  const hhmm = (ms) => TT.hhmm(ms), ZONE = TT.zone;
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  const dayOf = (ms) => { const d = new Date(ms); return d.getUTCDate() + " " + MONTHS[d.getUTCMonth()] + " " + d.getUTCFullYear(); };
+  const dayOf = (ms) => { const d = new Date(ms); return d.getDate() + " " + MONTHS[d.getMonth()] + " " + d.getFullYear(); };
   const hype = (wei) => {
     const v = Number(BigInt(wei)) / 1e18;
     if (v === 0) return "0 " + SYM;
@@ -81,14 +83,14 @@
     }
 
     slip.hidden = false;
-    put($("v-time"), fig(t + " UTC"), ", " + dayOf(d.raceAt));
-    let title = "The " + t + " UTC race", lede = "", show = ["time", "pool", "tx"];
+    put($("v-time"), fig(t + " " + ZONE), ", " + dayOf(d.raceAt));
+    let title = "The " + t + " " + ZONE + " race", lede = "", show = ["time", "pool", "tx"];
 
     if (d.status === "settled") {
       const w = d.runners[d.winner], o = w.open !== null ? Number(w.open) : null, c = w.close !== null ? Number(w.close) : null;
       const move = o ? (c - o) / o : null;
       title = coin(d.winner) + " won the " + t + " race";
-      document.title = coin(d.winner) + " won the " + t + " UTC race · Tremor";
+      document.title = coin(d.winner) + " won the " + t + " " + ZONE + " race · Tremor";
       lede = w.reading !== null
         ? coin(d.winner) + " moved " + pct(move, true) + " in the minute, " + w.reading.toFixed(2) + " times its usual move, the best reading among the runners somebody backed."
         : coin(d.winner) + " had the best reading among the runners somebody backed.";
@@ -119,7 +121,7 @@
       runCheck(d);
     } else if (d.status === "cancelled") {
       title = "The " + t + " race was cancelled";
-      document.title = "The " + t + " UTC race was cancelled · Tremor";
+      document.title = "The " + t + " " + ZONE + " race was cancelled · Tremor";
       lede = "The race was cancelled and every stake can be collected back.";
       show = ["time", "why", "pool", "tx"];
       put($("v-why"), d.cancel.text);
@@ -127,12 +129,12 @@
       field(d, false);
     } else if (d.status === "empty") {
       title = "Nobody entered the " + t + " race";
-      document.title = "No entries in the " + t + " UTC race · Tremor";
+      document.title = "No entries in the " + t + " " + ZONE + " race · Tremor";
       lede = "No one backed a runner, so the race has no result.";
       show = ["time", "tx"];
     } else {
       const msg = {
-        open: ["The " + t + " race is open", "Entries are open. The race is run over the minute that starts at " + t + " UTC and the result is posted on chain after it. This page refreshes itself."],
+        open: ["The " + t + " race is open", "Entries are open. The race is run over the minute that starts at " + t + " " + ZONE + " and the result is posted on chain after it. This page refreshes itself."],
         racing: ["The " + t + " race is running", "The minute is being raced. The result is posted on chain soon after it ends. This page refreshes itself."],
         waiting: ["The " + t + " race is waiting for its result", "The minute is over and the result is not posted yet. This page refreshes itself."],
         stuck: ["The " + t + " race has no result", "The result was not posted within an hour. Anyone can cancel the race on the contract, and every stake can then be collected."]

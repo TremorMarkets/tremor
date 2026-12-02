@@ -277,7 +277,7 @@
       return { table, cap, body };
     };
     const now = mk(["Place", "Runner", "Reading, times usual", "Note"]);
-    const past = mk(["Race, UTC", "Runner marked", "Reading, times usual", "Margin", "Second", "Note"]);
+    const past = mk(["Race, " + ((window.TremorTime && window.TremorTime.zone) || "UTC"), "Runner marked", "Reading, times usual", "Margin", "Second", "Note"]);
     alt.append(now.table, past.table);
     canvas.insertAdjacentElement("afterend", alt);
     if (!canvas.hasAttribute("role")) canvas.setAttribute("role", "img");
@@ -298,7 +298,7 @@
       if (!f) { put(now.cap, "The runner list is loading"); return; }
       const L = leader(f), mine = new Set(opt.picks ? opt.picks() : []);
       const j = T.joined ? T.joined() : null;
-      let c = (f.frozen ? "Final order of the " : "Running order of the ") + hhmm(f.minute) + " UTC race" + (f.frozen ? "" : " at second " + Math.floor(f.sec)) + ". A reading is the runner's move divided by its usual one minute move";
+      let c = (f.frozen ? "Final order of the " : "Running order of the ") + hhmm(f.minute) + " " + ((window.TremorTime && window.TremorTime.zone) || "UTC") + " race" + (f.frozen ? "" : " at second " + Math.floor(f.sec)) + ". A reading is the runner's move divided by its usual one minute move";
       if (!f.frozen && j !== null && j > LATE) c += ". Joined at :" + two(j) + ", the earlier path was not recorded";
       if (!f.frozen && j === null) c += ". " + (S.feed === "down" ? "Prices are paused" : "Reading Hyperliquid");
       const said = call(L);
@@ -586,7 +586,7 @@
         const s = slots.find((q) => hover.x >= q.x && hover.x <= q.x + q.w && q.w > 20);
         let title = null, rows = [], x = hover.x;
         if (s && !s.live && s.d) {
-          title = [[hhmm(s.t), "m", 500], [" UTC", "s", 400]];
+          title = [[hhmm(s.t), "m", 500], [" " + ((window.TremorTime && window.TremorTime.zone) || "UTC"), "s", 400]];
           const list = [s.d.win].concat(s.d.order.filter((i) => i !== s.d.win)).slice(0, 4);
           rows = list.map((i) => ({ coin: S.card.coins[i], v: s.d.r[i], on: i === s.d.win && s.d.kind === "won" }));
           if (s.d.kind === "won" && s.d.margin !== null) rows.push({ note: "Won by " + s.d.margin.toFixed(2) + " from " + S.card.coins[s.d.second] });

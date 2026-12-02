@@ -13,6 +13,8 @@
 //   node keeper/admin.mjs pay-treasury               anyone: move collected fees from the game to the burn fund
 //   node keeper/admin.mjs withdraw                   anyone: send the project's share from the burn fund to the payee
 //   node keeper/admin.mjs set-token 0xToken 0xSwapper    once, for good
+//   BURN=0xNewFund node keeper/admin.mjs burn-set-grid   a new burn fund is told which game pays it (once, for good)
+//   node keeper/admin.mjs set-treasury 0xNewFund         the game's fees go to another fund from now on
 //   node keeper/admin.mjs set-floor 1000             least tokens per HYPE any buy must return (18 decimal units
 //                                                    per HYPE). The keeper cannot buy until this is set
 //   node keeper/admin.mjs burn 1.5 1000              buy and burn: HYPE to spend, least tokens to accept
@@ -77,6 +79,10 @@ const acts = {
   "max-pot": () => [grid, "setMaxPot", [ethers.parseEther(need(a1, "amount"))]],
   "pay-treasury": () => [grid, "payTreasury", []],
   "withdraw": () => [need(burn, "burn fund address"), "withdraw", []],
+  // For a new burn fund (BURN=<its address>): tell it which game pays it. Once, for good.
+  "burn-set-grid": () => [need(burn, "burn fund address"), "setGrid", [ethers.getAddress(GRID)]],
+  // Points the game's fees at another fund. The game pays what it still owes to the old one in the same transaction.
+  "set-treasury": () => [grid, "setTreasury", [ethers.getAddress(need(a1, "the new fund's address"))]],
   "set-token": () => [need(burn, "burn fund address"), "setToken", [ethers.getAddress(need(a1, "token")), ethers.getAddress(need(a2, "swapper"))]],
   "set-floor": () => [need(burn, "burn fund address"), "setFloor", [ethers.parseEther(need(a1, "tokens per HYPE"))]],
   "burn": () => [need(burn, "burn fund address"), "buyAndBurn", [ethers.parseEther(need(a1, "amount")), ethers.parseEther(need(a2, "least tokens"))]],
@@ -84,6 +90,30 @@ const acts = {
 };
 
 if (cmd === "status") { await status(); process.exit(0); }
+
+// set-token is permanent, and the fund burns by sending to the dead address. A token that refuses that transfer
+// (as $TREMOR does: it reverts on a transfer to 0x...dEaD) would make every buy fail for good and close the route
+// back to players. So the transfer is tried as a read first, and the command refuses to go on if it does not pass.
+if (cmd === "set-token") {
+  // The first fund burns to the dead address. The replacement (BurnFundV2) burns to its own sink: ask it.
+  let DEAD = "0x000000000000000000000000000000000000dEaD";
+  try { DEAD = await new ethers.Contract(burn.target, ["function sink() view returns (address)"], provider).sink(); console.log("this fund burns to its sink", DEAD); } catch (e) { /* the first fund has no sink */ }
+  const t = ethers.getAddress(need(a1, "token"));
+  const data = new ethers.Interface(["function transfer(address,uint256) returns (bool)"]).encodeFunctionData("transfer", [DEAD, 0n]);
+  let ok = false, why = "";
+  try {
+    const out = await provider.call({ from: burn, to: t, data });
+    ok = out === "0x" || BigInt(out) === 1n;
+    if (!ok) why = "the token answered false";
+  } catch (e) { why = (e.shortMessage || e.message || "it reverted").slice(0, 100); }
+  if (!ok) {
+    console.error("REFUSED: this token does not accept a transfer to where this fund burns, " + DEAD + " (" + why + ").");
+    console.error("This burn fund burns by sending there, and set-token can never be undone. Nothing was sent.");
+    console.error("Use a burn fund whose sink the token accepts (see design/tables/review-bond.md, finding C1).");
+    process.exit(1);
+  }
+  console.log("checked: the token accepts a transfer to where this fund burns");
+}
 if (!acts[cmd]) { console.error("unknown command " + cmd); process.exit(1); }
 const [c, fn, args] = acts[cmd]();
 console.log((LIVE ? "SENDING " : "dry run: would send ") + fn + "(" + args.map(String).join(", ") + ") to " + c.target + " on chain " + chainId);

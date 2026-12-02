@@ -720,7 +720,7 @@
     if (!list.length) {
       N.logTable.hidden = true;
       N.logEmpty.hidden = false;
-      put(N.logEmpty, REAL ? "No race has had a stake in the last four hours. A race appears here once it had a stake and its result is posted" : "No races recorded yet. The first result lands after " + hhmm(nextRace()) + " UTC");
+      put(N.logEmpty, REAL ? "No race has had a stake in the last four hours. A race appears here once it had a stake and its result is posted" : "No races recorded yet. The first result lands after " + hhmm(nextRace()) + " " + fmt.zone);
       renderForm();
       return;
     }
@@ -785,6 +785,29 @@
   }
   T.on("log", renderLog);
 
+  // ---------------------------------------------------------------- your table
+  // Once tables are open (config "tables.bond"), a connected wallet sees which table it is at, or hosts.
+  const TABLES_ON = REAL && C.tables && /^0x[0-9a-fA-F]{40}$/.test(C.tables.bond || "") && C.chain.id !== 31337;
+  async function loadTable() {
+    const row = document.getElementById("tableRow"), val = document.getElementById("tableAt"), k = document.getElementById("tableK");
+    if (!row || !val) return;
+    const me = S.account;
+    row.hidden = true;
+    if (!TABLES_ON || !me) return;
+    try {
+      const r = await fetch("/api/member?a=" + me);
+      const j = r.ok ? await r.json() : null;
+      if (S.account !== me || !j || !j.open) return;
+      const t = (j.member && j.member.table) || j.hosts;
+      if (!t) return;
+      put(k, j.member ? "Your table" : "You host");
+      const a = el("a", "", t.name); a.href = "/table?c=" + t.code;
+      val.textContent = ""; val.append(a);
+      row.hidden = false;
+    } catch (e) { /* the row stays hidden */ }
+  }
+  T.on("account", loadTable);
+
   // ---------------------------------------------------------------- free practice
   // On the live site the racecard offers practice to a visitor with no HYPE yet (/play?practice=1: no wallet, no
   // money, picks scored in this browser). In practice reached that way, the line leads back to the live game.
@@ -811,7 +834,7 @@
     const next = Math.ceil(race / (FE * 60000)) * FE * 60000;
     n.textContent = "";
     if (mine) n.append("Feature race: the house wallet enters this one first, so there is a runner to beat");
-    else n.append("Next feature race at ", el("span", "fig", hhmm(next)), " UTC. The house wallet enters it first");
+    else n.append("Next feature race at ", el("span", "fig", hhmm(next)), " " + fmt.zone + ". The house wallet enters it first");
     n.hidden = false;
   }
   T.on("minute", renderFeature);
@@ -910,7 +933,7 @@
     g.textBaseline = "alphabetic";
     g.fillStyle = text; g.font = "600 34px " + sans; g.fillText(C.name || "Tremor", 146, 102);
     g.fillStyle = text2; g.font = "400 26px " + sans; g.textAlign = "right";
-    g.fillText(hhmm(r.t) + " UTC race", W - 80, 102); g.textAlign = "left";
+    g.fillText(fmt.utc(r.t) + " UTC race", W - 80, 102); // a card is shared, so it carries UTC g.textAlign = "left";
     // The market and how far it moved against its own usual move.
     let size = 150;
     g.font = "600 " + size + "px " + sans;

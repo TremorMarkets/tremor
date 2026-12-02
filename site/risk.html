@@ -25,8 +25,8 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/system.css?v=62">
-<link rel="stylesheet" href="/docs.css?v=62">
+<link rel="stylesheet" href="/system.css?v=68">
+<link rel="stylesheet" href="/docs.css?v=68">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -42,6 +42,7 @@
         <a href="/play">Race</a>
         <a href="/#results">Results</a>
         <a href="/#scoring">Scoring</a>
+        <a href="/tables" data-tables hidden>Tables</a>
         <a href="/docs">Docs</a>
       </nav>
       <a class="btn primary" href="/play">Racecard</a>
@@ -54,6 +55,7 @@
     <a href="/play">Race</a>
     <a href="/#results">Results</a>
     <a href="/#scoring">Scoring</a>
+    <a href="/tables" data-tables hidden>Tables</a>
     <a href="/docs">Docs</a>
     <a href="/risk">Risk and terms</a>
   </nav>
@@ -193,6 +195,7 @@
             <p>Neither the owner nor the keeper has a function that moves stakes. They are trusted for other things, and so are three more.</p>
             <dl class="ruled doc-points">
               <div><dt>The keeper, for prices</dt><dd><p>The keeper is a program run by the project. It posts the Hyperliquid prices that decide every race and can cancel any race after seeing the result, so a dishonest keeper with a stake of its own can pick winners and void its losses.</p><p>The contract does not check those prices itself. Any race can be checked against Hyperliquid by anyone.</p></dd></div>
+              <div data-tables hidden><dt>Tables, for a host</dt><dd><p>A host locks tokens in a contract that has no owner and gives them back only after 7 days of notice. It has had one independent review and no outside audit. What a host is paid is a promise by the project, paid by hand each week from a purse of tokens that is finite, and nothing accrues in a week in which the burn fund did not buy. A host is paid to bring players to a real money game that has no licence. That may be unlawful where the host or the players are, and the risk is the host's own. <a href="/docs#tables">The rules for tables</a></p></dd></div>
               <div data-house hidden><dt>The house wallet, as your opponent</dt><dd><p>A wallet run by the project, <code class="fig" data-house-addr></code>, takes the other side when a player would otherwise be alone in a race, for up to <span class="fig" data-house-max>0.05</span> HYPE a race. It stops when it has lost a set amount or runs low, and a lone player is then refunded as before. It also stays out against a wallet that has won a set amount from it within a day, and that wallet is then refunded when it is alone.<span data-feature hidden> At the feature race, <span data-feature-every>every hour, on the hour</span>, it does not wait for a player: it enters first with <span class="fig" data-feature-stake>0.01</span> HYPE on the runner in the best recent form, and adds to its stake to match one player as usual.</span> It enters before the race starts, through the same contract, and pays the same fee as anyone. It backs the runner in the best recent form that nobody else has backed, worked out from the same public prices the racecard shows. That is an edge over a blind pick: on about two days of saved prices, a wallet picking this way beat a random pick in about 6 races in 10. A player who reads form and picks first has the edge instead: on the same saved prices the house wallet then won about 45 races in 100. The same project also runs the keeper, which can cancel a race it has not settled</p><p class="note" data-house-record hidden></p></dd></div>
               <div><dt>The owner, for the terms</dt><dd><p>The owner can pause entries, change the minimum stake and the pool cap at once, set the fee up to 15% for races not yet entered, send future fees anywhere, and replace the keeper after a day of notice. It has no function that moves stakes.</p><p>The owner can also switch the jackpot on, for races that have no entry yet. Only the change of keeper carries notice.</p></dd></div>
               <div><dt>The operator, for the burn fund's buys</dt><dd>The operator is the keeper's key at launch. It chooses when and how much the burn fund buys and can push each buy down to the owner's floor price.</dd></div>
@@ -337,6 +340,7 @@
       </div>
       <nav class="foot-nav" aria-label="Footer">
         <a href="/play">Racecard</a>
+        <a href="/tables" data-tables hidden>Tables</a>
         <a href="/#results">Results</a>
         <a href="/#scoring">Scoring</a>
         <a href="/docs">Docs</a>
@@ -355,8 +359,8 @@
   </div>
 </footer>
 
-<script src="/config.js?v=62"></script>
-<script src="/shell.js?v=62"></script>
+<script src="/config.js?v=68"></script>
+<script src="/shell.js?v=68"></script>
 <script>
 (() => {
   "use strict";

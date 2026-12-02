@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A table · Tremor</title>
+<meta name="description" content="One table in Tremor: its host, its bond, who is at it and what it has earned">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tremor">
+<meta property="og:url" content="https://tremor.markets/table">
+<meta property="og:title" content="A table in Tremor">
+<meta property="og:description" content="One table in Tremor: its host, its bond, who is at it and what it has earned">
+<meta property="og:image" content="https://tremor.markets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@TremorMarkets">
+<meta name="twitter:title" content="A table in Tremor">
+<meta name="twitter:description" content="One table in Tremor: its host, its bond, who is at it and what it has earned">
+<meta name="twitter:image" content="https://tremor.markets/og.png">
+<meta name="theme-color" content="#03070d">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/system.css?v=68">
+<link rel="stylesheet" href="/tables.css?v=68">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Tremor home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 17a8.5 8.5 0 0 1 17 0"/><path d="M7.5 17a4.5 4.5 0 0 1 9 0"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg>
+      <span data-brand>Tremor</span>
+    </a>
+    <span class="chip" data-mode>Live on Elysium</span>
+    <div class="head-right">
+      <nav class="nav" aria-label="Main">
+        <a href="/play">Race</a>
+        <a href="/#results">Results</a>
+        <a href="/#scoring">Scoring</a>
+        <a href="/tables" data-tables hidden>Tables</a>
+        <a href="/docs">Docs</a>
+      </nav>
+      <a class="btn primary" href="/play">Racecard</a>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="menu" id="menu" aria-label="Menu" hidden>
+    <a href="/play">Race</a>
+    <a href="/#results">Results</a>
+    <a href="/#scoring">Scoring</a>
+    <a href="/tables" data-tables hidden>Tables</a>
+    <a href="/docs">Docs</a>
+    <a href="/risk">Risk and terms</a>
+  </nav>
+</header>
+
+
+<main id="main">
+
+  <section class="tb-top" aria-labelledby="tt-title">
+    <div class="wrap">
+      <div class="cols">
+        <div class="a6 tb-head">
+          <h1 class="h-display" id="tt-title">Loading the table</h1>
+          <p class="lede" id="tt-lede"></p>
+          <div class="tb-actions">
+            <button class="btn ghost" type="button" id="tt-copy" hidden>Copy the link to join</button>
+            <a class="btn ghost" href="/tables" id="tt-all" hidden>All tables</a>
+          </div>
+          <p class="note" id="tt-copied" role="status" aria-live="polite"></p>
+        </div>
+        <div class="a6">
+          <dl class="ruled" id="tt-slip" hidden>
+            <div><dt>Host</dt><dd id="tt-host"></dd></div>
+            <div><dt>Bond</dt><dd id="tt-bond"></dd></div>
+            <div id="tt-notice-row" hidden><dt>Under notice</dt><dd id="tt-notice"></dd></div>
+            <div><dt>Members</dt><dd id="tt-members"></dd></div>
+            <div><dt>State</dt><dd id="tt-state"></dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="tt-missing" hidden aria-label="No such table">
+    <div class="wrap">
+      <div class="ticks" aria-hidden="true"></div>
+      <p class="h-sub" id="tt-missing-line">No such table</p>
+      <a class="link-arrow" href="/tables" data-tables-link>See all tables</a>
+    </div>
+  </section>
+
+  <section class="sec" id="tt-join-sec" hidden aria-labelledby="tt-join-title">
+    <div class="wrap">
+      <div class="ticks" aria-hidden="true"></div>
+      <div class="cols">
+        <div class="a5 tb-head">
+          <h2 class="h-section" id="tt-join-title">Join this table</h2>
+          <p class="body" id="tt-join-line">Sign one message in your wallet to join. You play as you do now, from your own wallet</p>
+        </div>
+        <div class="a7 tb-head">
+          <div class="tb-actions">
+            <button class="btn primary" type="button" id="tt-join">Join this table</button>
+            <button class="btn ghost" type="button" id="tt-direct" hidden>Use this browser's wallet</button>
+          </div>
+          <p class="note" id="tt-join-status" role="status" aria-live="polite"></p>
+          <p class="note">Joining costs nothing, moves no money and cannot be undone. Your stakes stay in your own wallet and the game contract</p>
+          <button class="link tb-linkbtn" type="button" id="tt-host-connect">Host of this table? Connect your wallet to open the desk</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="tt-desk-sec" hidden aria-labelledby="tt-desk-title">
+    <div class="wrap">
+      <div class="ticks" aria-hidden="true"></div>
+      <div class="cols">
+        <div class="a5 tb-head">
+          <h2 class="h-section" id="tt-desk-title">Host's desk</h2>
+          <p class="body">Your bond is what lets this table take members and earn. Give notice only when you mean to take tokens out</p>
+          <dl class="ruled" id="tt-desk-slip">
+            <div><dt>Bond</dt><dd id="tt-d-bond"></dd></div>
+            <div><dt>Under notice</dt><dd id="tt-d-notice"></dd></div>
+            <div><dt>Time left on the notice</dt><dd id="tt-d-left"></dd></div>
+            <div><dt>$TREMOR in your wallet</dt><dd id="tt-d-wallet"></dd></div>
+          </dl>
+        </div>
+        <div class="a7">
+          <div class="tb-box" id="tt-out-box">
+            <h3 class="h-sub">Take out</h3>
+            <p class="body" id="tt-out-line"></p>
+            <div class="tb-actions"><button class="btn primary" type="button" id="tt-out" disabled>Take out</button></div>
+            <p class="note tb-status" id="tt-out-status" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="tb-box">
+            <h3 class="h-sub">Lock more</h3>
+            <form class="tb-form" id="tt-lock-form" novalidate>
+              <label for="tt-lock-amount">Amount to lock, in whole $TREMOR</label>
+              <div class="tb-row">
+                <input class="input fig" id="tt-lock-amount" inputmode="numeric" autocomplete="off" spellcheck="false">
+                <button class="btn primary" type="submit" id="tt-lock-go">Lock more</button>
+              </div>
+            </form>
+            <p class="note tb-status" id="tt-lock-status" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="tb-box">
+            <h3 class="h-sub">Give notice</h3>
+            <p class="body">Tokens under notice stop counting at once and can be taken out after 7 days. The wait starts again for everything already under notice</p>
+            <form class="tb-form" id="tt-notice-form" novalidate>
+              <label for="tt-notice-amount">Amount to put under notice, in whole $TREMOR</label>
+              <div class="tb-row">
+                <input class="input fig" id="tt-notice-amount" inputmode="numeric" autocomplete="off" spellcheck="false">
+                <button class="btn ghost" type="button" id="tt-notice-all">All</button>
+                <button class="btn primary" type="submit" id="tt-notice-go">Give notice</button>
+              </div>
+            </form>
+            <p class="note tb-warn" id="tt-notice-warn" hidden></p>
+            <p class="note tb-status" id="tt-notice-status" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="tb-box" id="tt-wd-box">
+            <h3 class="h-sub">Withdraw notice</h3>
+            <p class="body">Put tokens that are under notice back into the bond</p>
+            <form class="tb-form" id="tt-wd-form" novalidate>
+              <label for="tt-wd-amount">Amount to put back, in whole $TREMOR</label>
+              <div class="tb-row">
+                <input class="input fig" id="tt-wd-amount" inputmode="numeric" autocomplete="off" spellcheck="false">
+                <button class="btn ghost" type="button" id="tt-wd-all">All</button>
+                <button class="btn primary" type="submit" id="tt-wd-go">Withdraw notice</button>
+              </div>
+            </form>
+            <p class="note tb-status" id="tt-wd-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="tt-week-sec" hidden aria-labelledby="tt-week-title">
+    <div class="wrap">
+      <div class="ticks" aria-hidden="true"></div>
+      <h2 class="h-section" id="tt-week-title">This week so far</h2>
+      <p class="note tb-lead" id="tt-week-note"></p>
+      <dl class="ruled" id="tt-week"></dl>
+    </div>
+  </section>
+
+  <section class="sec" id="tt-past-sec" hidden aria-labelledby="tt-past-title">
+    <div class="wrap">
+      <div class="ticks" aria-hidden="true"></div>
+      <h2 class="h-section" id="tt-past-title">Past weeks</h2>
+      <p class="note tb-lead">Weeks run Monday to Sunday, UTC. The kickback is paid by the project by hand, and each payment is listed under its week</p>
+      <div class="tb-weeks" id="tt-past"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="tt-mem-sec" hidden aria-labelledby="tt-mem-title">
+    <div class="wrap">
+      <div class="ticks" aria-hidden="true"></div>
+      <h2 class="h-section" id="tt-mem-title">Members</h2>
+      <p class="body" id="tt-mem-line"></p>
+      <div class="table-wrap" id="tt-mem-wrap" hidden>
+        <table class="table tb-table">
+          <caption class="sr-only">The wallets at this table</caption>
+          <thead><tr><th scope="col">Wallet</th><th scope="col" class="num">Joined</th></tr></thead>
+          <tbody id="tt-mem-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="ticks" aria-hidden="true"></div>
+    <div class="foot-in">
+      <div class="foot-about">
+        <a class="brand" href="/" aria-label="Tremor home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 17a8.5 8.5 0 0 1 17 0"/><path d="M7.5 17a4.5 4.5 0 0 1 9 0"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg>
+          <span data-brand>Tremor</span>
+        </a>
+        <p>A one minute pool game on 25 Hyperliquid markets, built for Elysium</p>
+      </div>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="/play">Racecard</a>
+        <a href="/tables" data-tables hidden>Tables</a>
+        <a href="/#results">Results</a>
+        <a href="/#scoring">Scoring</a>
+        <a href="/docs">Docs</a>
+        <a href="/risk">Risk and terms</a>
+        <a href="/docs#changelog">Changelog</a>
+        <a href="https://elysium.kinetiq.xyz" target="_blank" rel="noopener">Elysium</a>
+        <a href="https://hyperliquid.xyz" target="_blank" rel="noopener">Hyperliquid</a>
+        <a href="https://x.com/TremorMarkets" target="_blank" rel="noopener">X</a>
+        <a href="https://github.com/TremorMarkets/tremor" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+    <div class="foot-base">
+      <span data-foot-status>Live on Elysium</span>
+      <span>You can lose everything you put on a runner. Not affiliated with Elysium, Kinetiq or Hyperliquid</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/config.js?v=68"></script>
+<script src="/shell.js?v=68"></script>
+<script src="/wallet-lite.js?v=68"></script>
+<script src="/table.js?v=68"></script>
+</body>
+</html>

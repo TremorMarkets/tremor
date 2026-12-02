@@ -2,6 +2,8 @@
   "name": "tremor-site",
   "private": true,
   "dependencies": {
-    "@vercel/og": "0.6.8"
+    "@vercel/og": "0.6.8",
+    "ethers": "^6.17.0",
+    "pg": "^8.23.1"
   }
 }

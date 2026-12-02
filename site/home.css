@@ -238,3 +238,38 @@ a.c-race:hover, a.h-race:hover { text-decoration-color: currentColor; }
 .h-proof a:hover { text-decoration-color: currentColor; color: var(--text); }
 
 @media (max-width: 719px) { .h-proof a { display: inline-block; padding: 10px 0; } .h-proof { margin-top: 0; } }
+
+/* Fold-outs on Home: the detail stays one tap away and off the page until it is asked for. */
+.h-fold { margin-top: 12px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.h-fold > summary { list-style: none; cursor: pointer; position: relative; min-height: 44px; padding: 15px 40px 15px 0; font: 500 16px/1.4 var(--sans); color: var(--ink); text-wrap: balance; }
+.h-fold > summary::-webkit-details-marker { display: none; }
+.h-fold > summary::after { content: "+"; position: absolute; right: 4px; top: 13px; font: 400 20px/1.4 var(--mono); color: var(--ink-3); }
+.h-fold[open] > summary::after { content: "\2212"; }
+.h-fold[open] { padding-bottom: 24px; }
+/* the first screen's second action sits beside the button at every width */
+.h-act .link { font-size: 16px; }
+.h-hero .lede { text-wrap: pretty; }
+
+/* ---- the calm first screen: one scene (the mark's arcs as a horizon), the headline, one action. The live race follows. ---- */
+.h-calm { position: relative; padding-top: 0; }
+.h-scene { position: absolute; left: 0; right: 0; top: 0; height: calc(100svh - 57px); min-height: 560px; overflow: hidden; pointer-events: none; }
+.h-scene svg { display: block; width: 100%; height: 100%; }
+.h-calm .h-head { position: relative; display: block; min-height: calc(100svh - 57px - 56px); padding-top: clamp(40px, 11svh, 120px); text-align: center; }
+.h-calm .h-display { margin: 0 auto; max-width: 14ch; }
+.h-calm .h-side { display: block; margin-top: 0; padding-top: 0; }
+.h-calm .h-side .lede { margin: 18px auto 0; max-width: 34ch; }
+.h-calm .h-act { margin-top: 26px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.h-calm .h-act .btn { min-width: 220px; }
+/* the cost and risk line sits at the foot of the first screen, clear of the scene */
+.h-calm .h-mode { position: absolute; left: 0; right: 0; bottom: 6px; margin: 0 auto; padding: 0 20px; max-width: 46ch; text-align: center; }
+.h-down { position: relative; display: flex; justify-content: center; align-items: center; height: 56px; font-size: 14px; color: var(--text-2); text-decoration: none; }
+.h-down span::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 10px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-3px) rotate(45deg); }
+.h-down:hover { color: var(--text); }
+.h-calm .sheet { margin-top: 0; padding-top: 40px; }
+.h-under { margin-top: 14px; }
+@media (min-width: 720px) {
+  .h-calm .h-head { padding-top: clamp(56px, 12svh, 150px); }
+  .h-calm .h-display { max-width: 16ch; }
+  .h-calm .h-side .lede { font-size: 20px; max-width: none; }
+  .h-calm .sheet { padding-top: 72px; }
+}

@@ -58,6 +58,26 @@
     {
       "source": "/favicon.ico",
       "destination": "/apple-touch-icon.png"
+    },
+    {
+      "source": "/api/tables",
+      "destination": "/api/t?fn=tables"
+    },
+    {
+      "source": "/api/table",
+      "destination": "/api/t?fn=table"
+    },
+    {
+      "source": "/api/join",
+      "destination": "/api/t?fn=join"
+    },
+    {
+      "source": "/api/member",
+      "destination": "/api/t?fn=member"
+    },
+    {
+      "source": "/api/table-week",
+      "destination": "/api/t?fn=table-week"
     }
   ],
   "functions": {
@@ -65,6 +85,9 @@
       "maxDuration": 15
     },
     "api/og.js": {
+      "maxDuration": 15
+    },
+    "api/t.js": {
       "maxDuration": 15
     }
   }

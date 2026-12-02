@@ -22,7 +22,12 @@ module.exports = {
   },
   networks: {
     hardhat: {
-      chainId: 31337,
+      // FORK_CHAIN_ID=99901 lets the real deploy scripts be rehearsed against a local copy (they sign for 99901).
+      chainId: process.env.FORK === "1" && process.env.FORK_CHAIN_ID ? Number(process.env.FORK_CHAIN_ID) : 31337,
+      // A copy that keeps the real chain id needs to be told which rules the real chain's blocks ran under.
+      chains: { 99901: { hardforkHistory: { cancun: 0 } } },
+      // Only with FORK=1: a local copy of the real Elysium chain state (read only, nothing is sent). FORK_BLOCK pins a block.
+      ...(process.env.FORK === "1" ? { forking: { url: "https://rpc.elysium.kinetiq.xyz", ...(process.env.FORK_BLOCK ? { blockNumber: Number(process.env.FORK_BLOCK) } : {}) } } : {}),
       // Local node for the keeper and the page: HH_INTERVAL=2000 npx hardhat node
       // One block every N ms and nothing in between. With automine on, two blocks in the same second push the
       // chain's clock a second ahead of real time for good, and the game is timed to the minute.

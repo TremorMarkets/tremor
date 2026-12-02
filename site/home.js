@@ -16,7 +16,7 @@
   const num = (n) => Number(n).toLocaleString("en-US");
   const pct = (f, d = 3) => (f * 100).toFixed(d) + "%";
   const spct = (f, d = 3) => { const t = (Math.abs(f) * 100).toFixed(d); return (Number(t) === 0 ? "" : f < 0 ? MINUS : "+") + t + "%"; };
-  const hhmmss = (ms) => new Date(ms).toISOString().slice(11, 19);
+  const hhmmss = (ms) => (window.TremorTime ? window.TremorTime.hhmmss(ms) : new Date(ms).toISOString().slice(11, 19));
   const DEF = ((window.GRID_CONFIG || T.C || {}).defaults) || {};
 
   // Words in DM Sans, figures in Geist Mono. parts: a string is words, a one item array is a figure.
@@ -304,7 +304,7 @@
   function renderResults(rows) {
     rows = (rows || []).slice(0, 10); // a cancelled race is a row too: no winner, the stakes went back
     if (!rows.length) {
-      resMsg(T.REAL ? "No race has had a stake in the last four hours" : "No full race recorded yet. The first lands at " + T.fmt.hhmm(round().race) + " UTC");
+      resMsg(T.REAL ? "No race has had a stake in the last four hours" : "No full race recorded yet. The first lands at " + T.fmt.hhmm(round().race) + " " + T.fmt.zone);
       return;
     }
     RES.body.replaceChildren(...rows.map((row) => {
@@ -429,7 +429,7 @@
     // A page opened in the last seconds of a race can hold a close that is a moment old. Say so, and show the reply.
     const scored = row.move / row.usual, off = Array.isArray(reply) && Math.abs(move / row.usual - scored) >= 0.005;
     if (CK.note) { CK.note.hidden = !off; if (off) mix(CK.note, ["This page read the close a moment early and scored the race at ", [T.fmt.times(scored)], ". The figures above are from Hyperliquid's finished candle"]); }
-    set(c("race"), T.fmt.hhmm(row.t) + " UTC");
+    set(c("race"), T.fmt.utc(row.t) + " UTC"); // the worked check quotes the candle's own UTC minute
     set(c("coin"), row.coin);
     set(c("open"), k[2] || String(k[0]));
     set(c("close"), k[3] || String(k[1]));

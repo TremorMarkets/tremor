@@ -12,7 +12,8 @@
   const num = (wei) => (Number(BigInt(wei)) / 1e18).toFixed(3);
   const hype = (wei) => [fig(num(wei)), " " + SYM];
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  const when = (ms) => { const d = new Date(ms); return d.getUTCDate() + " " + MONTHS[d.getUTCMonth()] + ", " + d.toISOString().slice(11, 16); };
+  const TT = window.TremorTime || { hhmm: (ms) => new Date(ms).toISOString().slice(11, 16), zone: "UTC" };
+  const when = (ms) => { const d = new Date(ms); return d.getDate() + " " + MONTHS[d.getMonth()] + ", " + TT.hhmm(ms); };
   const plural = (n, word) => n + " " + word + (n === 1 ? "" : "s");
 
   const a = new URLSearchParams(location.search).get("a") || "";
@@ -74,7 +75,7 @@
       const b = el("td", "num"); if (x.you !== "waiting") b.append(fig(num(x.back))); tr.append(b);
       body.append(tr);
     }
-    put($("rd-note"), (j.last || []).length < j.counted ? "The latest " + j.last.length + " of " + plural(j.races, "race") + ", newest first. Times are UTC, amounts in " + SYM + ". Each links to the race" : "Newest first. Times are UTC, amounts in " + SYM + ". Each links to the race");
+    put($("rd-note"), (j.last || []).length < j.counted ? "The latest " + j.last.length + " of " + plural(j.races, "race") + ", newest first. Times are " + TT.zone + ", amounts in " + SYM + ". Each links to the race" : "Newest first. Times are " + TT.zone + ", amounts in " + SYM + ". Each links to the race");
     $("rd-races").hidden = !(j.last || []).length;
     places(j.last || []);
   }
