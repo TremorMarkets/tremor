@@ -787,8 +787,7 @@
 
   // ---------------------------------------------------------------- your record
   // A connected wallet's record, from /api/player: the contract's own figures for the races this wallet entered.
-  // Asked for when a wallet connects and again when a result or a collect may have changed it, at most every
-  // twenty seconds. No wallet, no races or no answer: nothing is shown.
+  // No wallet, no races or no answer: nothing is shown.
   const REC = { row: document.getElementById("recRow"), val: document.getElementById("rec"), line: document.getElementById("recLine") };
   let recAt = 0, recFor = "";
   const figs = (node, parts) => { node.textContent = ""; for (const p of parts) node.append(Array.isArray(p) ? el("span", "fig", p[0]) : p); };
@@ -817,8 +816,20 @@
       REC.line.hidden = !parts.length;
     } catch (e) { /* the record stays as it was */ }
   }
-  T.on("account", () => loadRecord(true));
-  T.on("log", () => loadRecord(false));
+  // Asked for when the wallet connects and when its own figures change (a race of its own gets a result, or it
+  // collects), never on a timer: an idle page asks for nothing.
+  let recKey = "", recTimer = 0;
+  T.on("account", () => { recKey = ""; loadRecord(true); });
+  T.on("chain", (ch) => {
+    if (!S.account) return;
+    const key = S.account + ":" + (ch.waiting || []).length + ":" + String(ch.owed);
+    if (key === recKey) return;
+    const first = !recKey;
+    recKey = key;
+    if (first) return; // the connect already asked
+    clearTimeout(recTimer);
+    recTimer = setTimeout(() => loadRecord(true), 2500);
+  });
   T.on("field", () => { if (S.log) renderLog(S.log); });
   // In live mode this browser works each recent result out again from Hyperliquid's candles and says so.
   T.on("log", (list) => {

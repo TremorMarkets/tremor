@@ -11,7 +11,7 @@ window.GRID_CONFIG = {
   // Live since 1 Dec 2026. Empty strings here would put the whole site back in practice mode.
   grid: "0x2a4Dc474f00E54c8d48425b958747c3B6fb83F2d", // Grid contract address
   burn: "0x7e0f59F19Ed5011cCbf4F2bE45E7B7c7DE783C0B", // BurnFund contract address (the game's fee is paid to it)
-  // The house wallet (keeper/house.mjs). Fill the address ONLY while it is running: the site then discloses it.
+  // The house wallet. Fill the address ONLY while it is running: the site then discloses it.
   house: { address: "0xFCB382D1e28401d2658002ccf0f07C857a59573b", maxStake: "0.05" },
   privyAppId: "cmx4xyo2900480gi9e2r8p8cx", // Privy app id (public). Empty = use the browser's own wallet.
   // A capped rehearsal on Elysium before the public switch: fill these, then open /play?rehearsal=1.

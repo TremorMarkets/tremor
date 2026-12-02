@@ -15,6 +15,10 @@
         {
           "key": "X-Frame-Options",
           "value": "DENY"
+        },
+        {
+          "key": "Content-Security-Policy-Report-Only",
+          "value": "default-src 'self'; script-src 'self' 'sha256-r3tf7PulmoUb42aEYtJ4I9GD11shXuEzwnoIk4FSWqI=' 'sha256-V9kCZwtcgRpabNvGc8Dk2lUUL7OWTfH5KPzxq7tuF3k=' 'sha256-/5HJCIBhYqWPxhuLOsU1WNairChjiVnhqYjAcG0D28Q=' 'sha256-d4WkRQcbBVDCmB/n9aOKzS/wGV+ZJjQYwPa3kGPznxo=' 'sha256-41xwQF55sxmoaqaud9V6XDJMJk7+ocrWmxV30tM9W+g=' 'sha256-MNSlyvGVxcy2XotIW7Ga6CrRtPHbspBPa4QQy81ywU8=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://rpc.elysium.kinetiq.xyz https://auth.privy.io https://*.privy.io https://*.rpc.privy.systems https://*.walletconnect.com https://*.walletconnect.org wss://relay.walletconnect.com wss://relay.walletconnect.org wss://www.walletlink.org https://*.coinbase.com; frame-src https://auth.privy.io https://verify.walletconnect.com https://verify.walletconnect.org https://challenges.cloudflare.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
         }
       ]
     },

@@ -88,7 +88,8 @@ module.exports = async (req, res) => {
   if (!/^0x[0-9a-fA-F]{40}$/.test(a)) { res.setHeader("Cache-Control", "public, s-maxage=3600"); return res.status(400).json({ error: "a must be a wallet address" }); }
   try {
     const out = await record(a.toLowerCase());
-    res.setHeader("Cache-Control", "public, s-maxage=10, stale-while-revalidate=30");
+    // Short, and never a stale copy: the page asks right after a result or a collect and must get the new figures.
+    res.setHeader("Cache-Control", "public, s-maxage=5");
     return res.status(200).json(out);
   } catch (e) { return C.fail(res, e); }
 };
