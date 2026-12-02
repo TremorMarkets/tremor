@@ -25,8 +25,8 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/system.css?v=59">
-<link rel="stylesheet" href="/docs.css?v=59">
+<link rel="stylesheet" href="/system.css?v=60">
+<link rel="stylesheet" href="/docs.css?v=60">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -233,7 +233,7 @@
               <div><dt>The keeper never returns</dt><dd>If a race is still unsettled after one hour, anyone can cancel it.</dd></div>
             </dl>
             <p>In a settled race, part of a losing stake can also come back: whatever the winner's backers could not match. The site shows that as part returned.</p>
-            <div data-house hidden><h4 class="h-sub">The house wallet</h4><p>A wallet run by the project, <code class="fig" data-house-addr></code>, takes the other side when a player would otherwise be alone in a race, for up to <span class="fig" data-house-max>0.05</span> HYPE a race. It stops when it has lost a set amount or runs low, and a lone player is then refunded as before. It enters before the race starts, through the same contract, and pays the same fee as anyone. It backs the runner in the best recent form that nobody else has backed, worked out from the same public prices the racecard shows. That is an edge over a blind pick: on about two days of saved prices, a wallet picking this way beat a random pick in about 6 races in 10. A player who reads form and picks first has the edge instead: on the same saved prices the house wallet then won about 45 races in 100. The same project also runs the keeper, which can cancel a race it has not settled.</p></div>
+            <div data-house hidden><h4 class="h-sub">The house wallet</h4><p>A wallet run by the project, <code class="fig" data-house-addr></code>, takes the other side when a player would otherwise be alone in a race, for up to <span class="fig" data-house-max>0.05</span> HYPE a race. It stops when it has lost a set amount or runs low, and a lone player is then refunded as before. It also stays out against a wallet that has won a set amount from it within a day, and that wallet is then refunded when it is alone. It enters before the race starts, through the same contract, and pays the same fee as anyone. It backs the runner in the best recent form that nobody else has backed, worked out from the same public prices the racecard shows. That is an edge over a blind pick: on about two days of saved prices, a wallet picking this way beat a random pick in about 6 races in 10. A player who reads form and picks first has the edge instead: on the same saved prices the house wallet then won about 45 races in 100. The same project also runs the keeper, which can cancel a race it has not settled.</p><p class="note" data-house-record hidden></p></div>
             <p>A cancelled race is recorded on chain with its reason: by the keeper, no backed market moved, timed out, or one player only.</p>
           </div>
         </div>
@@ -597,7 +597,7 @@
               <li><code>/api/state</code> gives the race taking entries, the race being run, the pool on each runner, the terms, the usual moves in force and the last four hours of races.</li>
               <li><code>/api/race?r=N</code> gives one race by its number: all 25 runners with open, close, move and reading, the stakes on each, the winner and the transaction that posted the result.</li>
               <li><code>/api/stats</code> gives the totals for the last day and since the first race, the burn fund, and how long the keeper took to post the latest result.</li>
-              <li><code>/api/player?a=0x...</code> gives one wallet's record: the races it entered, how many it won, what it staked and what came back.</li>
+              <li><code>/api/player?a=0x...</code> gives one wallet's record: the races it entered, how many it won, what it staked and what came back. The same record has a page at <code>/record?a=0x...</code>.</li>
             </ul>
             <p>They are a convenience and their shape may change. Everything they say can be checked against the contract.</p>
           </div>
@@ -949,13 +949,15 @@
             <dl class="doc-log">
               <div><dt><span class="fig">0.8</span></dt><dd>Your record on the racecard, and the fixes from a full review.
                 <ul>
-                  <li>With a wallet connected the racecard shows your record: races won of races run, what you staked on them and what came back. It is read from the contract, and the same figures are public for any wallet (see Check a result yourself).</li>
+                  <li>With a wallet connected the racecard shows your record: races won of races run, what you staked on them and what came back. It is read from the contract, and every wallet has a public record page with the same figures, the house wallet included.</li>
                   <li>The racecard shows the HYPE in your wallet and says so when a stake is more than it holds.</li>
                   <li>Collect now finds winnings from any earlier race. It used to look at a wallet's latest 200 races only.</li>
                   <li>The race being run is drawn with its own usual moves. For one race in five it was drawn with the next race's, so the leader on screen could differ from the winner. Results and payouts were not affected: the contract always scored a race with its own.</li>
                   <li>Results older than a quarter of an hour show the first three and all 25 runners again.</li>
                   <li>When a market has no candle for the race minute and has not traded since, the keeper now waits up to three minutes before it posts that market as flat.</li>
                   <li>Links to the contracts go to Kinetiq's explorer, which shows the verified source.</li>
+                  <li>The house wallet's running result is shown beside its disclosure, wins and losses alike. It now also stays out against a wallet that has won a set amount from it within a day, so one player cannot use up its whole limit.</li>
+                  <li>On the home page the day's figures are held back until a day's stakes pass 1 HYPE. They stay public at <code>/api/stats</code>.</li>
                 </ul>
               </dd></div>
               <div><dt><span class="fig">0.7</span></dt><dd>A fairer usual move, and no pool cap.
@@ -1046,8 +1048,8 @@
   </div>
 </footer>
 
-<script src="/config.js?v=59"></script>
-<script src="/shell.js?v=59"></script>
+<script src="/config.js?v=60"></script>
+<script src="/shell.js?v=60"></script>
 <script>
 (() => {
   "use strict";

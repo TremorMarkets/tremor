@@ -813,7 +813,10 @@
       if (j.waiting) parts.push((parts.length ? ". " : "") + plural(j.waiting, "race") + " waiting for a result");
       if (j.counted < j.races) parts.push((parts.length ? ". " : "") + "Your latest " + j.counted + " races");
       figs(REC.line, parts);
-      REC.line.hidden = !parts.length;
+      const page = el("a", "", "Every race on your record page");
+      page.href = "/record?a=" + me;
+      REC.line.append(parts.length ? ". " : "", page);
+      REC.line.hidden = false;
     } catch (e) { /* the record stays as it was */ }
   }
   // Asked for when the wallet connects and when its own figures change (a race of its own gets a result, or it

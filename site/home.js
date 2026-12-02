@@ -366,6 +366,13 @@
     LV.sec.hidden = !on;
     if (!on) return;
     const st = S.stats || {}, day = st.day || {}, burn = st.burn || (S.chain && S.chain.burn) || {}, keeper = st.keeper || {};
+    // The four figures are shown once a day's stakes pass a set amount (config.js "figuresFrom", 1 HYPE unless it says
+    // otherwise): a row of near-zero figures on a new game says only that it is new. The keeper's timing always shows,
+    // and the figures themselves stay public at /api/stats.
+    const gridBox = LV.sec.querySelector(".h-live-grid");
+    let enough = false;
+    try { enough = known(day.staked) && BigInt(day.staked) >= BigInt(Math.round(Number((T.C && T.C.figuresFrom) || 1) * 1e6)) * 10n ** 12n; } catch (e) { enough = false; }
+    if (gridBox) gridBox.hidden = !enough;
     amount(LV.staked, day.staked);
     count(LV.races, day.races);
     const bits = [];
@@ -377,8 +384,11 @@
     const base = T.C && T.C.chain && T.C.chain.explorer, addr = T.C && T.C.burn;
     if (base && addr) { LV.link.href = base.replace(/\/+$/, "") + "/address/" + addr; set(LV.link, "On the explorer"); }
     const lag = known(keeper.lagSeconds) ? Math.round(Number(keeper.lagSeconds)) : null;
-    if (lag !== null && Number.isFinite(lag) && lag >= 0) mix(LV.keeper, ["Last result posted ", [String(lag)], lag === 1 ? " second after the race" : " seconds after the race"]);
+    const timed = lag !== null && Number.isFinite(lag) && lag >= 0;
+    if (timed) mix(LV.keeper, ["Last result posted ", [String(lag)], lag === 1 ? " second after the race" : " seconds after the race"]);
     else mix(LV.keeper, ["Last result posted: -"]);
+    // With the figures held back and no timing to give either, the band has nothing to say and is left out.
+    LV.sec.hidden = !enough && !timed;
   }
   T.on("stats", renderLive);
   T.on("chain", renderLive);

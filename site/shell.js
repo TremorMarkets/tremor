@@ -57,6 +57,26 @@
     for (const n of document.querySelectorAll("[data-house-max]")) n.textContent = C.house.maxStake;
   }
 
+  // The house wallet's running result, read from the contract through /api/player, with a link to its record page.
+  // Shown only once it has run a race. Wins and losses alike: the figures are whatever the contract says.
+  const houseRecs = document.querySelectorAll("[data-house-record]");
+  if (live && houseRecs.length && C.house && /^0x[0-9a-fA-F]{40}$/.test(C.house.address || "") && C.chain && C.chain.id !== 31337) {
+    fetch("/api/player?a=" + C.house.address).then((r) => (r.ok ? r.json() : null)).then((j) => {
+      if (!j || j.v !== 1) return;
+      const run = j.won + j.part + j.lost;
+      if (!run) return;
+      const fig = (t) => { const s = document.createElement("span"); s.className = "fig"; s.textContent = t; return s; };
+      const n3 = (wei) => (Number(BigInt(wei)) / 1e18).toFixed(3);
+      const SYM = (C.chain && C.chain.symbol) || "HYPE";
+      for (const n of houseRecs) {
+        const a = document.createElement("a"); a.href = "/record?a=" + C.house.address; a.textContent = "The house wallet's record so far";
+        n.textContent = "";
+        n.append(a, ": ", fig(String(j.won)), j.won === 1 ? " win in " : " wins in ", fig(String(run)), run === 1 ? " race, " : " races, ", fig(n3(j.stakedRun)), " " + SYM + " staked and ", fig(n3(j.backRun)), " " + SYM + " back");
+        n.hidden = false;
+      }
+    }).catch(() => { /* the disclosure stands without the figures */ });
+  }
+
   // The link for the page you are on is marked, so the header can be pasted unchanged. Links to a section of
   // another page (Results, Scoring) are never marked.
   const here = (p) => p.replace(/\.html$/, "").replace(/\/index$/, "/").replace(/(.)\/$/, "$1");

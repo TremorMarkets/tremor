@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A wallet's record · Tremor</title>
+<meta name="description" content="One wallet's record in Tremor, read from the contract: the races it entered, how many it won, what it staked and what came back">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tremor">
+<meta property="og:url" content="https://tremor.markets/record">
+<meta property="og:title" content="A wallet's record in Tremor">
+<meta property="og:description" content="The races one wallet entered, how many it won, what it staked and what came back. Read from the contract">
+<meta property="og:image" content="https://tremor.markets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@TremorMarkets">
+<meta name="twitter:title" content="A wallet's record in Tremor">
+<meta name="twitter:description" content="The races one wallet entered, how many it won, what it staked and what came back. Read from the contract">
+<meta name="twitter:image" content="https://tremor.markets/og.png">
+<meta name="theme-color" content="#03070d">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/system.css?v=60">
+<link rel="stylesheet" href="/race.css?v=4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Tremor home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 17a8.5 8.5 0 0 1 17 0"/><path d="M7.5 17a4.5 4.5 0 0 1 9 0"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg>
+      <span data-brand>Tremor</span>
+    </a>
+    <span class="chip" data-mode>Live on Elysium</span>
+    <div class="head-right">
+      <nav class="nav" aria-label="Main">
+        <a href="/play">Race</a>
+        <a href="/#results">Results</a>
+        <a href="/#scoring">Scoring</a>
+        <a href="/docs">Docs</a>
+      </nav>
+      <a class="btn primary" href="/play">Racecard</a>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="menu" id="menu" aria-label="Menu" hidden>
+    <a href="/play">Race</a>
+    <a href="/#results">Results</a>
+    <a href="/#scoring">Scoring</a>
+    <a href="/docs">Docs</a>
+    <a href="/risk">Risk and terms</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="rc-top" aria-labelledby="rd-title">
+    <div class="wrap">
+      <div class="cols">
+        <div class="a6 rc-head">
+          <h1 class="h-display" id="rd-title">Loading the record</h1>
+          <p class="lede" id="rd-lede"></p>
+          <div class="rc-actions">
+            <button class="btn ghost" type="button" id="rd-copy" hidden>Copy link</button>
+            <a class="btn primary" href="/play">Open the racecard</a>
+          </div>
+          <p class="note" id="rd-copied" role="status" aria-live="polite"></p>
+        </div>
+        <div class="a6">
+          <dl class="ruled rc-slip" id="rd-slip" hidden>
+            <div><dt>Wallet</dt><dd id="rd-wallet"></dd></div>
+            <div><dt>Races run</dt><dd id="rd-run"></dd></div>
+            <div><dt>Won</dt><dd id="rd-won"></dd></div>
+            <div id="rd-part-row" hidden><dt>Lost, with part of the stake returned</dt><dd id="rd-part"></dd></div>
+            <div><dt>Lost</dt><dd id="rd-lost"></dd></div>
+            <div id="rd-ref-row" hidden><dt>Cancelled and refunded</dt><dd id="rd-ref"></dd></div>
+            <div id="rd-wait-row" hidden><dt>Waiting for a result</dt><dd id="rd-wait"></dd></div>
+            <div><dt>Staked on races run</dt><dd id="rd-staked"></dd></div>
+            <div><dt>Came back</dt><dd id="rd-back"></dd></div>
+            <div><dt>Result</dt><dd id="rd-net"></dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec rc-field" id="rd-races" hidden aria-labelledby="rd-races-title">
+    <div class="wrap">
+      <div class="ticks" aria-hidden="true"></div>
+      <h2 class="h-section" id="rd-races-title">Latest races</h2>
+      <p class="note" id="rd-note"></p>
+      <div class="table-wrap">
+        <table class="table rc-table">
+          <caption class="sr-only">The latest races this wallet entered</caption>
+          <thead><tr><th scope="col">Race</th><th scope="col">Outcome</th><th scope="col" class="num">Staked</th><th scope="col" class="num">Back</th></tr></thead>
+          <tbody id="rd-body"></tbody>
+        </table>
+      </div>
+      <p class="note rc-foot">Every figure is worked out from the contract with its own arithmetic. Refunded means the race was cancelled and the stake returned. Those races are left out of the staked and came back figures above</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="ticks" aria-hidden="true"></div>
+    <div class="foot-in">
+      <div class="foot-about">
+        <a class="brand" href="/" aria-label="Tremor home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 17a8.5 8.5 0 0 1 17 0"/><path d="M7.5 17a4.5 4.5 0 0 1 9 0"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg>
+          <span data-brand>Tremor</span>
+        </a>
+        <p>A one minute pool game on 25 Hyperliquid markets, built for Elysium</p>
+      </div>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="/play">Racecard</a>
+        <a href="/#results">Results</a>
+        <a href="/#scoring">Scoring</a>
+        <a href="/docs">Docs</a>
+        <a href="/risk">Risk and terms</a>
+        <a href="/docs#changelog">Changelog</a>
+        <a href="https://elysium.kinetiq.xyz" target="_blank" rel="noopener">Elysium</a>
+        <a href="https://hyperliquid.xyz" target="_blank" rel="noopener">Hyperliquid</a>
+        <a href="https://x.com/TremorMarkets" target="_blank" rel="noopener">X</a>
+        <a href="https://github.com/TremorMarkets/tremor" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+    <div class="foot-base">
+      <span data-foot-status>Live on Elysium</span>
+      <span>You can lose everything you put on a runner. Not affiliated with Elysium, Kinetiq or Hyperliquid</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/config.js?v=60"></script>
+<script src="/shell.js?v=60"></script>
+<script src="/record.js?v=2"></script>
+</body>
+</html>
