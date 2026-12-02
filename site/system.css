@@ -285,6 +285,10 @@ img, svg, canvas { display: block; max-width: 100%; }
 .foot-nav a { display: flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--text-2); transition: color 0.15s var(--ease); }
 .foot-base { display: grid; gap: 6px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--hair); font-size: 13px; line-height: 1.5; color: var(--text-2); }
 .foot-base span { overflow-wrap: anywhere; }
+/* the token's own address, named as the token's, with a button that copies it */
+.foot-token { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--hair); font-size: 14px; color: var(--text-2); }
+.foot-token code { font-size: 14px; color: var(--text); white-space: normal; word-break: break-all; min-width: 0; }
+.foot-token + .foot-base { margin-top: 14px; }
 @media (min-width: 720px) {
   .site-foot .ticks { margin-bottom: 32px; }
   .foot-in { grid-template-columns: minmax(0, 1fr) auto; align-items: start; column-gap: 48px; }

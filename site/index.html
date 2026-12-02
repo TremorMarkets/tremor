@@ -25,8 +25,8 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/system.css?v=68">
-<link rel="stylesheet" href="/home.css?v=68">
+<link rel="stylesheet" href="/system.css?v=70">
+<link rel="stylesheet" href="/home.css?v=70">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -69,34 +69,47 @@
       <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="sc-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03070d"/><stop offset="1" stop-color="#051620"/></linearGradient>
-          <linearGradient id="sc-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04121b"/><stop offset="1" stop-color="#03070d"/></linearGradient>
+          <linearGradient id="sc-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04121b"/><stop offset=".55" stop-color="#03070d"/></linearGradient>
           <radialGradient id="sc-glow" gradientUnits="userSpaceOnUse" cx="720" cy="702" r="560"><stop offset="0" stop-color="#6fcde8" stop-opacity=".30"/><stop offset=".35" stop-color="#6fcde8" stop-opacity=".08"/><stop offset="1" stop-color="#6fcde8" stop-opacity="0"/></radialGradient>
           <linearGradient id="sc-line" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6fcde8" stop-opacity="0"/><stop offset=".5" stop-color="#6fcde8" stop-opacity=".85"/><stop offset="1" stop-color="#6fcde8" stop-opacity="0"/></linearGradient>
           <linearGradient id="sc-fade" gradientUnits="userSpaceOnUse" x1="0" y1="702" x2="0" y2="300"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".35" stop-color="#fff" stop-opacity=".6"/><stop offset=".7" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <linearGradient id="sc-sink" gradientUnits="userSpaceOnUse" x1="0" y1="702" x2="0" y2="800"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <linearGradient id="sc-span" x1="0" y1="0" x2="1" y2="0"><stop offset=".12" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity="1"/><stop offset=".88" stop-color="#fff" stop-opacity="0"/></linearGradient>
           <mask id="sc-rise" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="702"><rect x="0" y="0" width="1440" height="702" fill="url(#sc-fade)"/></mask>
-          <clipPath id="sc-below"><rect x="0" y="702" width="1440" height="198"/></clipPath>
+          <mask id="sc-under" maskUnits="userSpaceOnUse" x="0" y="702" width="1440" height="198"><rect x="0" y="702" width="1440" height="198" fill="url(#sc-sink)"/></mask>
+          <mask id="sc-scale" maskUnits="userSpaceOnUse" x="0" y="700" width="1440" height="14"><rect x="0" y="700" width="1440" height="14" fill="url(#sc-span)"/></mask>
+                    <pattern id="sc-tick5" patternUnits="userSpaceOnUse" width="60" height="12"><rect width="1.2" height="9" fill="#6fcde8"/></pattern>
         </defs>
         <rect width="1440" height="702" fill="url(#sc-sky)"/>
         <rect y="702" width="1440" height="198" fill="url(#sc-sea)"/>
         <rect width="1440" height="702" fill="url(#sc-glow)"/>
+        <!-- the wavefronts: each one brightens as a wave passes through it -->
         <g mask="url(#sc-rise)" fill="none" stroke="#6fcde8">
-          <circle cx="720" cy="702" r="84" stroke-width="2.5" stroke-opacity=".95"/>
-          <circle cx="720" cy="702" r="152" stroke-width="2" stroke-opacity=".7"/>
-          <circle cx="720" cy="702" r="236" stroke-width="1.5" stroke-opacity=".5"/>
-          <circle cx="720" cy="702" r="336" stroke-width="1.25" stroke-opacity=".36"/>
-          <circle cx="720" cy="702" r="452" stroke-width="1.25" stroke-opacity=".26"/>
+          <circle class="sc-arc" cx="720" cy="702" r="176" stroke-width="2" style="--o:0.62;--d:0.1s;--i:1"/>
+          <circle class="sc-arc" cx="720" cy="702" r="258" stroke-width="1.5" style="--o:0.46;--d:0.26s;--i:2"/>
+          <circle class="sc-arc" cx="720" cy="702" r="356" stroke-width="1.25" style="--o:0.34;--d:0.52s;--i:3"/>
+          <circle class="sc-arc" cx="720" cy="702" r="470" stroke-width="1.25" style="--o:0.24;--d:0.92s;--i:4"/>
+          <circle class="sc-wave" cx="720" cy="702" r="110" stroke-width="2" vector-effect="non-scaling-stroke"/>
         </g>
-        <g clip-path="url(#sc-below)" fill="none" stroke="#6fcde8">
-          <ellipse cx="720" cy="702" rx="84" ry="16" stroke-width="1.5" stroke-opacity=".4"/>
-          <ellipse cx="720" cy="702" rx="152" ry="30" stroke-width="1.25" stroke-opacity=".26"/>
-          <ellipse cx="720" cy="702" rx="236" ry="48" stroke-width="1" stroke-opacity=".17"/>
-          <ellipse cx="720" cy="702" rx="336" ry="70" stroke-width="1" stroke-opacity=".11"/>
-          <ellipse cx="720" cy="702" rx="452" ry="96" stroke-width="1" stroke-opacity=".07"/>
-          <ellipse cx="720" cy="702" rx="600" ry="130" stroke-width="1" stroke-opacity=".04"/>
+        <g mask="url(#sc-under)" fill="none" stroke="#6fcde8">
+          <ellipse cx="720" cy="702" rx="110" ry="22" stroke-width="1.5" stroke-opacity="0.36"/>
+          <ellipse cx="720" cy="702" rx="176" ry="35" stroke-width="1.25" stroke-opacity="0.24"/>
+          <ellipse cx="720" cy="702" rx="258" ry="52" stroke-width="1" stroke-opacity="0.16"/>
+          <ellipse cx="720" cy="702" rx="356" ry="72" stroke-width="1" stroke-opacity="0.1"/>
+          <ellipse cx="720" cy="702" rx="470" ry="96" stroke-width="1" stroke-opacity="0.06"/>
+          <ellipse class="sc-wave sc-wave-r" cx="720" cy="702" rx="110" ry="22" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
         </g>
+        <!-- the horizon is a scale, like the rules on the rest of the page -->
         <rect x="0" y="701.5" width="1440" height="1" fill="url(#sc-line)"/>
+        <g mask="url(#sc-scale)" opacity=".55"><rect x="0" y="702.5" width="1440" height="9" fill="url(#sc-tick5)"/></g>
+        <!-- the dome is a gauge of the minute: it fills as the minute runs, and a wave leaves when a race starts -->
+        <g class="sc-dome" fill="none" stroke="#6fcde8" stroke-linecap="round">
+          <path d="M 610 702 A 110 110 0 0 1 830 702" stroke-width="2" stroke-opacity=".26"/>
+          <path id="sc-gauge" d="M 610 702 A 110 110 0 0 1 830 702" stroke-width="2.5" stroke-dasharray="345.6" stroke-dashoffset="345.6"/>
+        </g>
         <circle cx="720" cy="702" r="4.5" fill="#eaf7fb"/>
       </svg>
+      <p class="h-clock"><b class="fig" data-left>0:00</b><span>to the next race</span></p>
     </div>
     <div class="wrap h-head">
       <h1 class="h-display" id="h-title"><span>Back the biggest tremor</span> <span>of the next minute</span></h1>
@@ -104,7 +117,7 @@
         <p class="lede">A one minute race on 25 Hyperliquid markets, every minute</p>
         <div class="h-act">
           <a class="btn primary lg" href="/play" data-live="Back a runner" data-practice-html="Open the racecard">Back a runner</a>
-          <a class="link" href="/play?practice=1" data-live-show>Practise free</a>
+          <a class="btn ghost lg" href="/play?practice=1" data-live-show>Practice free</a>
         </div>
         <p class="note h-mode" data-live="From 0.001 HYPE a runner, 10% fee on winnings. Real HYPE: you can lose your whole stake" data-practice-html="Practice mode on live Hyperliquid prices. Built for Elysium. No wallet, no money" data-test="A rehearsal with test HYPE, which has no value">From 0.001 HYPE a runner, 10% fee on winnings. Real HYPE: you can lose your whole stake</p>
         <p class="note h-feature" data-feature hidden>Feature race <span data-feature-every>every hour, on the hour</span>: the house wallet is in first, so there is always a runner to beat. Next at <span class="fig" data-feature-next>--:--</span> <span data-tz>UTC</span>, entries in the minute before</p>
@@ -132,7 +145,7 @@
       <figcaption class="wrap"><p class="sheet-cap" data-live="A straight line is a finished race, drawn from its open to its close. A line that wiggles was recorded in this browser, twice a second. A dashed line joins two points this browser did not watch between. The marked line is the winner the contract settled. The scale is multiples of each market's usual one minute move" data-practice-html="A straight line is a finished race, drawn from its open to its close. A line that wiggles was recorded in this browser, twice a second. A dashed line joins two points this browser did not watch between. The marked line won. The scale is multiples of each market's usual one minute move">A straight line is a finished race, drawn from its open to its close. A line that wiggles was recorded in this browser, twice a second. A dashed line joins two points this browser did not watch between. The marked line is the winner the contract settled. The scale is multiples of each market's usual one minute move</p></figcaption>
     </figure>
     <div class="wrap h-under">
-      <p class="note h-proof" data-live-show><a data-contract-link href="/docs#contracts" target="_blank" rel="noopener">Contract on the explorer</a><span aria-hidden="true">, </span><a href="https://github.com/TremorMarkets/tremor" target="_blank" rel="noopener">source on GitHub</a><span aria-hidden="true">, </span><a href="https://x.com/TremorMarkets" target="_blank" rel="noopener">updates on X</a></p>
+      <p class="note h-proof" data-live-show><a data-contract-link href="/docs#contracts" target="_blank" rel="noopener">Game contract on the explorer</a><span aria-hidden="true">, </span><a href="https://github.com/TremorMarkets/tremor" target="_blank" rel="noopener">source on GitHub</a><span aria-hidden="true">, </span><a href="https://x.com/TremorMarkets" target="_blank" rel="noopener">updates on X</a></p>
     </div>
   </section>
 
@@ -322,11 +335,14 @@
           <a class="link-arrow" href="/docs#token">The burn fund in the docs</a>
         </div>
         <dl class="a7 ruled h-facts" aria-label="The burn fund in figures">
+          <div data-token hidden><dt><span data-token-sym>Token</span> token address</dt><dd><span class="h-v fig h-addr" data-token-addr></span><span class="h-s">This is the token. The game's contract is a different address</span><button class="btn ghost sm h-copy-btn" type="button" data-copy-token>Copy address</button></dd></div>
           <div><dt>In the burn fund</dt><dd><span class="h-v" id="b-reserve">Not public yet</span><span class="h-s" id="b-reserve-s">Anyone can read it on chain once the public contract is deployed</span></dd></div>
           <div><dt>Paid into it</dt><dd><span class="h-v fig" data-t="burn">10%</span><span class="h-s">of what the winners take in each settled race</span></dd></div>
-          <div><dt>Burn fund's token</dt><dd><span class="h-v" id="b-token">Not named yet</span><span class="h-s" id="b-token-s">Until the owner points the burn fund at a token it simply builds up</span></dd></div>
-          <div><dt>First buy</dt><dd><span class="h-v">Two days</span><span class="h-s">after the token is named, not before</span></dd></div>
-          <div><dt>No token in 90 days</dt><dd><span class="h-v">Into the jackpot</span><span class="h-s">which is switched off at launch, so it would stay there until the owner switches it on. The 90 days run from deployment</span></dd></div>
+          <div data-token hidden><dt>Burned so far</dt><dd><span class="h-v">Nothing yet</span><span class="h-s">The fund that can burn <span data-token-sym>the token</span> makes its first buy no sooner than <span class="nb" data-next-from>4 Dec 2026</span></span></dd></div>
+          <div data-token hidden><dt>Where the fee goes today</dt><dd><span class="h-v">The first burn fund</span><span class="h-s">It cannot burn the token. The fee moves to the replacement fund once that fund has burned once. What the first fund holds by then stays in it, and after <span class="nb">1 Mar 2027</span> it can only go to the game's jackpot</span></dd></div>
+          <div data-token-hide><dt>Burn fund's token</dt><dd><span class="h-v" id="b-token">Not named yet</span><span class="h-s" id="b-token-s">Until the owner points the burn fund at a token it simply builds up</span></dd></div>
+          <div data-token-hide><dt>First buy</dt><dd><span class="h-v">Two days</span><span class="h-s">after the token is named, not before</span></dd></div>
+          <div data-token-hide><dt>No token in 90 days</dt><dd><span class="h-v">Into the jackpot</span><span class="h-s">which is switched off at launch, so it would stay there until the owner switches it on. The 90 days run from deployment</span></dd></div>
         </dl>
       </div>
     </div>
@@ -549,10 +565,10 @@
   </div>
 </footer>
 
-<script src="/config.js?v=68"></script>
-<script src="/shell.js?v=68"></script>
-<script src="/core.js?v=68"></script>
-<script src="/sheet.js?v=68"></script>
-<script src="/home.js?v=68"></script>
+<script src="/config.js?v=70"></script>
+<script src="/shell.js?v=70"></script>
+<script src="/core.js?v=70"></script>
+<script src="/sheet.js?v=70"></script>
+<script src="/home.js?v=70"></script>
 </body>
 </html>

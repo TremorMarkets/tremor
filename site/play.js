@@ -816,7 +816,7 @@
     if (!n) return;
     const link = (text, href) => { const a = el("a", "", text); a.href = href; return a; };
     if (C.practiceByChoice) n.append("Free practice, scored in this browser against live prices. ", link("Play the live game for " + T.SYM, "/play"));
-    else if (REAL && C.chain && C.chain.id === 99901 && !C.chain.test && !C.chain.rehearsal) n.append("No " + T.SYM + " on " + C.chain.name + " yet? ", link("Practise free, no wallet needed", "/play?practice=1"));
+    else if (REAL && C.chain && C.chain.id === 99901 && !C.chain.test && !C.chain.rehearsal) n.append("No " + T.SYM + " on " + C.chain.name + " yet? ", link("Practice free, no wallet needed", "/play?practice=1"));
     else return;
     n.hidden = false;
   })();

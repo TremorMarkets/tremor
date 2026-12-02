@@ -73,9 +73,30 @@
     set($("#st-e"), hhmmss(r.result));
   }
 
+  // The first screen's dome is a gauge of the minute. It fills as the minute runs, and when the minute turns over
+  // (a race has just started) one wave leaves the centre. The two class names only exist so the same animation can
+  // be started again without a reflow.
+  const G = { arc: document.getElementById("sc-gauge"), svg: document.querySelector(".h-scene svg"), last: -1, flip: false, len: 0 };
+  if (G.arc) G.len = Number(G.arc.getAttribute("stroke-dasharray")) || 0;
+  function tickScene(left) {
+    if (!G.arc || !G.len) return;
+    if (G.last >= 0 && left > G.last + 1) {
+      G.arc.style.transition = "none"; G.arc.style.strokeDashoffset = String(G.len);
+      void G.arc.getBoundingClientRect(); G.arc.style.transition = "";
+      G.flip = !G.flip;
+      G.svg.classList.remove("go-a", "go-b"); G.svg.classList.add(G.flip ? "go-a" : "go-b");
+    }
+    G.last = left;
+    // aim at where the minute will be a second from now, so the line arrives as the second does
+    const p = Math.max(0, Math.min(1, (61 - left) / 60));
+    G.arc.style.strokeDashoffset = (G.len * (1 - p)).toFixed(1);
+  }
+
   let beat = 0;
   function tickHero() {
-    setAll("[data-left]", T.fmt.mmss(T.secondsLeft()));
+    const leftNow = T.secondsLeft();
+    setAll("[data-left]", T.fmt.mmss(leftNow));
+    tickScene(leftNow);
     const r = round();
     set(R.cMin, T.fmt.hhmm(r.race));
     tickSteps(r);

@@ -25,8 +25,8 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/system.css?v=68">
-<link rel="stylesheet" href="/docs.css?v=68">
+<link rel="stylesheet" href="/system.css?v=70">
+<link rel="stylesheet" href="/docs.css?v=70">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -683,7 +683,7 @@
           </div>
           <div class="a8 doc-body">
             <dl class="ruled">
-              <div><dt>Addresses</dt><dd>Game <code class="fig">0x2a4Dc474f00E54c8d48425b958747c3B6fb83F2d</code>. Burn fund <code class="fig">0x7e0f59F19Ed5011cCbf4F2bE45E7B7c7DE783C0B</code>. Both on Elysium (chain 99901), deployed 1 Dec 2026, source verified on <a href="https://elysium.kinetiq.xyz/address/0x2a4Dc474f00E54c8d48425b958747c3B6fb83F2d" target="_blank" rel="noopener">Kinetiq's Elysium explorer</a>.</dd></div>
+              <div><dt>Addresses</dt><dd><span data-token hidden>Token (<span data-token-sym></span>) <code class="fig" data-token-addr></code>. This is the only address that is the token. The rest are the contracts the game runs on: </span>Game <code class="fig">0x2a4Dc474f00E54c8d48425b958747c3B6fb83F2d</code>. Burn fund the game pays today <code class="fig">0x7e0f59F19Ed5011cCbf4F2bE45E7B7c7DE783C0B</code>.<span data-token hidden> Replacement burn fund <code class="fig" data-next-fund></code>, its sink <code class="fig" data-next-sink></code> and its buy route <code class="fig" data-next-route></code>.</span><span data-tables hidden> Bond for tables <code class="fig" data-bond-addr></code>.</span> All on Elysium (chain 99901), the game and the first burn fund deployed 1 Dec 2026, source verified on <a href="https://elysium.kinetiq.xyz/address/0x2a4Dc474f00E54c8d48425b958747c3B6fb83F2d" target="_blank" rel="noopener">Kinetiq's Elysium explorer</a>.</dd></div>
               <div><dt>Contracts</dt><dd>The game contract (named <code>Grid</code> in the code) is the game: 25 runners, rounds of one minute. <code>BurnFund</code> is the burn fund, the contract the game pays its fee to.</dd></div>
               <div><dt>Upgrades</dt><dd>Neither contract can be upgraded.</dd></div>
               <div><dt>Audit</dt><dd>No outside audit. The contracts had two independent internal reviews on 1 Dec 2026.</dd></div>
@@ -1017,7 +1017,7 @@
                   <li>When a market has no candle for the race minute and has not traded since, the keeper now waits up to three minutes before it posts that market as flat.</li>
                   <li>Links to the contracts go to Kinetiq's explorer, which shows the verified source.</li>
                   <li>The house wallet's running result is shown beside its disclosure, wins and losses alike. It now also stays out against a wallet that has won a set amount from it within a day, so one player cannot use up its whole limit.</li>
-                  <li>A visitor with no HYPE yet can practise free on the racecard: no wallet and no money, with picks scored in the browser against live prices.</li>
+                  <li>A visitor with no HYPE yet can practice free on the racecard: no wallet and no money, with picks scored in the browser against live prices.</li>
                   <li>Times on the pages are shown in your own time zone, with its name beside them. Link previews, saved result cards and the worked examples in these docs stay in UTC.</li>
                   <li>The home page opens on a calm first screen. The live race and the rest follow below it.</li>
                   <li>On the home page the day's figures are held back until a day's stakes pass 1 HYPE. They stay public at <code>/api/stats</code>.</li>
@@ -1112,8 +1112,8 @@
   </div>
 </footer>
 
-<script src="/config.js?v=68"></script>
-<script src="/shell.js?v=68"></script>
+<script src="/config.js?v=70"></script>
+<script src="/shell.js?v=70"></script>
 <script>
 (() => {
   "use strict";

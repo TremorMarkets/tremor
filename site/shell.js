@@ -27,11 +27,11 @@
   for (const chip of document.querySelectorAll("[data-mode]")) {
     chip.textContent = "";
     chip.append(test ? "Test network" : rehearsal ? "Rehearsal" : live ? "Live on " + C.chain.name : "Practice mode");
-    chip.title = test ? "Rehearsal on Elysium's test network. Test HYPE only, it has no value" : rehearsal ? "A capped rehearsal on " + C.chain.name + " with real HYPE. Not the public launch" : live ? "The contract is deployed on " + C.chain.name : C.practiceByChoice ? "Practice: picks are scored in this browser and no money moves. The live game is on the racecard" : "No contract is live. Picks are scored and no money moves";
+    chip.title = test ? "Rehearsal on Elysium's test network. Test HYPE only, it has no value" : rehearsal ? "A capped rehearsal on " + C.chain.name + " with real HYPE. Not the public launch" : live ? "The game contract is deployed on " + C.chain.name : C.practiceByChoice ? "Practice: picks are scored in this browser and no money moves. The live game is on the racecard" : "No contract is live. Picks are scored and no money moves";
   }
 
   for (const n of document.querySelectorAll("[data-foot-status]")) {
-    n.textContent = (test ? "Rehearsal on Elysium's test network, test HYPE only" : rehearsal ? "Capped rehearsal on " + C.chain.name + ", real HYPE" : live ? "Live on " + C.chain.name : "Practice mode, no money accepted") + " · " + (live ? "Contract " + C.grid : C.practiceByChoice ? "The live game is on the racecard" : "No public contract yet") + " · Version " + VERSION;
+    n.textContent = (test ? "Rehearsal on Elysium's test network, test HYPE only" : rehearsal ? "Capped rehearsal on " + C.chain.name + ", real HYPE" : live ? "Live on " + C.chain.name : "Practice mode, no money accepted") + " · " + (live ? "Game contract " + C.grid : C.practiceByChoice ? "The live game is on the racecard" : "No public contract yet") + " · Version " + VERSION;
   }
 
   // Wording that is only true in one mode. An element can carry the words for a live contract (data-live), for
@@ -61,6 +61,27 @@
     for (const n of document.querySelectorAll("[data-token-sym]")) n.textContent = tok.symbol ? "$" + String(tok.symbol).replace(/^\$/, "") : "the project's token";
     for (const n of document.querySelectorAll("[data-token-addr]")) n.textContent = tok.address;
     for (const n of document.querySelectorAll("[data-token-buy]")) { if (/^https:\/\//.test(tok.buyUrl || "")) n.href = tok.buyUrl; else n.hidden = true; }
+    // The token's own address, named as the token's, at the foot of every page. The game's contract is a different
+    // address and is labelled as the game's, so nobody copies the wrong one.
+    const sym = tok.symbol ? "$" + String(tok.symbol).replace(/^\$/, "") : "Token";
+    for (const base of document.querySelectorAll(".site-foot .foot-base")) {
+      const row = document.createElement("div"); row.className = "foot-token";
+      const label = document.createElement("span"); label.textContent = sym + " token address";
+      const code = document.createElement("code"); code.className = "fig"; code.textContent = tok.address;
+      const btn = document.createElement("button"); btn.type = "button"; btn.className = "btn ghost sm"; btn.setAttribute("data-copy-token", ""); btn.textContent = "Copy";
+      row.append(label, code, btn);
+      base.parentNode.insertBefore(row, base);
+    }
+    // Copy buttons for the token's address. They show only where the browser can copy.
+    const canCopy = !!(navigator.clipboard && window.isSecureContext);
+    for (const b of document.querySelectorAll("[data-copy-token]")) {
+      if (!canCopy) { b.hidden = true; continue; }
+      const words = b.textContent;
+      b.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(tok.address); b.textContent = "Copied"; } catch (e) { b.textContent = "Could not copy"; }
+        setTimeout(() => { b.textContent = words; }, 1600);
+      });
+    }
   }
 
   // The house wallet is disclosed wherever a block is marked for it, and only while one is configured.
