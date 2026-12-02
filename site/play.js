@@ -785,6 +785,26 @@
   }
   T.on("log", renderLog);
 
+  // ---------------------------------------------------------------- feature races
+  // Config "feature.every" (minutes; 0 = none). The race whose minute falls on a multiple of it is a feature race:
+  // the house wallet enters it first. The line says whether the race taking entries is one, or when the next one is.
+  const FE = REAL && C.house && C.house.address && C.feature && Number(C.feature.every) > 0 ? Math.floor(Number(C.feature.every)) : 0;
+  function renderFeature() {
+    const n = document.getElementById("featLine");
+    if (!n) return;
+    if (!FE || !S.ready) { n.hidden = true; return; }
+    const race = T.minuteOfRound(T.curRound());
+    const mine = Math.round(race / 60000) % FE === 0;
+    const next = Math.ceil(race / (FE * 60000)) * FE * 60000;
+    n.textContent = "";
+    if (mine) n.append("Feature race: the house wallet enters this one first, so there is a runner to beat");
+    else n.append("Next feature race at ", el("span", "fig", hhmm(next)), " UTC. The house wallet enters it first");
+    n.hidden = false;
+  }
+  T.on("minute", renderFeature);
+  T.on("ready", renderFeature);
+  setInterval(renderFeature, 5000);
+
   // ---------------------------------------------------------------- your record
   // A connected wallet's record, from /api/player: the contract's own figures for the races this wallet entered.
   // No wallet, no races or no answer: nothing is shown.

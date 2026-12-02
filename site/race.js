@@ -69,6 +69,7 @@
     $("field").hidden = true;
     $("rc-wait").hidden = true;
     clearInterval(ticker);
+    try { who(d); } catch (e) { const w = $("who"); if (w) w.hidden = true; } // an extra: it never stops the page
 
     if (d.status === "notfound") {
       const known = d.round !== null && d.round !== undefined;
@@ -192,6 +193,36 @@
       const url = location.origin + "/race?r=" + d.round;
       const link = document.querySelector('link[rel="canonical"]'); if (link) link.href = url;
     } catch (e) { /* the tags stay as they were */ }
+  }
+
+  // ---- the wallets: who is in the race, each linking to its record, with what came back once it is finished
+  function who(d) {
+    const sec = $("who");
+    if (!sec) return;
+    const list = Array.isArray(d.entrants) ? d.entrants : [];
+    sec.hidden = !list.length;
+    if (!list.length) return;
+    const done = d.status === "settled" || d.status === "cancelled";
+    const n3 = (wei) => (Number(BigInt(wei)) / 1e18).toFixed(3);
+    $("who-title").textContent = done ? "Who was in it" : "Who is in it";
+    $("who-note").textContent = (d.entrantsCount > list.length ? "The " + list.length + " biggest stakes of " + d.entrantsCount + " wallets. " : "")
+      + "Each wallet links to its record. Amounts in " + SYM + (done ? "" : ". What comes back is known once the result is posted");
+    $("who-back-h").hidden = !done;
+    const body = $("who-body");
+    body.textContent = "";
+    for (const x of list) {
+      const tr = el("tr");
+      if (x.outcome === "won") tr.className = "is-lead";
+      const w = el("td", "rc-name");
+      const a = el("a", "fig", x.address.slice(0, 6) + "..." + x.address.slice(-4));
+      a.href = "/record?a=" + x.address; a.title = x.address;
+      w.append(a);
+      if (x.house) w.append(el("span", "rc-under", "House wallet"));
+      tr.append(w, el("td", "rc-name", x.runners.map((q) => q.coin).join(", ")));
+      const s = el("td", "num"); s.append(fig(n3(x.staked))); tr.append(s);
+      if (done) { const b = el("td", "num"); b.append(fig(n3(x.back || "0"))); tr.append(b); }
+      body.append(tr);
+    }
   }
 
   // ---- the runners

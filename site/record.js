@@ -66,7 +66,9 @@
     for (const x of j.last || []) {
       const tr = el("tr");
       const t = el("td"); const link = el("a", "fig", when(x.t)); link.href = "/race?r=" + x.round; t.append(link); tr.append(t);
-      tr.append(el("td", "", WORD[x.you] || ""));
+      const oc = el("td", "rc-name", WORD[x.you] || "");
+      oc.dataset.round = String(x.round);
+      tr.append(oc);
       // figures only: the unit is in the line above the table, which keeps four columns on a phone screen
       const s = el("td", "num"); s.append(fig(num(x.staked))); tr.append(s);
       const b = el("td", "num"); if (x.you !== "waiting") b.append(fig(num(x.back))); tr.append(b);
@@ -74,6 +76,26 @@
     }
     put($("rd-note"), (j.last || []).length < j.counted ? "The latest " + j.last.length + " of " + plural(j.races, "race") + ", newest first. Times are UTC, amounts in " + SYM + ". Each links to the race" : "Newest first. Times are UTC, amounts in " + SYM + ". Each links to the race");
     $("rd-races").hidden = !(j.last || []).length;
+    places(j.last || []);
+  }
+
+  // Under each outcome: which runner this wallet backed and where it finished among all 25. Asked for race by race
+  // from /api/race, which the race pages use too. A race that cannot be read simply keeps its one line.
+  const nth = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd", "th", "th", "th", "th", "th", "th"][n % 10]);
+  async function places(rows) {
+    for (const x of rows) {
+      if (x.state !== 1) continue; // only a race that was run has places
+      try {
+        const r = await fetch("/api/race?r=" + x.round);
+        const d = r.ok ? await r.json() : null;
+        const mine = d && Array.isArray(d.entrants) ? d.entrants.find((e) => e.address === a.toLowerCase()) : null;
+        if (!mine || !mine.runners.length) continue;
+        const bits = mine.runners.slice(0, 3).map((q) => { const run = d.runners[q.i]; return q.coin + (run && run.rank ? " " + nth(run.rank) : ""); });
+        const cell = document.querySelector('#rd-body td[data-round="' + x.round + '"]');
+        if (!cell || cell.querySelector(".rc-under")) continue;
+        cell.append(el("span", "rc-under", bits.join(", ") + (mine.runners.length > 3 ? " and " + (mine.runners.length - 3) + " more" : "") + (mine.runners.length === 1 ? " of 25" : "")));
+      } catch (e) { /* the row stays as it is */ }
+    }
   }
   load();
 })();

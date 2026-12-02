@@ -57,6 +57,18 @@
     for (const n of document.querySelectorAll("[data-house-max]")) n.textContent = C.house.maxStake;
   }
 
+  // Feature races (config.js "feature"): shown only while they are switched on, and only with a house wallet configured.
+  const fe = live && C.house && C.house.address && C.feature && Number(C.feature.every) > 0 ? Math.floor(Number(C.feature.every)) : 0;
+  if (fe) {
+    const every = fe === 60 ? "every hour, on the hour" : fe === 30 ? "every half hour" : "every " + fe + " minutes";
+    const nextAt = () => new Date(Math.ceil((Date.now() + 1000) / (fe * 60000)) * fe * 60000).toISOString().slice(11, 16);
+    for (const n of document.querySelectorAll("[data-feature]")) n.hidden = false;
+    for (const n of document.querySelectorAll("[data-feature-every]")) n.textContent = every;
+    for (const n of document.querySelectorAll("[data-feature-stake]")) n.textContent = String(C.feature.stake || "0.01");
+    const tick = () => { for (const n of document.querySelectorAll("[data-feature-next]")) n.textContent = nextAt(); };
+    tick(); setInterval(tick, 15000);
+  }
+
   // The house wallet's running result, read from the contract through /api/player, with a link to its record page.
   // Shown only once it has run a race. Wins and losses alike: the figures are whatever the contract says.
   const houseRecs = document.querySelectorAll("[data-house-record]");

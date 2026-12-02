@@ -14,6 +14,9 @@ const MULTI = "0xcA11bde05977b3631167028862bE2a173976CA11";
 const SEL = { rounds: "0x8c65c81f", tilesOf: "0x3f0a85e0", paysOf: "0x12df533f", cardFor: "0xbde22ddc", genesis: "0xa7f0b3de" };
 const T_SETTLED = "0x91bf01dc0254409362d49177b9e35d058fd9ad85f61282b204925b6e74275d2c";
 const T_VOIDED = "0x1d030e20b51999a7476e5c999d703819ed26a785c0e3cd4d2d9af6bb74a34fc8";
+// Entered(uint256 indexed round, address indexed player, uint8[] tiles, uint128[] amounts)
+const T_ENTERED = "0x806ee225042c8a4505d9622d18c448f85b0b3b686b974febb82374442b123599";
+const HOUSE = (process.env.HOUSE_ADDRESS || "0xFCB382D1e28401d2658002ccf0f07C857a59573b").toLowerCase(); // the disclosed house wallet
 const AGGREGATE3 = "0x82ad56cb";
 const N = 25;
 
@@ -184,6 +187,43 @@ async function build(r, opts) {
     if (ev) reason = Number(BigInt("0x" + ev.slice(0, 64)));
     else if (round.players === 1) reason = 3;
     out.cancel = { reason, text: reason === null ? "The race was cancelled and stakes are returned" : CANCEL_TEXT[reason] || CANCEL_TEXT[0] };
+  }
+  // Who was in it: every entry of the round, added up per wallet, and for a finished race what came back to each
+  // (the contract's own arithmetic: a paid runner's pay in proportion to the wallet's stake on it). A failure here
+  // leaves the rest of the answer whole, and a list that does not add up to the pool is not shown at all.
+  out.entrants = null;
+  if (round.total > 0n) {
+    try {
+      const logs = await logsNear((m, p) => rpc(rpcUrl, m, p), { address: grid, topics: [T_ENTERED, "0x" + hex(r, 64)] }, entryEnd - 30, { before: 240, after: 600 });
+      const by = new Map();
+      for (const l of logs || []) {
+        const who = "0x" + l.topics[2].slice(26).toLowerCase();
+        const w = words(l.data.replace(/^0x/, ""));
+        const o1 = Number(w[0]) / 32, o2 = Number(w[1]) / 32;       // where the two lists start
+        const n = Number(w[o1]);
+        if (n !== Number(w[o2]) || n > N) continue;
+        let mine = by.get(who);
+        if (!mine) by.set(who, (mine = new Array(N).fill(0n)));
+        for (let k = 0; k < n; k++) { const t = Number(w[o1 + 1 + k]); if (t < N) mine[t] += w[o2 + 1 + k]; }
+      }
+      let sum = 0n;
+      const list = [...by].map(([address, mine]) => {
+        const staked = mine.reduce((s, v) => s + v, 0n);
+        sum += staked;
+        let back = null, outcome = null;
+        if (status === "cancelled") { back = staked; outcome = "refunded"; }
+        else if (status === "settled") {
+          back = 0n;
+          for (let i = 0; i < N; i++) if (mine[i] > 0n && pays[i] > 0n && stakes[i] > 0n) back += (pays[i] * mine[i]) / stakes[i];
+          outcome = mine[round.winner] > 0n ? "won" : back > 0n ? "part" : "lost";
+        }
+        return { address, house: address === HOUSE, runners: mine.map((v, i) => (v > 0n ? { i, coin: coins[i], stake: v.toString() } : null)).filter(Boolean), staked: staked.toString(), back: back === null ? null : back.toString(), outcome, s: staked };
+      }).sort((x, y) => (y.s > x.s ? 1 : y.s < x.s ? -1 : x.address < y.address ? -1 : 1));
+      if (list.length && sum === round.total) {
+        out.entrantsCount = list.length;
+        out.entrants = list.slice(0, 40).map((x) => { const o = { ...x }; delete o.s; return o; });
+      }
+    } catch (e) { out.entrants = null; }
   }
   out.cache = status === "settled" || status === "cancelled" || status === "empty" ? (partial ? 60 : 3600) : 5;
   return out;

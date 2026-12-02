@@ -47,3 +47,7 @@
 /* Hold the page's height while the race is being read, so the footer does not jump when it arrives. */
 #main { min-height: 100vh; }
 .rc-top { min-height: 340px; }
+
+/* A second line under a name, at every width (the house wallet's label under its address). */
+.rc-under { display: block; font-size: 13px; line-height: 1.3; color: var(--text-2); }
+#who .rc-table td { height: 52px; }

@@ -25,8 +25,8 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/system.css?v=60">
-<link rel="stylesheet" href="/race.css?v=4">
+<link rel="stylesheet" href="/system.css?v=61">
+<link rel="stylesheet" href="/race.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -109,6 +109,21 @@
     </div>
   </section>
 
+  <section class="sec rc-field" id="who" hidden aria-labelledby="who-title">
+    <div class="wrap">
+      <div class="ticks" aria-hidden="true"></div>
+      <h2 class="h-section" id="who-title">Who was in it</h2>
+      <p class="note" id="who-note"></p>
+      <div class="table-wrap">
+        <table class="table rc-table">
+          <caption class="sr-only">The wallets in this race</caption>
+          <thead><tr><th scope="col">Wallet</th><th scope="col">Backed</th><th scope="col" class="num">Staked</th><th scope="col" class="num" id="who-back-h">Back</th></tr></thead>
+          <tbody id="who-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="site-foot">
@@ -142,8 +157,8 @@
   </div>
 </footer>
 
-<script src="/config.js?v=60"></script>
-<script src="/shell.js?v=60"></script>
-<script src="/race.js?v=2"></script>
+<script src="/config.js?v=61"></script>
+<script src="/shell.js?v=61"></script>
+<script src="/race.js?v=3"></script>
 </body>
 </html>
