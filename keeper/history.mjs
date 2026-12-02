@@ -34,7 +34,9 @@ export function makeHistory({ candles, now = () => Date.now(), windowMin = 60, l
           if (!h) return;
           // This read starts after the point our history is complete up to: there is a hole. Load the day again.
           if (start > histTo.get(coin)) { drop(coin); queueLoad(coin); return; }
-          for (const k of cs) if (k.t < lastT) h.set(k.t, moveE16(k.o, k.c)); // every candle but the newest is finished
+          // A candle is finished once its minute has ended. (Waiting for a newer candle to exist dropped the newest
+          // finished minute of a market that had not traded yet in the minute now running.)
+          for (const k of cs) if (k.t + 60000 <= end) h.set(k.t, moveE16(k.o, k.c));
           histTo.set(coin, end);
         } catch (e) { recent.delete(coin); log("read failed for", coin, e.shortMessage || e.message || String(e)); }
       }));
@@ -47,7 +49,7 @@ export function makeHistory({ candles, now = () => Date.now(), windowMin = 60, l
     const m = new Map();
     let lastT = 0;
     for (const k of cs) if (k.t > lastT) lastT = k.t;
-    for (const k of cs) if (k.t < lastT) m.set(k.t, moveE16(k.o, k.c));
+    for (const k of cs) if (k.t + 60000 <= end) m.set(k.t, moveE16(k.o, k.c));
     hist.set(coin, m);
     loadedFrom.set(coin, cs.length ? cs[0].t : Infinity);
     histTo.set(coin, end);

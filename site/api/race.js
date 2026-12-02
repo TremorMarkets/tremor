@@ -9,7 +9,7 @@
 
 const DEFAULT_GRID = "0x2a4Dc474f00E54c8d48425b958747c3B6fb83F2d";
 const DEFAULT_RPC = "https://rpc.elysium.kinetiq.xyz";
-const EXPLORER = "https://elyscan.live";
+const EXPLORER = "https://elysium.kinetiq.xyz";
 const MULTI = "0xcA11bde05977b3631167028862bE2a173976CA11";
 const SEL = { rounds: "0x8c65c81f", tilesOf: "0x3f0a85e0", paysOf: "0x12df533f", cardFor: "0xbde22ddc", genesis: "0xa7f0b3de" };
 const T_SETTLED = "0x91bf01dc0254409362d49177b9e35d058fd9ad85f61282b204925b6e74275d2c";

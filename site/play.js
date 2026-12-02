@@ -289,8 +289,17 @@
       const open = S.chain.open, mo = S.chain.mineOpen;
       const others = open ? open.total - (mo ? mo.reduce((a, v) => a + v, 0n) : 0n) : 0n;
       const alone = !!open && others <= 0n;
+      const hs = T.C.house && T.C.house.address ? T.stakeWei(T.C.house.maxStake) : null;
+      const st = T.stakeWei(N.stake.value);
+      let aloneOne = "Nobody else is in this race yet. If it stays that way your stake comes back with no fee";
+      if (hs && st) {
+        const matched = st < hs ? st : hs;
+        aloneOne = "Nobody else is in this race yet. The house wallet usually backs another runner within a few seconds, for up to " + T.C.house.maxStake + " " + T.SYM
+          + ". Against it this stake would collect " + fmt.num3(st + matched * BigInt(10000 - S.terms.feeBps) / 10000n) + " if it wins. If nobody joins, your stake comes back with no fee"
+          + (st > hs ? ". The house wallet matches at most " + T.C.house.maxStake + " " + T.SYM + ", so the rest of your stake comes back unplayed unless other players join" : "");
+      }
       note = n === 1
-        ? (alone ? "Nobody else is in this race yet. If it stays that way your stake comes back with no fee"
+        ? (alone ? aloneOne
           : "What comes back to you if it wins, your stake included, as the pool stands with it added. Not final until entries close")
         : (alone ? "Nobody else is in this race yet. If it stays that way every stake comes back with no fee. Once a second wallet is in, your "
           : short ? "Whichever of these wins, the slip brings back less than it stakes. Your "
@@ -511,7 +520,7 @@
     else if (!tote) setPool([chainFailed ? "The chain is not answering. The pool will appear when it does" : "Reading the pool from the chain"]);
     else if (tote.total === 0n) {
       setPool(["Nobody has backed a runner in the ", [at, "fig"], " yet", tote.cap ? ". While the game is new the pool is capped, at " : "", tote.cap ? [fmt.num3(tote.cap), "fig"] : "", tote.cap ? " " + T.SYM + " a race" : "", T.C.house && T.C.house.address
-        ? ". If you are the only player, the house wallet usually backs another runner against you, for up to " + T.C.house.maxStake + " " + T.SYM + ", when your entry arrives before second 50. It picks by recent form"
+        ? ". Play alone and the house wallet usually takes the other side, for up to " + T.C.house.maxStake + " " + T.SYM + ", if you enter before second 50"
         : ". A lone player is refunded"]);
     } else if (tote.cap && tote.total >= tote.cap) {
       setPool([[fmt.num3(tote.total), "b"], " " + T.SYM + " in the pool for the ", [at, "fig"], ", which is the cap. An entry that would take the pool over the cap is refused and nothing is taken"]);
@@ -519,7 +528,7 @@
       setPool([[fmt.num3(tote.total), "b"], " " + T.SYM + " in the pool on " + tote.backed + " of 25 runners", tote.cap ? ", capped at " : "", tote.cap ? [fmt.num3(tote.cap), "fig"] : "",
         ". Pays is what each " + T.SYM + " now on a runner returns if it wins, after the " + (tm.feeBps / 100) + "% fee. A stake of your own changes it: see the slip",
         S.chain && S.chain.house && S.chain.house.open && S.chain.house.open.some((v) => v > 0n) ? ". The house wallet is in this race, on " + coinOf(S.chain.house.open.findIndex((v) => v > 0n)) : "",
-        S.chain && S.chain.open && S.chain.open.players === 1 && S.chain.mineOpen && S.chain.mineOpen.some((v) => v > 0n) ? ". You are the only player in this race so far" + (T.C.house && T.C.house.address ? ". The house wallet joins within a few seconds if your entry arrived before second 50" : ". If nobody else backs a different runner, your stake comes back in full") : ""]);
+        S.chain && S.chain.open && S.chain.open.players === 1 && S.chain.mineOpen && S.chain.mineOpen.some((v) => v > 0n) ? ". You are the only player in this race so far" + (T.C.house && T.C.house.address ? ". The house wallet usually joins within a few seconds if your entry arrived before second 50. If it does not, your stake comes back in full" : ". If nobody else backs a different runner, your stake comes back in full") : ""]);
     }
     if (!tote) return;
     // The long shot is the backed runner with the least on it. With many level at the bottom, nobody is.

@@ -58,7 +58,7 @@
     const row = (rows || []).find((r) => !r.void && r.coin);
     if (!row || row.t < callAt) return;
     callAt = row.t;
-    const parts = ["The ", [T.fmt.hhmm(row.t)], " went to " + row.coin];
+    const parts = ["The ", [T.fmt.hhmm(row.t)], " race went to " + row.coin];
     if (!T.REAL && row.second) parts.push(", won by ", [(row.reading - row.second.reading).toFixed(2)], " from " + row.second.coin);
     if (T.REAL && row.topCoin) parts.push(". " + row.topCoin + " moved more, nobody backed it");
     mix(R.call, parts);

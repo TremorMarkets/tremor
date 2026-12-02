@@ -46,7 +46,9 @@ const out = (line) => {
 const lastAlert = new Map();
 async function alert(kind, text) {
   const now = Date.now();
-  if (now - (lastAlert.get(kind) || 0) < 10 * 60000) return; // one of each kind every ten minutes at most
+  // One of each kind every ten minutes at most. A low balance stays low until someone tops the wallet up, so that
+  // one is repeated every six hours, not every ten minutes.
+  if (now - (lastAlert.get(kind) || 0) < (kind === "balance" ? 6 * 3600000 : 10 * 60000)) return;
   lastAlert.set(kind, now);
   out("ALERT " + text);
   if (process.env.TG_TOKEN && process.env.TG_CHAT) {

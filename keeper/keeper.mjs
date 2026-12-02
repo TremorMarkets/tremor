@@ -154,7 +154,9 @@ async function refreshCard() {
   let coins = latest.coins.map(name);
 
   // Once a day (UTC) the market list is rebuilt from the most traded markets that have a full day of history.
-  const rotate = dayOf(Date.now()) !== dayOf((genesis + latestFrom * 60) * 1000);
+  // Compare today with the day the latest card was POSTED (three rounds before it starts). Comparing with the day it
+  // starts missed midnight once cards came every five minutes: the 23:58 card already starts on the new day.
+  const rotate = dayOf(Date.now()) !== dayOf((genesis + (latestFrom - 3) * 60) * 1000);
   if (rotate) {
     if (!candidates || Date.now() - candidatesAt > 30 * 60000) { candidates = await topMarkets(40); candidatesAt = Date.now(); }
     const pool = candidates.slice(0, 32);

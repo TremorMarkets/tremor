@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Risk and terms · Tremor</title>
 <meta name="description" content="A plain language summary for players: what Tremor is, what you can lose, who is trusted and for what, and what nobody promises. Not reviewed by a lawyer. Live on Elysium with real stakes">
-<meta name="robots" content="noindex">
 <link rel="canonical" href="https://tremor.markets/risk">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tremor">
@@ -26,8 +25,8 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/system.css?v=53">
-<link rel="stylesheet" href="/docs.css?v=53">
+<link rel="stylesheet" href="/system.css?v=56">
+<link rel="stylesheet" href="/docs.css?v=56">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -116,7 +115,7 @@
         <div class="cols">
           <div class="a4 doc-side">
             <div class="doc-stick">
-              <h2 class="h-section" id="h-what">A game of skill and chance, played with real HYPE once it is live</h2>
+              <h2 class="h-section" id="h-what">A game of skill and chance, played with real HYPE</h2>
             </div>
           </div>
           <div class="a8 doc-body">
@@ -124,7 +123,7 @@
             <p>It is a pool. What one player wins, other players lost, and the fee comes out on top. Runners do not win equally often.</p>
             <dl class="ruled">
               <div><dt>Today</dt><dd>Live on Elysium. Stakes are real HYPE and can be lost. There is no cap on a race's pool.</dd></div>
-              <div><dt>Not done</dt><dd><span data-token-hide>No token address is posted here yet, and there has been no outside audit.</span><span data-token hidden>There is no outside audit.</span> The owner and the keeper are the same team and, for now, the same wallet.</dd></div>
+              <div><dt>Not done</dt><dd><span data-token-hide>No token address is posted here yet, and there has been no outside audit.</span><span data-token hidden>There is no outside audit.</span> The owner and the keeper are run by the same team, on separate wallets.</dd></div>
               <div><dt>Token</dt><dd><span data-token-hide>No token address is posted here yet. Trust only an address that appears on this site and on <a href="https://x.com/TremorMarkets" target="_blank" rel="noopener">our X account</a>. Nothing is sold by this site, and there is no token reward for playing.</span><span data-token hidden>The token is <b data-token-sym></b>, at <code class="fig" data-token-addr></code> on Elysium. It is sold on the open market, not by this site, and its price can fall to nothing. There is no token reward for playing. The burn fund has not been pointed at it yet. The owner does that once and it cannot be undone, and the first buy and burn can come no sooner than two days after.</span></dd></div>
             </dl>
             <p><a class="link-arrow" href="/docs#rules">The full rules, in the docs</a></p>
@@ -194,8 +193,8 @@
             <p>Neither the owner nor the keeper has a function that moves stakes. They are trusted for other things, and so are three more.</p>
             <dl class="ruled doc-points">
               <div><dt>The keeper, for prices</dt><dd><p>The keeper is a program run by the project. It posts the Hyperliquid prices that decide every race and can cancel any race after seeing the result, so a dishonest keeper with a stake of its own can pick winners and void its losses.</p><p>The contract does not check those prices itself. Any race can be checked against Hyperliquid by anyone.</p></dd></div>
-              <div data-house hidden><dt>The house wallet, as your opponent</dt><dd><p>A wallet run by the project, <code class="fig" data-house-addr></code>, takes the other side when a player would otherwise be alone in a race, for up to <span class="fig" data-house-max>0.05</span> HYPE a race. It stops when it has lost a set amount or runs low, and a lone player is then refunded as before. It enters before the race starts, through the same contract, and pays the same fee as anyone. It backs the runner in the best recent form that nobody else has backed, worked out from the same public prices the racecard shows. That is an edge over a blind pick: on about two days of saved prices, a wallet picking this way beat a random pick in about 6 races in 10. A player who reads form and picks first takes that edge away. The same project also runs the keeper, which can cancel a race it has not settled</p></dd></div>
-              <div><dt>The owner, for the terms</dt><dd><p>The owner can pause entries, change the minimum stake and the pot cap at once, set the fee up to 15% for races not yet entered, send future fees anywhere, and replace the keeper after a day of notice. It has no function that moves stakes.</p><p>The owner can also switch the jackpot on, for races that have no entry yet. Only the change of keeper carries notice.</p></dd></div>
+              <div data-house hidden><dt>The house wallet, as your opponent</dt><dd><p>A wallet run by the project, <code class="fig" data-house-addr></code>, takes the other side when a player would otherwise be alone in a race, for up to <span class="fig" data-house-max>0.05</span> HYPE a race. It stops when it has lost a set amount or runs low, and a lone player is then refunded as before. It enters before the race starts, through the same contract, and pays the same fee as anyone. It backs the runner in the best recent form that nobody else has backed, worked out from the same public prices the racecard shows. That is an edge over a blind pick: on about two days of saved prices, a wallet picking this way beat a random pick in about 6 races in 10. A player who reads form and picks first has the edge instead: on the same saved prices the house wallet then won about 45 races in 100. The same project also runs the keeper, which can cancel a race it has not settled</p></dd></div>
+              <div><dt>The owner, for the terms</dt><dd><p>The owner can pause entries, change the minimum stake and the pool cap at once, set the fee up to 15% for races not yet entered, send future fees anywhere, and replace the keeper after a day of notice. It has no function that moves stakes.</p><p>The owner can also switch the jackpot on, for races that have no entry yet. Only the change of keeper carries notice.</p></dd></div>
               <div><dt>The operator, for the burn fund's buys</dt><dd>The operator is the keeper's key at launch. It chooses when and how much the burn fund buys and can push each buy down to the owner's floor price.</dd></div>
               <div><dt>The swap route, for the burn fund itself</dt><dd><p><span data-token-hide>No token has been named to the burn fund yet.</span><span data-token hidden>The token is <b data-token-sym></b>.</span> The owner names the token and the contract that buys it, and through that route, or by trading around its own buys, the owner can take what the burn fund holds.</p><p>What the fund sets aside can only leave by buying that token and sending it to a dead address, or, if no token is named within 90 days of deployment, by going into the game's jackpot. The first buy cannot happen until two days after the token is named.</p></dd></div>
               <div><dt>The sequencer, for order and time</dt><dd>Elysium's sequencer orders transactions and stamps block times, so it can delay or drop an entry or a claim and could admit an entry after the result is known.</dd></div>
@@ -224,7 +223,7 @@
               <div><dt>They are new</dt><dd>They have not been tried with the public's money, and a bug could lock or lose funds.</dd></div>
               <div><dt>No pool cap</dt><dd>There is no cap on a race's pool. The contracts are new and have had no outside audit, so nothing but the size of your own stake limits what a fault could cost you. The owner can set a cap at once.</dd></div>
               <div><dt>If the keeper stops</dt><dd>No results are posted, so no race settles. Once a race has been unsettled for one hour, anyone can cancel it and every stake comes back.</dd></div>
-              <div><dt>Deployed</dt><dd>The game is deployed on Elysium at <code class="fig">0x2a4Dc474f00E54c8d48425b958747c3B6fb83F2d</code> and takes real stakes. Its source is verified on the Elysium explorer.</dd></div>
+              <div><dt>Deployed</dt><dd>The game is deployed on Elysium at <code class="fig">0x2a4Dc474f00E54c8d48425b958747c3B6fb83F2d</code> and takes real stakes. Its source is verified on <a href="https://elysium.kinetiq.xyz/address/0x2a4Dc474f00E54c8d48425b958747c3B6fb83F2d" target="_blank" rel="noopener">Kinetiq's Elysium explorer</a>.</dd></div>
             </dl>
             <p><a class="link-arrow" href="/docs#contract">The contracts, function by function</a></p>
           </div>
@@ -356,8 +355,8 @@
   </div>
 </footer>
 
-<script src="/config.js?v=53"></script>
-<script src="/shell.js?v=53"></script>
+<script src="/config.js?v=56"></script>
+<script src="/shell.js?v=56"></script>
 <script>
 (() => {
   "use strict";

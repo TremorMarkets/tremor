@@ -85,7 +85,7 @@
   let provider = null, grid = null, burn = null;
   function loadEthers() {
     if (window.ethers) return Promise.resolve();
-    return new Promise((res, rej) => { const s = document.createElement("script"); s.src = ROOT + "vendor/ethers.umd.min.js"; s.onload = res; s.onerror = rej; document.head.append(s); });
+    return new Promise((res, rej) => { const s = document.createElement("script"); s.src = ROOT + "vendor/ethers.umd.min.js?v=6"; s.onload = res; s.onerror = rej; document.head.append(s); });
   }
   // The public node allows about 25 calls a second from one address and refuses the rest one by one, inside an
   // answer that otherwise looks fine. So every read goes through one queue: at most RATE calls a second (the visitor's wallet shares the same allowance and needs most of it), and a
@@ -469,9 +469,11 @@
   }
 
   /** What the one button should say for this stake text. */
+  let cardPending = false; // true from a minute change until that minute's runner list has been read
   function action(stakeText) {
     const n = S.picks.size;
     if (S.busy) return { label: "Waiting for the block", disabled: true, state: "pending" };
+    if (cardPending && REAL) return { label: "Reading the runner list", disabled: true, state: "pending" };
     if (!n) return { label: "Pick a runner first", disabled: true, state: "empty" };
     if (!REAL) return { label: "Lock " + n + " practice pick" + (n > 1 ? "s" : ""), disabled: false, state: "ready", total: null };
     if (!S.account) return { label: "Connect wallet to enter", disabled: false, state: "connect" };
@@ -696,7 +698,31 @@
   let mineN = 0;               // how many rounds the contract says it has entered, as last read
   const stakeSum = new Map();  // round -> this wallet's total stake in it, once the round has closed
   let acctAt = 0, acctBusy = null, acctAgain = false;
-  function resetMine() { stakeCache.clear(); stakeSum.clear(); mine.clear(); mineN = 0; owedBy.clear(); }
+  function resetMine() { stakeCache.clear(); stakeSum.clear(); mine.clear(); mineN = 0; owedBy.clear(); olderPay.clear(); }
+  // The regular read looks at a wallet's last 200 races. A win left uncollected before that would never show, so
+  // once per connect, and again after each collect, the whole list is walked in pages and every older race that
+  // still pays is kept. Five pages in a row with nothing owed end the walk.
+  const olderPay = new Map();   // round -> what it still owes, for races before the last 200
+  let olderBusy = false;
+  async function olderOwed(me) {
+    if (!REAL || !me || olderBusy) return;
+    olderBusy = true;
+    try {
+      const n = Number(await grid.roundCount(me));
+      const found = new Map();
+      let quiet = 0;
+      for (let end = n - 200, pages = 0; end > 0 && quiet < 5 && pages < 60; end -= 200, pages++) {
+        const start = Math.max(0, end - 200);
+        const page = [...(await grid.roundsOf(me, start, end - start))].map(Number);
+        const owed = page.length ? [...(await grid.owedEach(me, page))] : [];
+        let any = false;
+        page.forEach((r, i) => { if (owed[i] > 0n) { found.set(r, owed[i]); any = true; } });
+        quiet = any ? 0 : quiet + 1;
+      }
+      if (S.account === me) { olderPay.clear(); for (const [r, v] of found) olderPay.set(r, v); }
+    } catch (e) { /* asked again at the next connect or collect */ }
+    olderBusy = false;
+  }
   async function acct(force) {
     if (!REAL || !S.account) return;
     if (acctBusy) { if (force) acctAgain = true; return acctBusy; }
@@ -753,6 +779,10 @@
     const infoOf = (r) => roundCache.get(r) || sharedInfo.get(r) || fresh.get(r) || null;
     let owed = 0n; const pay = []; owedBy.clear();
     if (last) last.past.forEach((r, i) => { if (last.vals[i] > 0n) { pay.push(r); owed += last.vals[i]; owedBy.set(r, last.vals[i]); } });
+    // Older races that still pay (see olderOwed), oldest first, ahead of the recent ones.
+    const older = [...olderPay].filter(([r]) => !owedBy.has(r)).sort((a, b) => a[0] - b[0]);
+    for (const [r, v] of older) { owed += v; owedBy.set(r, v); }
+    pay.unshift(...older.map(([r]) => r));
     // A round nobody settled for an hour can be cancelled by anyone, which makes the stake collectable again.
     const stuck = last ? last.past.filter((r) => !pay.includes(r) && nowS() > S.genesis + (r + 2) * 60 + S.refundAfter && infoOf(r) && infoOf(r).state === 0 && infoOf(r).total > 0n).slice(-20) : [];
     // Rounds that have finished racing, or are racing now, with no result yet, and what this wallet has in each.
@@ -765,7 +795,7 @@
       waiting.push({ round: r, stake, dueAt: S.genesis + (r + 2) * 60 + 45 });
     }
     S.chain.mineOpen = so; S.chain.mineRec = sr;
-    S.chain.owed = owed; S.chain.owedRounds = pay.slice(-150); S.chain.stuck = stuck; S.chain.waiting = waiting;
+    S.chain.owed = owed; S.chain.owedRounds = pay; S.chain.stuck = stuck; S.chain.waiting = waiting;
     emit("chain", S.chain);
     // With the shared copy up the table can be redrawn now. Without it chainLog draws it after reading the node.
     if (sharedOn()) await buildLog();
@@ -924,6 +954,7 @@
       emit("account", S.account);
       note("");
       await pollChain(); await chainLog();
+      olderOwed(S.account).then(() => acct(true)).catch(() => {});
     } catch (e) { note("Wallet did not connect", true); }
   }
 
@@ -972,8 +1003,10 @@
       try {
         S.signer = await new E.BrowserProvider(eth).getSigner();
         S.account = await S.signer.getAddress();
+        resetMine();
         emit("account", S.account);
         await pollChain(); await chainLog();
+        olderOwed(S.account).then(() => acct(true)).catch(() => {});
       } catch (e) { S.signer = null; S.account = null; emit("account", null); }
     });
   }
@@ -991,8 +1024,10 @@
     if (secondsLeft() < 8) { note("This race has closed for entries. Back the next one", true); return; }
     const r = curRound();
     S.busy = true; emit("busy", true);
+    let sent = false; // once the wallet has sent it, a failure to hear back does not mean nothing was taken
     try {
-      const tx = await grid.connect(S.signer).enter(r, tiles, tiles.map(() => w), withChain({ value: w * BigInt(tiles.length), gasLimit: 250000n + 40000n * BigInt(tiles.length) }));
+      const tx = await grid.connect(S.signer).enter(r, tiles, tiles.map(() => w), withChain({ value: w * BigInt(tiles.length), gasLimit: 250000n + 60000n * BigInt(tiles.length) }));
+      sent = true;
       note("Sent. Waiting for the block");
       await tx.wait();
       clearPicks();
@@ -1004,7 +1039,10 @@
       note(e && e.code === "ACTION_REJECTED" ? "Cancelled in the wallet"
         : busy ? "The network refused your wallet's request as too many at once. Nothing was taken. Wait ten seconds and press again"
         : why === "WrongRound" || why === "Closed" ? "The minute closed before the entry arrived. Nothing was taken"
-        : why === "Paused" ? "Entries are paused" : why === "PotFull" ? "This minute's pot is full. Nothing was taken" : "The entry did not go through. Nothing was taken", true);
+        : why === "Paused" ? "Entries are paused" : why === "PotFull" ? "This minute's pot is full. Nothing was taken"
+        : sent && !why ? "The entry was sent but its result did not come back. It may still arrive: check the in play line before entering again"
+        : "The entry did not go through. Nothing was taken", true);
+      if (sent && !why) { try { await pollChain(); await acct(true); } catch (e2) { /* the next cycle reads it */ } }
     }
     S.busy = false; emit("busy", false);
   }
@@ -1019,7 +1057,8 @@
       for (const r of S.chain.stuck || []) { const tx = await me.voidRound(r, withChain({ gasLimit: 300000n })); await tx.wait(); roundCache.delete(r); }
       await chainLog();
       if (S.chain.owedRounds.length) {
-        const amount = S.chain.owed, all = S.chain.owedRounds;
+        const all = S.chain.owedRounds, each = new Map(owedBy);
+        let got = 0n;
         // In lots of 40 races. The gas is measured for each lot and a margin added: a race where every runner got
         // part of its stake back costs far more to collect than one with a single paid runner.
         for (let i = 0; i < all.length; i += 40) {
@@ -1028,11 +1067,13 @@
           try { gas = (await me.claim.estimateGas(lot)) * 13n / 10n + 30000n; } catch (e) { /* keep the allowance */ }
           const tx = await me.claim(lot, withChain({ gasLimit: gas }));
           note(all.length > 40 ? "Collecting, part " + (i / 40 + 1) + ". Waiting for the block" : "Collecting. Waiting for the block");
-          await tx.wait();
+          try { await tx.wait(); } catch (e) { if (got > 0n) { note("Collected " + fmt.hype(got) + " so far. The rest was not collected: press Collect again", true); S.busy = false; emit("busy", false); await acct(true); return; } throw e; }
+          for (const r of lot) { got += each.get(r) || 0n; olderPay.delete(r); }
         }
-        note("Collected " + fmt.hype(amount));
+        note("Collected " + fmt.hype(got));
       }
       await chainLog();
+      olderOwed(S.account).then(() => acct(true)).catch(() => {});
     } catch (e) { note("Nothing was collected", true); }
     S.busy = false; emit("busy", false);
   }
@@ -1060,7 +1101,18 @@
     // wallet read corrects it if anything differs.
     if (REAL && S.account && S.chain.mineOpen) { S.chain.mineRec = S.chain.mineOpen; S.chain.mineOpen = S.chain.mineOpen.map(() => 0n); emit("chain", S.chain); }
     setTimeout(() => { if (REAL) chainLog(false); else practiceLog(); }, 3500);
-    if (REAL) loadCard().then((c) => { const changed = c.coins.join() !== S.card.coins.join(); S.card = c; if (changed) emit("card", c); }).catch(() => {});
+    // The pool shown for the race taking entries belonged to the race that has just started: move it over at once.
+    if (REAL && S.chain.open) { S.chain.rec = S.chain.open; S.chain.open = { total: 0n, tiles: S.chain.open.tiles.map(() => 0n), players: 0 }; S.chain.house = S.chain.house ? { open: S.chain.house.open.map(() => 0n), rec: S.chain.house.open } : null; emit("chain", S.chain); }
+    // Picks are row numbers. When the list of runners changes (once a day) a row is another market, so the picks
+    // are cleared and the button waits until the new list has been read.
+    if (REAL) {
+      cardPending = true;
+      loadCard().then((c) => {
+        const changed = c.coins.join() !== S.card.coins.join();
+        S.card = c;
+        if (changed) { const had = S.picks.size; clearPicks(); emit("card", c); if (had) note("The runner list changed for the new day. Your picks were cleared, so pick again", true); }
+      }).catch(() => {}).finally(() => { cardPending = false; emit("busy", S.busy); });
+    }
   }
 
   function tick() {

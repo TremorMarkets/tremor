@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Docs · Tremor</title>
 <meta name="description" content="How Tremor works: the rules of the race, the scoring, how stakes are matched and paid, the fee and the burn fund, the keeper that posts prices, how to check a result yourself, the contracts and the risks. Live on Elysium with real stakes">
-<meta name="robots" content="noindex">
 <link rel="canonical" href="https://tremor.markets/docs">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tremor">
@@ -26,8 +25,8 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/system.css?v=53">
-<link rel="stylesheet" href="/docs.css?v=53">
+<link rel="stylesheet" href="/system.css?v=56">
+<link rel="stylesheet" href="/docs.css?v=56">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -131,7 +130,7 @@
             <dl class="ruled">
               <div><dt>Today</dt><dd>Live on Elysium. Stakes are real HYPE, and there is no cap on a race's pool.</dd></div>
               <div><dt>Built</dt><dd>Two contracts, the game and the burn fund, plus the keeper and this site. The contracts cannot be upgraded.</dd></div>
-              <div><dt>Not done</dt><dd><span data-token-hide>The burn fund has not been pointed at a token yet, so it only collects for now.</span><span data-token hidden>The burn fund has not been pointed at the token yet, so it only collects for now.</span> There is no outside audit: the contracts had two independent internal reviews on 1 Dec 2026. The owner and the keeper are the same team and, for now, the same wallet.</dd></div>
+              <div><dt>Not done</dt><dd><span data-token-hide>The burn fund has not been pointed at a token yet, so it only collects for now.</span><span data-token hidden>The burn fund has not been pointed at the token yet, so it only collects for now.</span> There is no outside audit: the contracts had two independent internal reviews on 1 Dec 2026. The owner and the keeper are run by the same team, on separate wallets.</dd></div>
             </dl>
             <h3 class="h-sub" id="overview-words">The words used here</h3>
             <dl class="ruled">
@@ -171,7 +170,7 @@
           </div>
           <div class="a8 doc-body">
             <h3 class="h-sub" id="rules-timing">One minute to enter, the next is the race</h3>
-            <p>Time is cut into whole UTC minutes, and every minute is a race. You back runners for a race during the minute before it, and entries close 5 seconds before that minute ends. The race is decided by its own Hyperliquid one minute candle, from its open to its close. Entries always close before the race begins, so nobody can see the move they are backing.</p>
+            <p>Time is cut into whole UTC minutes, and every minute is a race. You back runners for a race during the minute before it, and entries close 5 seconds before that minute ends. The site stops sending 8 seconds before, to leave room for the block. The race is decided by its own Hyperliquid one minute candle, from its open to its close. Entries always close before the race begins, so nobody can see the move they are backing.</p>
             <p>In the contract, the minute you enter in is called a round, and rounds are numbered. A round is decided by the minute after it, which is the race. Every entry names its round. If it arrives late, after the minute has changed or inside the last 5 seconds, it is refused. It never plays a different race.</p>
             <p class="note">Example timeline for the 22:15 race, which is entered during 22:14</p>
             <div class="table-wrap">
@@ -230,11 +229,11 @@
             <dl class="ruled">
               <div><dt>One wallet only</dt><dd>Only one wallet entered the race, on however many runners.</dd></div>
               <div><dt>No backed market moved</dt><dd>None of the runners with a stake on them moved at all.</dd></div>
-              <div data-house hidden><dt>The house wallet</dt><dd>A wallet run by the project, <code class="fig" data-house-addr></code>, takes the other side when a player would otherwise be alone in a race, for up to <span class="fig" data-house-max>0.05</span> HYPE a race. It stops when it has lost a set amount or runs low, and a lone player is then refunded as before. It enters before the race starts, through the same contract, and pays the same fee as anyone. It backs the runner in the best recent form that nobody else has backed, worked out from the same public prices the racecard shows. That is an edge over a blind pick: on about two days of saved prices, a wallet picking this way beat a random pick in about 6 races in 10. A player who reads form and picks first takes that edge away. The same project also runs the keeper, which can cancel a race it has not settled.</dd></div>
               <div><dt>The keeper cancels</dt><dd>The keeper can cancel any race it has not settled, once the race has ended.</dd></div>
               <div><dt>The keeper never returns</dt><dd>If a race is still unsettled after one hour, anyone can cancel it.</dd></div>
             </dl>
             <p>In a settled race, part of a losing stake can also come back: whatever the winner's backers could not match. The site shows that as part returned.</p>
+            <div data-house hidden><h4 class="h-sub">The house wallet</h4><p>A wallet run by the project, <code class="fig" data-house-addr></code>, takes the other side when a player would otherwise be alone in a race, for up to <span class="fig" data-house-max>0.05</span> HYPE a race. It stops when it has lost a set amount or runs low, and a lone player is then refunded as before. It enters before the race starts, through the same contract, and pays the same fee as anyone. It backs the runner in the best recent form that nobody else has backed, worked out from the same public prices the racecard shows. That is an edge over a blind pick: on about two days of saved prices, a wallet picking this way beat a random pick in about 6 races in 10. A player who reads form and picks first has the edge instead: on the same saved prices the house wallet then won about 45 races in 100. The same project also runs the keeper, which can cancel a race it has not settled.</p></div>
             <p>A cancelled race is recorded on chain with its reason: by the keeper, no backed market moved, timed out, or one player only.</p>
           </div>
         </div>
@@ -274,7 +273,7 @@
             <ul>
               <li><strong>A day of history.</strong> A market needs about a day of one minute candles, at least 23 hours, to be on the racecard. A new listing cannot get a flattering small number. The 25 runners are the most traded markets that have that history, and the list is refreshed once a day.</li>
               <li><strong>A floor.</strong> The usual move is never below 0.1 basis point (0.001%). The contract refuses a card with anything lower.</li>
-              <li><strong>Refreshed every five minutes.</strong> The usual moves are posted on a card. A card applies from a round at least two ahead of the one it is posted in, and at most a day ahead. So it is public for a full minute before anyone can enter under it, and it never changes a round that has already opened. Only one card can be waiting, and a new one replaces it.</li>
+              <li><strong>Refreshed every five minutes.</strong> The usual moves are posted on a card. A card applies from a round at least two ahead of the one it is posted in, and at most a day ahead. So it is public for a full minute before anyone can enter under it, and it never changes a round that has already opened. A new card replaces one that is still more than a round away.</li>
             </ul>
 
             <h3 class="h-sub" id="scoring-why">Why the move is divided by the usual move</h3>
@@ -336,7 +335,7 @@
                 <li><a href="#fees-two">Worked example: two players</a></li>
                 <li><a href="#fees-example">Worked example: a full pool</a></li>
                 <li><a href="#fees-jackpot">The jackpot is switched off</a></li>
-                <li><a href="#fees-cap">The pot cap and the minimum stake</a></li>
+                <li><a href="#fees-cap">The pool cap and the minimum stake</a></li>
                 <li><a href="#fees-changing">Changing the terms</a></li>
                 <li><a class="up" href="#contents">All sections</a></li>
               </ul>
@@ -404,13 +403,13 @@
             <h3 class="h-sub" id="fees-jackpot">The jackpot is switched off</h3>
             <p>The game contract contains a jackpot feature that is switched off at launch: no part of the fee feeds it and no race pays from it. The owner can switch it on later, for races that have no entry yet, inside a limit in the contract that keeps a race's expected jackpot payment at or below what that race paid in.</p>
 
-            <h3 class="h-sub" id="fees-cap">The pot cap and the minimum stake</h3>
+            <h3 class="h-sub" id="fees-cap">The pool cap and the minimum stake</h3>
             <p>There is no cap on a race's pool today. The owner can set one, raise it, lower it or remove it, and the change acts at once. While a cap is set, an entry that would take the pool over it is refused and nothing is taken. The minimum stake is 0.001 HYPE a runner. The owner can change it at once, but never to zero.</p>
 
             <h3 class="h-sub" id="fees-changing">Changing the terms</h3>
             <p>The owner can change the fee, up to 15%, and the jackpot settings, inside the limits listed under <a href="#contract">The contracts</a>. Those terms are fixed for a race by its first entry, so a change reaches only races that have no entry yet. There is no notice period.</p>
             <p>The limit of 24 times a stake is not a setting. It follows from the rule and nobody can change it.</p>
-            <p>The minimum stake, the pot cap and the pause act on the next entry. They can only refuse new money. They never change what is already in a race.</p>
+            <p>The minimum stake, the pool cap and the pause act on the next entry. They can only refuse new money. They never change what is already in a race.</p>
           </div>
         </div>
       </div>
@@ -502,7 +501,7 @@
 
             <h3 class="h-sub" id="keeper-posts">What it posts</h3>
             <dl class="ruled">
-              <div><dt>Results</dt><dd>A few seconds into each minute, for each race whose candle has closed: the open and close of the one minute candle of all 25 markets, times <span class="fig">1e8</span>. The contract works out the winner from those and from where the stakes are, then matches the stakes.</dd></div>
+              <div><dt>Results</dt><dd>Between about 10 and 40 seconds after a race ends, once its candle is final: the open and close of the one minute candle of all 25 markets, times <span class="fig">1e8</span>. The contract works out the winner from those and from where the stakes are, then matches the stakes.</dd></div>
               <div><dt>Cards</dt><dd>The list of 25 markets and each one's usual move, every five minutes. Once a day (UTC) the market list is rebuilt from the most traded markets that have a full day of history. If a market is short of history, the keeper keeps the current card.</dd></div>
               <div><dt>Cancels</dt><dd>When it cannot settle a race, as described below.</dd></div>
             </dl>
@@ -620,8 +619,8 @@
           </div>
           <div class="a8 doc-body">
             <dl class="ruled">
-              <div><dt>Addresses</dt><dd>Game <code class="fig">0x2a4Dc474f00E54c8d48425b958747c3B6fb83F2d</code>. Burn fund <code class="fig">0x7e0f59F19Ed5011cCbf4F2bE45E7B7c7DE783C0B</code>. Both on Elysium (chain 99901), deployed 1 Dec 2026, source verified on the Elysium explorer.</dd></div>
-              <div><dt>Contracts</dt><dd><code>Grid</code> is the game: 25 runners, rounds of one minute. <code>BurnFund</code> is the burn fund, the contract the game pays its fee to.</dd></div>
+              <div><dt>Addresses</dt><dd>Game <code class="fig">0x2a4Dc474f00E54c8d48425b958747c3B6fb83F2d</code>. Burn fund <code class="fig">0x7e0f59F19Ed5011cCbf4F2bE45E7B7c7DE783C0B</code>. Both on Elysium (chain 99901), deployed 1 Dec 2026, source verified on <a href="https://elysium.kinetiq.xyz/address/0x2a4Dc474f00E54c8d48425b958747c3B6fb83F2d" target="_blank" rel="noopener">Kinetiq's Elysium explorer</a>.</dd></div>
+              <div><dt>Contracts</dt><dd>The game contract (named <code>Grid</code> in the code) is the game: 25 runners, rounds of one minute. <code>BurnFund</code> is the burn fund, the contract the game pays its fee to.</dd></div>
               <div><dt>Upgrades</dt><dd>Neither contract can be upgraded.</dd></div>
               <div><dt>Audit</dt><dd>No outside audit. The contracts had two independent internal reviews on 1 Dec 2026.</dd></div>
             </dl>
@@ -660,7 +659,7 @@
                   <tr><th scope="row">cardCount, cardIndexFor, cardFor</th><td data-label="Returns">How many cards have been posted, which card applies to a round, and that card's markets and usual moves.</td></tr>
                   <tr><th scope="row">feeBps, jackpotShareBps, jackpotOdds, jackpotMult</th><td data-label="Returns">The fee and the jackpot settings a round with no entry yet would get. At launch the jackpot share and multiple are zero.</td></tr>
                   <tr><th scope="row">winMult</th><td data-label="Returns">Always 24: the most a winning runner can take, in multiples of the stake on it. A constant, not a setting.</td></tr>
-                  <tr><th scope="row">minStake, maxPot, paused</th><td data-label="Returns">The minimum stake a runner, the pot cap, and whether new entries are paused.</td></tr>
+                  <tr><th scope="row">minStake, maxPot, paused</th><td data-label="Returns">The minimum stake a runner, the pool cap, and whether new entries are paused.</td></tr>
                   <tr><th scope="row">treasury, treasuryOwed, jackpot</th><td data-label="Returns">The address fees are paid to, the fees collected and not yet sent on, and what the jackpot holds.</td></tr>
                   <tr><th scope="row">owner, keeper, pendingOwner, pendingKeeper, keeperAt</th><td data-label="Returns">Who holds each role, anyone named to take one over, and the time from which a new keeper can accept.</td></tr>
                 </tbody>
@@ -689,7 +688,7 @@
                   <tr><th scope="row">setFee</th><td data-label="What">Sets the fee, 15% at most, and the share of it that feeds the jackpot, which is zero at launch. Refused outside the jackpot limit.</td></tr>
                   <tr><th scope="row">setJackpot</th><td data-label="What">Sets the jackpot odds and multiple. A multiple of zero, as at launch, is off. Refused outside the jackpot limit, or with odds shorter than 1 in 10.</td></tr>
                   <tr><th scope="row">setMinStake</th><td data-label="What">Sets the minimum stake a runner, at once. It cannot be zero.</td></tr>
-                  <tr><th scope="row">setMaxPot</th><td data-label="What">Sets the pot cap, at once. Zero removes it.</td></tr>
+                  <tr><th scope="row">setMaxPot</th><td data-label="What">Sets the pool cap, at once. Zero removes it.</td></tr>
                   <tr><th scope="row">setPaused</th><td data-label="What">Pauses or resumes new entries.</td></tr>
                   <tr><th scope="row">setTreasury</th><td data-label="What">Changes the address fees are paid to. Fees collected so far are sent to the old address in the same call. If it cannot be paid they go into the jackpot, never to the new address. Later fees go to the new address.</td></tr>
                   <tr><th scope="row">proposeKeeper</th><td data-label="What">Names a new keeper, who can only take over a day later.</td></tr>
@@ -698,7 +697,7 @@
                 </tbody>
               </table>
             </div>
-            <p>A change to the fee or the jackpot terms reaches only rounds that have no entry yet. The minimum stake, the pot cap and the pause act on the next entry. There is no function that sets the limit of 24 times a stake: <code>winMult</code> is a constant.</p>
+            <p>A change to the fee or the jackpot terms reaches only rounds that have no entry yet. The minimum stake, the pool cap and the pause act on the next entry. There is no function that sets the limit of 24 times a stake: <code>winMult</code> is a constant.</p>
 
             <h3 class="h-sub" id="contract-events">The game: events</h3>
             <div class="table-wrap">
@@ -764,7 +763,7 @@
             <h3 class="h-sub" id="contract-can">What the owner can do</h3>
             <ul>
               <li>Change the fee, up to 15%, and the jackpot share, odds and multiple, inside the jackpot limit. That includes switching the jackpot on. A change reaches only races that have no entry yet.</li>
-              <li>Change the minimum stake and the pot cap at once, and pause new entries. These act on the next entry and can only refuse new money.</li>
+              <li>Change the minimum stake and the pool cap at once, and pause new entries. These act on the next entry and can only refuse new money.</li>
               <li>Remove the keeper at once.</li>
               <li>Name a new keeper, who can only take over a day later.</li>
               <li>Change the address fees are paid to, so future fees can be sent anywhere.</li>
@@ -796,7 +795,7 @@
                   <tr><th scope="row">Jackpot</th><td data-label="At launch">Switched off: no share of the fee, no payment</td><td data-label="Changed by">Owner, inside the jackpot limit</td></tr>
                   <tr><th scope="row">Jackpot limit</th><td data-label="At launch">A race's expected jackpot payment is at or below what it paid in</td><td data-label="Changed by">Nobody</td></tr>
                   <tr><th scope="row">The most a stake can take</th><td data-label="At launch">24 times itself, one stake from each other runner</td><td data-label="Changed by">Nobody. It follows from the rule</td></tr>
-                  <tr><th scope="row">Pot cap</th><td data-label="At launch">5 HYPE a race at first, removed on 1 Dec 2026</td><td data-label="Changed by">Owner, at once. Can set, raise, lower or remove one</td></tr>
+                  <tr><th scope="row">Pool cap</th><td data-label="At launch">5 HYPE a race at first, removed on 1 Dec 2026</td><td data-label="Changed by">Owner, at once. Can set, raise, lower or remove one</td></tr>
                   <tr><th scope="row">Minimum stake</th><td data-label="At launch">0.001 HYPE a runner</td><td data-label="Changed by">Owner, at once. Never zero</td></tr>
                   <tr><th scope="row">Entries close</th><td data-label="At launch">5 seconds before the race starts</td><td data-label="Changed by">Nobody</td></tr>
                   <tr><th scope="row">New keeper</th><td data-label="At launch">Takes over a day after being named, not before</td><td data-label="Changed by">Nobody</td></tr>
@@ -829,7 +828,7 @@
             </div>
           </div>
           <div class="a8 doc-body">
-            <p>Read this before putting money on a runner, once money is accepted. The same ground is covered for a player, with the terms, on <a href="/risk">Risk and terms</a>.</p>
+            <p>Read this before putting money on a runner. The same ground is covered for a player, with the terms, on <a href="/risk">Risk and terms</a>.</p>
             <dl class="ruled doc-points">
               <div><dt>You can lose everything you put on a runner</dt><dd>If another runner wins and holds at least as much as yours, your whole stake on that runner is taken. If the winner holds less, you lose that much and the rest comes back.</dd></div>
               <div><dt>It is a game of skill and chance, and the chances are not equal</dt><dd>Runners do not win equally often. In a recent sample of 3,536 minutes, two markets each had the best reading in about 11% of minutes and one major market in under 1%, where even would be 4%. In that sample, simply backing the runner that scored best the minute before won a head to head race about six times in ten.</dd></div>
@@ -837,7 +836,7 @@
               <div><dt>Other players move last</dt><dd>Anyone can enter until 5 seconds before the race starts, so the amounts on the racecard when you enter are not final. More stake on your runner means a smaller share for you, and more stake on the others means more of yours is matched.</dd></div>
               <div><dt>Backing several runners costs a fee on your own money</dt><dd>Your winning runner takes from your own other runners too, and the fee is charged on that, once a second wallet is in the race.</dd></div>
               <div><dt>The keeper</dt><dd>It posts the Hyperliquid prices that decide every race and can cancel any race after seeing the result, so a dishonest keeper with a stake of its own can pick winners and void its losses. The contract does not check the prices. Any race can be checked against Hyperliquid by anyone.</dd></div>
-              <div><dt>The owner</dt><dd>It can pause entries, change the minimum stake and the pot cap at once, set the fee up to 15% for races not yet entered, send future fees anywhere, and replace the keeper after a day of notice. Only the change of keeper carries notice. It has no function that moves stakes.</dd></div>
+              <div><dt>The owner</dt><dd>It can pause entries, change the minimum stake and the pool cap at once, set the fee up to 15% for races not yet entered, send future fees anywhere, and replace the keeper after a day of notice. Only the change of keeper carries notice. It has no function that moves stakes.</dd></div>
               <div><dt>The operator</dt><dd>The keeper's key at launch. It chooses when and how much the burn fund buys and can push each buy down to the owner's floor price.</dd></div>
               <div><dt>The swap route</dt><dd>The owner names the token and the contract that buys it, and through that route, or by trading around its own buys, the owner can take what the burn fund holds. <span data-token-hide>No token has been named to the burn fund yet.</span><span data-token hidden>The token is <b data-token-sym></b>; the route to buy it has not been named yet.</span></dd></div>
               <div><dt>The sequencer</dt><dd>Elysium's sequencer orders transactions and stamps block times, so it can delay or drop an entry or a claim and could admit an entry after the result is known.</dd></div>
@@ -917,7 +916,7 @@
               <details><summary>Is there a jackpot?</summary><p>Not at launch. The contract contains a jackpot feature that is switched off: nothing feeds it and nothing is paid from it. The owner can switch it on later for races that have no entry yet.</p></details>
               <details><summary>What is the burn fund?</summary><p>A separate public contract that receives the whole fee. Nothing goes to the project. What it holds can only leave by buying the token the owner names and burning it, or, if no token is named within 90 days of deployment, by being sent into the game's jackpot. <span data-token-hide>No token has been named to it yet, so for now it builds up.</span><span data-token hidden>It has not been pointed at the token yet, so for now it builds up.</span> The owner names the token and the contract that buys it, so you are trusting the owner here (see <a href="#token-trust">What you are trusting</a>).</p></details>
               <details><summary>Who decides the prices?</summary><p>Hyperliquid's candles decide them. The keeper copies them to the contract and is trusted to do so honestly. You can check any race against Hyperliquid yourself.</p></details>
-              <details><summary>Can the owner take my stake?</summary><p>The game has no owner function that moves stakes. The owner can change the fee, up to 15%, and the jackpot terms, but only for races that have no entry yet. The owner can also change the minimum stake and the pot cap at once and pause new entries, which can only refuse new money. The burn fund is different: through the swap route it names, the owner can take what that fund holds.</p></details>
+              <details><summary>Can the owner take my stake?</summary><p>The game has no owner function that moves stakes. The owner can change the fee, up to 15%, and the jackpot terms, but only for races that have no entry yet. The owner can also change the minimum stake and the pool cap at once and pause new entries, which can only refuse new money. The burn fund is different: through the swap route it names, the owner can take what that fund holds.</p></details>
               <details><summary>What if the keeper stops?</summary><p>Races stop settling. After one hour anyone can cancel an unsettled race, and every stake comes back.</p></details>
             </div>
           </div>
@@ -956,10 +955,10 @@
                 </ul></dd></div>
               <div><dt><span class="fig">0.4</span></dt><dd>New money rules. The review in the entry below found that the old ones did not work with a small crowd. The contracts were written and reviewed by independent internal reviewers on 1 Dec 2026. No outside audit. Nothing is deployed and no money is accepted.
                 <ul>
-                  <li>The payout rule. The winner is now the best scoring square that somebody picked, and every minute pays out in full. Before, when two or more players were in a minute and nobody was on the top square, the stakes rolled into the jackpot. If the 25 times cap leaves money in the pot, it now passes to the next best picked square. Nothing rolls over and nothing is held back.</li>
+                  <li>The payout rule. The winner is now the best scoring runner that somebody picked, and every minute pays out in full. Before, when two or more players were in a minute and nobody was on the top runner, the stakes rolled into the jackpot. If the 25 times cap leaves money in the pot, it now passes to the next best picked runner. Nothing rolls over and nothing is held back.</li>
                   <li>The jackpot. It takes in 20% of the fee, and in about one settled minute in 1,000 it pays the winners up to 200 times that minute's fee. A limit in the contract keeps a minute's expected jackpot payout at or below what that minute paid in, so it cannot be farmed by playing against yourself. Pots no longer roll into it, so it can no longer lock stakes away.</li>
-                  <li>The burn fund. The other 80% of the fee is paid to a separate public contract. All of it can only buy and burn the project's token, or go back to players through the jackpot if no token is set within 90 days of deployment. The other half goes to the project. There is no token yet.</li>
-                  <li>The pot cap. Because the contracts are new, each minute's pot is capped, 5 HYPE at launch.</li>
+                  <li>The burn fund. The other 80% of the fee is paid to a separate public contract. All of it can only buy and burn the project's token, or go back to players through the jackpot if no token is set within 90 days of deployment. There is no token yet.</li>
+                  <li>The pool cap. Because the contracts are new, each minute's pot is capped, 5 HYPE at launch.</li>
                   <li>One player alone is refunded. If you are the only player in a minute, your stake is returned and no fee is taken.</li>
                   <li>The token reward is removed. There is no token reward for playing. The burn fund is now the only link between the game and a token.</li>
                   <li>In live mode the page now follows the chain's clock, the clock the contract uses to decide whether an entry is in time.</li>
@@ -978,7 +977,7 @@
                   <li>A minute's terms are fixed by its first entry. Later setting changes reach later minutes only.</li>
                   <li>Winners take at most 25 times the winning stake from the losing stakes. The rest rolls into the jackpot.</li>
                   <li>A jackpot hit pays at most 100 times the winning stake, and a minute with one player cannot win it.</li>
-                  <li>A lone player whose squares miss is refunded. With two or more players the stakes roll into the jackpot.</li>
+                  <li>A lone player whose runners miss is refunded. With two or more players the stakes roll into the jackpot.</li>
                   <li>The token reward follows what winners took from others. If a token refuses a transfer, the HYPE is still paid.</li>
                   <li>The keeper posts only final minutes, cancels a minute it cannot settle after 50 minutes, and cannot settle after the hour. A new keeper waits a day, and the owner can remove one at once.</li>
                   <li>The usual move is computed in whole numbers over the 24 hours ending on a minute edge, needs about a day of history, and has a floor.</li>
@@ -1025,8 +1024,8 @@
   </div>
 </footer>
 
-<script src="/config.js?v=53"></script>
-<script src="/shell.js?v=53"></script>
+<script src="/config.js?v=56"></script>
+<script src="/shell.js?v=56"></script>
 <script>
 (() => {
   "use strict";

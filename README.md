@@ -15,7 +15,12 @@ Site: https://tremor.markets. Docs: https://tremor.markets/docs. Risks: https://
 | Game (`Grid`) | `0x2a4Dc474f00E54c8d48425b958747c3B6fb83F2d` | `contracts/contracts/Grid.sol` |
 | Burn fund (`BurnFund`) | `0x7e0f59F19Ed5011cCbf4F2bE45E7B7c7DE783C0B` | `contracts/contracts/BurnFund.sol` |
 
-Both are verified on the Elysium explorer. Constructor arguments are in `deploy-99901.json`. Neither contract can
+Both are verified on Kinetiq's Elysium explorer
+(https://elysium.kinetiq.xyz/address/0x2a4Dc474f00E54c8d48425b958747c3B6fb83F2d). Constructor arguments are in
+`deploy-99901.json`, which records the deployment as it was made.
+
+Since deployment (all visible on chain): the owner of both contracts is now a separate wallet from the keeper
+(`0x5F0fB5ef98f53Dae10031Ce2A0f77c49e7B2acCa`), and the pool cap of 5 HYPE was removed. Neither contract can
 be upgraded. `TokenLock.sol` is a simple time lock for one token and one beneficiary; it is here for review and is
 not deployed by this repository.
 
@@ -73,7 +78,7 @@ and no figure posted in advance can remove that.
 |---|---|
 | `contracts/` | The contracts, their test helpers and tests |
 | `keeper/` | The program that posts prices and cards (`keeper.mjs`, `history.mjs`, `hl.mjs`), its supervisor, the owner console (`admin.mjs`) and the deploy scripts |
-| `site/` | The site as it is served, including the small server functions in `site/api/` |
+| `site/` | The site's source, including the small server functions in `site/api/`. The live site may be a few changes ahead of this copy |
 | `wallet/` | The source of the wallet sign in window (`site/vendor/tremor-wallet.js` is built from it) |
 | `reviews/` | The two internal contract reviews |
 

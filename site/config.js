@@ -5,7 +5,7 @@ window.GRID_CONFIG = {
     id: 99901,
     name: "Elysium",
     rpc: "https://rpc.elysium.kinetiq.xyz",
-    explorer: "https://elyscan.live",
+    explorer: "https://elysium.kinetiq.xyz", // Kinetiq's own explorer: the one the contract source is verified on
     symbol: "HYPE"
   },
   // Live since 1 Dec 2026. Empty strings here would put the whole site back in practice mode.

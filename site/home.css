@@ -236,3 +236,5 @@ a.c-race:hover, a.h-race:hover { text-decoration-color: currentColor; }
 .h-proof { margin-top: 6px; }
 .h-proof a { color: inherit; text-decoration: underline; text-decoration-color: var(--hair-2); text-underline-offset: 3px; }
 .h-proof a:hover { text-decoration-color: currentColor; color: var(--text); }
+
+@media (max-width: 719px) { .h-proof a { display: inline-block; padding: 10px 0; } .h-proof { margin-top: 0; } }

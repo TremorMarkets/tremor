@@ -4,21 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tremor: back the biggest tremor of the next minute</title>
-<meta name="description" content="A one minute pool game built for Elysium. 25 Hyperliquid markets race, each handicapped by its usual move, and of the runners that were backed, the biggest move for its size wins. Practice mode, no money.">
-<meta name="robots" content="noindex">
+<meta name="description" content="A one minute pool game built for Elysium. 25 Hyperliquid markets race, each handicapped by its usual move, and of the runners that were backed, the biggest move for its size wins. Live on Elysium with real HYPE. You can lose what you stake.">
 <link rel="canonical" href="https://tremor.markets/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tremor">
 <meta property="og:url" content="https://tremor.markets/">
 <meta property="og:title" content="Tremor: back the biggest tremor of the next minute">
-<meta property="og:description" content="A one minute pool game built for Elysium. 25 Hyperliquid markets race, each handicapped by its usual move, and of the runners that were backed, the biggest move for its size wins. Practice mode, no money.">
+<meta property="og:description" content="A one minute pool game built for Elysium. 25 Hyperliquid markets race, each handicapped by its usual move, and of the runners that were backed, the biggest move for its size wins. Live on Elysium with real HYPE. You can lose what you stake.">
 <meta property="og:image" content="https://tremor.markets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@TremorMarkets">
 <meta name="twitter:title" content="Tremor: back the biggest tremor of the next minute">
-<meta name="twitter:description" content="A one minute pool game built for Elysium. 25 Hyperliquid markets race, each handicapped by its usual move, and of the runners that were backed, the biggest move for its size wins. Practice mode, no money.">
+<meta name="twitter:description" content="A one minute pool game built for Elysium. 25 Hyperliquid markets race, each handicapped by its usual move, and of the runners that were backed, the biggest move for its size wins. Live on Elysium with real HYPE. You can lose what you stake.">
 <meta name="twitter:image" content="https://tremor.markets/og.png">
 <meta name="theme-color" content="#03070d">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
@@ -26,8 +25,8 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/system.css?v=53">
-<link rel="stylesheet" href="/home.css?v=53">
+<link rel="stylesheet" href="/system.css?v=56">
+<link rel="stylesheet" href="/home.css?v=56">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -72,7 +71,7 @@
           <a class="btn primary lg" href="/play" data-live="Back a runner">Open the racecard</a>
           <a class="link from-720" href="#scoring">How a race is scored</a>
         </div>
-        <p class="note h-mode" data-live="Live on Elysium with real HYPE. You can lose everything you put on a runner" data-test="A rehearsal with test HYPE, which has no value">Practice mode on live Hyperliquid prices. Built for Elysium. No wallet, no money</p>
+        <p class="note h-mode" data-live="From 0.001 HYPE a runner. The fee is 10% of what a winner takes. Real HYPE on Elysium: you can lose everything you put on a runner" data-test="A rehearsal with test HYPE, which has no value">Practice mode on live Hyperliquid prices. Built for Elysium. No wallet, no money</p>
         <p class="note h-proof" data-live-show hidden><a data-contract-link href="/docs#contracts" target="_blank" rel="noopener">Contract on the explorer</a><span aria-hidden="true">, </span><a href="https://github.com/TremorMarkets/tremor" target="_blank" rel="noopener">source on GitHub</a><span aria-hidden="true">, </span><a href="https://x.com/TremorMarkets" target="_blank" rel="noopener">updates on X</a></p>
       </div>
     </div>
@@ -274,7 +273,7 @@
         <dl class="a7 ruled h-facts" aria-label="The burn fund in figures">
           <div><dt>In the burn fund</dt><dd><span class="h-v" id="b-reserve">Not public yet</span><span class="h-s" id="b-reserve-s">Anyone can read it on chain once the public contract is deployed</span></dd></div>
           <div><dt>Paid into it</dt><dd><span class="h-v fig" data-t="burn">10%</span><span class="h-s">of what the winners take in each settled race</span></dd></div>
-          <div><dt>Token</dt><dd><span class="h-v" id="b-token">Not named yet</span><span class="h-s" id="b-token-s">Until the owner names one the burn fund simply builds up</span></dd></div>
+          <div><dt>Burn fund's token</dt><dd><span class="h-v" id="b-token">Not named yet</span><span class="h-s" id="b-token-s">Until the owner points the burn fund at a token it simply builds up</span></dd></div>
           <div><dt>First buy</dt><dd><span class="h-v">Two days</span><span class="h-s">after the token is named, not before</span></dd></div>
           <div><dt>No token in 90 days</dt><dd><span class="h-v">Into the jackpot</span><span class="h-s">which is switched off at launch, so it would stay there until the owner switches it on. The 90 days run from deployment</span></dd></div>
         </dl>
@@ -350,9 +349,14 @@
       <div class="cols">
         <div class="a5 h-copy h-stick">
           <h2 class="h-section" id="tr-t">What you are trusting</h2>
-          <p class="body">Six things a player should know before money is ever on a runner. The game contract is <span id="h-contract">not deployed for the public yet</span></p>
+          <p class="body">What a player should know before money is ever on a runner. The game contract is <span id="h-contract">not deployed for the public yet</span></p>
         </div>
         <dl class="a7 ruled h-trust">
+          <div data-house hidden>
+            <dt>The house wallet plays a lone player</dt>
+            <dd><p>When you are the only player in a race, a wallet run by the project usually backs another runner against you, for up to <span data-house-max>0.05</span> HYPE. It picks by recent form from public prices, enters before the race starts and pays the same fee. The same project runs the keeper</p>
+              <a class="link" href="/risk">Risk and terms</a></dd>
+          </div>
           <div>
             <dt>The keeper posts the prices</dt>
             <dd><p>The keeper posts the Hyperliquid prices that decide every race and can cancel any race after seeing the result. So a dishonest keeper with a stake of its own could pick winners and void its losses<span data-jack="on" hidden>. The prices it posts also decide whether a race is a jackpot race</span>. Anyone can check any race against Hyperliquid</p><a class="link-arrow" href="/docs#keeper">Prices and the keeper</a></dd>
@@ -422,7 +426,7 @@
           </details>
           <details>
             <summary>What if I am the only player?</summary>
-            <p>Every stake goes back in full and no fee is taken. The same happens if no backed runner moved at all, or if the race is cancelled. Otherwise every race pays out in full: each stake is taken by the winners, paid as the fee or returned. Nothing rolls over</p>
+            <p>If nobody else enters, every stake goes back in full and no fee is taken.<span data-house hidden> While the house wallet is running you are usually not alone for long: a wallet run by the project backs a different runner against you within a few seconds, for up to <span data-house-max>0.05</span> HYPE, and you can win or lose up to that much. Anything you staked above what it matches comes back unplayed.</span> Every stake also goes back if no backed runner moved at all, or if the race is cancelled. Otherwise every race pays out in full: each stake is taken by the winners, paid as the fee or returned. Nothing rolls over</p>
           </details>
           <details>
             <summary>Is there a token?</summary>
@@ -486,10 +490,10 @@
   </div>
 </footer>
 
-<script src="/config.js?v=53"></script>
-<script src="/shell.js?v=53"></script>
-<script src="/core.js?v=53"></script>
-<script src="/sheet.js?v=53"></script>
-<script src="/home.js?v=53"></script>
+<script src="/config.js?v=56"></script>
+<script src="/shell.js?v=56"></script>
+<script src="/core.js?v=56"></script>
+<script src="/sheet.js?v=56"></script>
+<script src="/home.js?v=56"></script>
 </body>
 </html>
