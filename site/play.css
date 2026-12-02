@@ -308,7 +308,9 @@ html:has(.pl) { scroll-padding-top: 104px; scroll-padding-bottom: calc(var(--sli
   .pl-tower { margin: 0; }
   .pl-acct { padding: 20px 0 0; }
   .pl-money { grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: center; }
-  .pl-facts { display: flex; gap: 0 28px; border-top: 0; }
+  .pl-facts { display: flex; flex-wrap: wrap; gap: 10px 28px; border-top: 0; }
+  .pl-facts dd { white-space: nowrap; }
+  .pl-rec { grid-column: 1 / -1; }
   .pl-facts > div { flex: 0 1 auto; display: grid; gap: 2px; justify-content: start; min-height: 0; padding: 0; border-bottom: 0; }
   .pl-facts dt { font-size: 13px; }
 
@@ -371,3 +373,9 @@ a.c-race:hover, a.h-race:hover { text-decoration-color: currentColor; }
 /* Offered only after the sign in window failed or was closed: connect the browser's own wallet. */
 .pl-direct { display: block; margin-top: 8px; padding: 0; border: 0; background: none; font: inherit; font-size: 14px; color: var(--text-2); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 40px; text-align: left; }
 .pl-direct:hover { color: var(--text); }
+
+/* The browser's own check exists only for recent races. With none on show the column is left out. */
+.pl-table.no-check .c-check, .pl-table.no-check .c-check-h { display: none; }
+
+/* Picks that run off the edge of the row fade out there (play.js sets has-more while there is more to scroll to). */
+.pl-picks.has-more { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }

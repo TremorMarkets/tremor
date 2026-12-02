@@ -25,8 +25,8 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/system.css?v=57">
-<link rel="stylesheet" href="/play.css?v=57">
+<link rel="stylesheet" href="/system.css?v=58">
+<link rel="stylesheet" href="/play.css?v=58">
 </head>
 <body class="pl">
 <a class="skip" href="#card">Skip to the racecard</a>
@@ -36,7 +36,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 17a8.5 8.5 0 0 1 17 0"/><path d="M7.5 17a4.5 4.5 0 0 1 9 0"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg>
       <span data-brand>Tremor</span>
     </a>
-    <span class="chip" data-mode>Practice mode</span>
+    <span class="chip" data-mode>Live on Elysium</span>
     <div class="head-right">
       <nav class="nav" aria-label="Main">
         <a href="/play">Race</a>
@@ -97,17 +97,17 @@
         <h2 class="pl-title" id="cardT">Racecard for <span class="fig" data-next>--:--</span></h2>
         <p class="pl-off">Off in <span class="fig" id="offIn">-:--</span></p>
       </div>
-      <p class="pl-pool" id="poolLine"><span data-practice>No pool in practice. You play alone, so a pick only counts if your runner is the top mover of all 25. Picks are scored and no money moves</span></p>
+      <p class="pl-pool" id="poolLine"><span data-practice hidden>No pool in practice. You play alone, so a pick only counts if your runner is the top mover of all 25. Picks are scored and no money moves</span></p>
 
       <section class="pl-slip is-empty" id="slip" aria-labelledby="slipT">
         <div class="pl-slip-a">
           <h3 class="pl-slip-t" id="slipT">Slip for the <span class="fig" data-next>--:--</span></h3>
           <p class="pl-slip-hint" id="slipHint">Tap a runner to back it</p>
           <ul class="pl-picks" id="picks" aria-label="Picked runners" hidden></ul>
-          <p class="pl-slip-sum" id="slipSum" hidden><span id="slipN"></span><span data-real hidden>, total <b id="slipTotal">-</b></span></p>
+          <p class="pl-slip-sum" id="slipSum" hidden><span id="slipN"></span><span data-real>, total <b id="slipTotal">-</b></span></p>
         </div>
         <div class="pl-slip-b">
-          <div class="pl-stake" data-real hidden>
+          <div class="pl-stake" data-real>
             <label class="sr-only" for="stake">Stake on each runner, in <span data-sym>HYPE</span></label>
             <div class="pl-field">
               <span class="pl-field-k" aria-hidden="true">Stake <span class="from-720">on </span>each</span>
@@ -144,22 +144,25 @@
         </div>
       </div>
       <p class="pl-key">How a win pays: the winner's backers take from each other runner at most what is staked on theirs, less the fee, and the rest of a losing stake goes back. <a href="/#stakes">See an example</a></p>
-      <p class="pl-key">Now is the runner's reading in the race being run: its move divided by its usual one minute move. Form is its place in each of the last ten races, oldest at the left: a taller stick is a better place, a marked stick won<span data-real hidden>. Favourite is the runner with most of the pool on it, long shot the backed runner with least. A dash means nobody has backed the runner yet. Entries close 5 seconds before the off</span></p>
+      <p class="pl-key">Now is the runner's reading in the race being run: its move divided by its usual one minute move. Form is its place in each of the last ten races, oldest at the left: a taller stick is a better place, a marked stick won<span data-real>. Favourite is the runner with most of the pool on it, long shot the backed runner with least. A dash means nobody has backed the runner yet. Entries close 5 seconds before the off</span></p>
     </section>
 
     <!-- collected by the page script into the left column on a wide screen -->
     <div class="pl-acct" id="acct">
       <div class="pl-win" id="win" hidden><p id="winText"></p><button class="btn ghost sm" id="winCard" type="button">Save card</button></div>
-      <div class="pl-money" data-real hidden>
+      <div class="pl-money" data-real>
         <dl class="pl-facts">
           <div id="jackpotRow" hidden><dt>Jackpot</dt><dd id="jackpot">-</dd></div>
           <div id="burnRow" hidden><dt>Burn fund</dt><dd id="burn">-</dd></div>
+          <div id="balRow" hidden><dt>In this wallet</dt><dd id="bal">-</dd></div>
           <div><dt>To collect</dt><dd id="owed">-</dd></div>
+          <div id="recRow" hidden><dt>Your record</dt><dd id="rec">-</dd></div>
         </dl>
         <div class="pl-inplay" id="inplay" hidden></div>
         <button class="btn ghost" id="collect" type="button" disabled>Connect a wallet to collect</button>
+        <p class="note pl-rec" id="recLine" hidden></p>
       </div>
-      <p class="pl-record" data-practice><span id="record"></span></p>
+      <p class="pl-record" data-practice hidden><span id="record"></span></p>
     </div>
   </div>
 
@@ -169,7 +172,7 @@
       <div class="ticks" aria-hidden="true"></div>
       <div class="pl-res-head">
         <h2 class="pl-title" id="logTitle">Results</h2>
-        <p class="note" id="logNote"><span data-practice>Finished races, newest first, scored in this browser from Hyperliquid's one minute candles. In practice the winner is the top mover of all 25</span><span data-real hidden>Finished races that had a stake, newest first, as the contract settled them. The winner is the best placed runner that somebody backed</span></p>
+        <p class="note" id="logNote"><span data-practice hidden>Finished races, newest first, scored in this browser from Hyperliquid's one minute candles. In practice the winner is the top mover of all 25</span><span data-real>Finished races that had a stake, newest first, as the contract settled them. The winner is the best placed runner that somebody backed</span></p>
       </div>
       <p class="pl-check" id="logCheck" hidden></p>
       <div class="table-wrap">
@@ -184,8 +187,8 @@
               <th scope="col" class="num">Reading</th>
               <th scope="col" id="finHead">Second and third</th>
               <th scope="col" class="pl-th-field">All 25, card order</th>
-              <th scope="col" class="num" data-real hidden>Pool</th>
-              <th scope="col" data-real hidden>Recomputed</th>
+              <th scope="col" class="num" data-real>Pool</th>
+              <th scope="col" class="c-check-h" data-real>Recomputed</th>
               <th scope="col" class="num">You</th>
             </tr>
           </thead>
@@ -223,16 +226,16 @@
       </nav>
     </div>
     <div class="foot-base">
-      <span data-foot-status>Practice mode, no money accepted</span>
+      <span data-foot-status>Live on Elysium</span>
       <span>You can lose everything you put on a runner. Not affiliated with Elysium, Kinetiq or Hyperliquid</span>
     </div>
   </div>
 </footer>
 
-<script src="/config.js?v=57"></script>
-<script src="/shell.js?v=57"></script>
-<script src="/core.js?v=57"></script>
-<script src="/sheet.js?v=57"></script>
-<script src="/play.js?v=57"></script>
+<script src="/config.js?v=58"></script>
+<script src="/shell.js?v=58"></script>
+<script src="/core.js?v=58"></script>
+<script src="/sheet.js?v=58"></script>
+<script src="/play.js?v=58"></script>
 </body>
 </html>

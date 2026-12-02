@@ -7,7 +7,7 @@
   const test = live && !!(C.chain && C.chain.test);
   // The capped rehearsal on the real chain (/play?rehearsal=1): real HYPE, a small pot cap, not the public launch.
   const rehearsal = live && !test && !!(C.chain && C.chain.rehearsal);
-  const VERSION = "0.7" + (!live ? " practice" : test || rehearsal ? " rehearsal" : "");
+  const VERSION = "0.8" + (!live ? " practice" : test || rehearsal ? " rehearsal" : "");
 
   for (const n of document.querySelectorAll("[data-brand]")) n.textContent = C.name || "Tremor";
 
@@ -23,7 +23,14 @@
 
   // Wording that is only true in one mode. An element can carry the words for a live contract (data-live), for
   // a rehearsal with test money (data-test, falling back to data-live), or be dropped when a contract is live
-  // (data-live-hide). With no contract the page keeps the practice words it was written with.
+  // (data-live-hide). The files themselves carry the live words, because that is what a reader without this script
+  // gets (a search engine, a link preview). With no contract configured the practice words are put back from
+  // data-practice-html, which holds this site's own markup.
+  if (!live) {
+    for (const n of document.querySelectorAll("[data-practice-html]")) n.innerHTML = n.getAttribute("data-practice-html");
+    for (const n of document.querySelectorAll("[data-live-hide]")) n.hidden = false;
+    for (const n of document.querySelectorAll("[data-live-show]")) n.hidden = true;
+  }
   if (live) {
     for (const n of document.querySelectorAll("[data-live]")) n.textContent = (test && n.getAttribute("data-test")) || n.getAttribute("data-live");
     for (const n of document.querySelectorAll("[data-live-hide]")) n.hidden = true;

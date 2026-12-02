@@ -17,6 +17,7 @@ const T_VOIDED = "0x1d030e20b51999a7476e5c999d703819ed26a785c0e3cd4d2d9af6bb74a3
 const AGGREGATE3 = "0x82ad56cb";
 const N = 25;
 
+const { logsNear } = require("./_logs");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const hex = (n, w = 64) => BigInt(n).toString(16).padStart(w, "0");
 
@@ -132,7 +133,8 @@ async function build(r, opts) {
   if (status === "settled" || status === "cancelled") {
     try {
       const topic = hex(r, 64);
-      const logs = await rpc(rpcUrl, "eth_getLogs", [{ address: grid, fromBlock: "0x0", toBlock: "latest", topics: [status === "settled" ? T_SETTLED : T_VOIDED, "0x" + topic] }]);
+      // A result is posted within minutes of the race, so the search is a window round the race's end (see _logs.js).
+      const logs = await logsNear((m, p) => rpc(rpcUrl, m, p), { address: grid, topics: [status === "settled" ? T_SETTLED : T_VOIDED, "0x" + topic] }, raceEnd);
       const l = logs && logs[logs.length - 1];
       if (l) { ev = l.data.replace(/^0x/, ""); tx = { hash: l.transactionHash, block: parseInt(l.blockNumber, 16) }; }
       else partial = true;

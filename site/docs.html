@@ -25,8 +25,8 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/system.css?v=57">
-<link rel="stylesheet" href="/docs.css?v=57">
+<link rel="stylesheet" href="/system.css?v=58">
+<link rel="stylesheet" href="/docs.css?v=58">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -36,7 +36,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 17a8.5 8.5 0 0 1 17 0"/><path d="M7.5 17a4.5 4.5 0 0 1 9 0"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg>
       <span data-brand>Tremor</span>
     </a>
-    <span class="chip" data-mode>Practice mode</span>
+    <span class="chip" data-mode>Live on Elysium</span>
     <div class="head-right">
       <nav class="nav" aria-label="Main">
         <a href="/play">Race</a>
@@ -66,7 +66,7 @@
       <div class="doc-head">
         <div>
           <h1 class="h-display" id="doc-title">Docs</h1>
-          <p class="doc-meta">Version 0.7. Last updated <span class="nb">1 Dec 2026</span></p>
+          <p class="doc-meta">Version 0.8. Last updated <span class="nb">2 Dec 2026</span></p>
         </div>
         <div>
           <p class="lede">How a race is run, scored and paid, who you would be trusting, and how to check any result yourself.</p>
@@ -85,7 +85,7 @@
           <li><a href="#check">Check a result yourself</a></li>
           <li><a href="#contract">The contracts</a></li>
           <li><a href="#risks">Risks</a></li>
-          <li data-live-hide><a href="#practice">Practice mode</a></li>
+          <li data-live-hide hidden><a href="#practice">Practice mode</a></li>
           <li><a href="#questions">Questions</a></li>
           <li><a href="#changelog">Changelog</a></li>
         </ol>
@@ -106,7 +106,7 @@
         <li><a href="#check">Check a result yourself</a></li>
         <li><a href="#contract">The contracts</a></li>
         <li><a href="#risks">Risks</a></li>
-        <li data-live-hide><a href="#practice">Practice mode</a></li>
+        <li data-live-hide hidden><a href="#practice">Practice mode</a></li>
         <li><a href="#questions">Questions</a></li>
         <li><a href="#changelog">Changelog</a></li>
       </ol>
@@ -545,6 +545,7 @@
                 <li><a href="#check-steps">The method</a></li>
                 <li><a href="#check-request">The request</a></li>
                 <li><a href="#check-usual">Checking a usual move</a></li>
+                <li><a href="#check-data">Read the game from your own code</a></li>
                 <li><a class="up" href="#contents">All sections</a></li>
               </ul>
             </div>
@@ -589,6 +590,16 @@
 
             <h3 class="h-sub" id="check-usual">Checking a usual move</h3>
             <p>Send the same body for the 24 hours that end on the minute edge the card was built on, and work out each minute's |c &minus; o| &divide; o. Give the newest finished minute a weight of 1 and each older minute the weight of the one after it times <span class="fig">0.5^(1/15)</span>. Add up weight times move, and divide by the sum of all 1,440 weights (missing minutes count as zero but keep their weight). Keep the result between 0.3 and 3 times the plain average of the 1,440 minutes, and round to a fraction times <span class="fig">1e8</span>. Compare with the card's figure. The weights are worked out in floating point, so your last digit can differ by one; the card on chain is the one a race is settled on.</p>
+
+            <h3 class="h-sub" id="check-data">Read the game from your own code</h3>
+            <p>The site reads the contract through four small addresses on this site, and anyone can call them. No key is needed and they only read: nothing here can move money. An answer can be a few seconds old, and the contract is the source of truth for all of it.</p>
+            <ul>
+              <li><code>/api/state</code> gives the race taking entries, the race being run, the pool on each runner, the terms, the usual moves in force and the last four hours of races.</li>
+              <li><code>/api/race?r=N</code> gives one race by its number: all 25 runners with open, close, move and reading, the stakes on each, the winner and the transaction that posted the result.</li>
+              <li><code>/api/stats</code> gives the totals for the last day and since the first race, the burn fund, and how long the keeper took to post the latest result.</li>
+              <li><code>/api/player?a=0x...</code> gives one wallet's record: the races it entered, how many it won, what it staked and what came back.</li>
+            </ul>
+            <p>They are a convenience and their shape may change. Everything they say can be checked against the contract.</p>
           </div>
         </div>
       </div>
@@ -855,7 +866,7 @@
     </section>
 
     <!-- 10 Practice mode -->
-    <section class="sec doc-sec" id="practice" aria-labelledby="h-practice" data-live-hide>
+    <section class="sec doc-sec" id="practice" aria-labelledby="h-practice" data-live-hide hidden>
       <div class="wrap">
         <div class="ticks" aria-hidden="true"></div>
         <div class="cols">
@@ -936,6 +947,17 @@
           </div>
           <div class="a8 doc-body">
             <dl class="doc-log">
+              <div><dt><span class="fig">0.8</span></dt><dd>Your record on the racecard, and the fixes from a full review.
+                <ul>
+                  <li>With a wallet connected the racecard shows your record: races won of races run, what you staked on them and what came back. It is read from the contract, and the same figures are public for any wallet (see Check a result yourself).</li>
+                  <li>The racecard shows the HYPE in your wallet and says so when a stake is more than it holds.</li>
+                  <li>Collect now finds winnings from any earlier race. It used to look at a wallet's latest 200 races only.</li>
+                  <li>The race being run is drawn with its own usual moves. For one race in five it was drawn with the next race's, so the leader on screen could differ from the winner. Results and payouts were not affected: the contract always scored a race with its own.</li>
+                  <li>Results older than a quarter of an hour show the first three and all 25 runners again.</li>
+                  <li>When a market has no candle for the race minute and has not traded since, the keeper now waits up to three minutes before it posts that market as flat.</li>
+                  <li>Links to the contracts go to Kinetiq's explorer, which shows the verified source.</li>
+                </ul>
+              </dd></div>
               <div><dt><span class="fig">0.7</span></dt><dd>A fairer usual move, and no pool cap.
                 <ul>
                   <li>The usual move now leans on the last hour and is refreshed every five minutes. It was the plain average of the day, refreshed hourly. On a replay of 3,479 real minutes, backing the market that had moved most lately beat a blind pick in 67 races of 100 under the old rule and 59 under the new one.</li>
@@ -1018,14 +1040,14 @@
       </nav>
     </div>
     <div class="foot-base">
-      <span data-foot-status>Practice mode, no money accepted</span>
+      <span data-foot-status>Live on Elysium</span>
       <span>You can lose everything you put on a runner. Not affiliated with Elysium, Kinetiq or Hyperliquid</span>
     </div>
   </div>
 </footer>
 
-<script src="/config.js?v=57"></script>
-<script src="/shell.js?v=57"></script>
+<script src="/config.js?v=58"></script>
+<script src="/shell.js?v=58"></script>
 <script>
 (() => {
   "use strict";

@@ -23,6 +23,7 @@
 // next call, which is why `partial` exists.
 "use strict";
 const C = require("./_chain");
+const { logsNear } = require("./_logs");
 
 const CHUNK = 250, DAY = 1440, BUDGET_MS = 5000;
 const mem = { genesis: 0, status: new Uint8Array(0), data: new Map(), lag: new Map(), last: null, lastAt: 0, inflight: null };
@@ -54,7 +55,7 @@ async function readRounds(list, cur) {
 async function lagOf(r) {
   if (mem.lag.has(r)) return mem.lag.get(r);
   try {
-    const logs = await C.rpc("eth_getLogs", [{ address: C.GRID, fromBlock: process.env.GRID_FROM_BLOCK || "0x0", toBlock: "latest", topics: [[C.TOPIC.settled, C.TOPIC.voided], "0x" + C.w(r)] }]);
+    const logs = await logsNear(C.rpc, { address: C.GRID, topics: [[C.TOPIC.settled, C.TOPIC.voided], "0x" + C.w(r)] }, mem.genesis + (r + 2) * 60);
     if (!Array.isArray(logs) || !logs.length) return null;
     const blk = await C.rpc("eth_getBlockByNumber", [logs[logs.length - 1].blockNumber, false]);
     const lag = Number(BigInt(blk.timestamp)) - (mem.genesis + (r + 2) * 60);

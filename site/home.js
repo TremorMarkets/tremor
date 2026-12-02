@@ -427,7 +427,15 @@
     set(c("usual"), pct(row.usual, 6)); // a usual move is a whole number of 1e-8, so six places of a percent is exact
     set(c("reading"), T.fmt.times(move / row.usual));
     if (T.REAL) {
-      set(c("extra"), row.check === "ok" ? "Matches the prices the keeper posted" : row.check === "differs" ? "Differs from the prices the keeper posted" : "Not compared yet");
+      // An older race is outside this page's own recompute. The candle just fetched still says whether the posted
+      // prices are Hyperliquid's: both sides as whole numbers of 1e-8, the way the keeper posts them.
+      let chk = row.check;
+      if (!chk && Array.isArray(reply) && typeof row.winOpen === "bigint" && row.winOpen > 0n) {
+        const e8 = (s) => { s = String(s); if (!/^\d+(\.\d+)?$/.test(s)) return null; const [a, b = ""] = s.split("."); return BigInt(a) * 100000000n + BigInt((b + "00000000").slice(0, 8)); };
+        const o = e8(reply[2]), cl = e8(reply[3]);
+        if (o !== null && cl !== null) chk = o === row.winOpen && cl === row.winClose ? "ok" : "differs";
+      }
+      set(c("extra"), chk === "ok" ? "Matches the prices the keeper posted" : chk === "differs" ? "Differs from the prices the keeper posted" : "Not compared yet");
     } else if (row.second) {
       mix(c("extra"), [row.second.coin + " ", [T.fmt.times(T.reading(row.second.coin, row.t))]]);
     }
@@ -465,6 +473,8 @@
 
   T.on("chain", (c) => { renderBurn(c && c.burn); fillTerms(); drawFlow(); });
 
+  // The file says where the contract is, for a reader without this script. With none configured, say that.
+  if (!T.REAL) { const hc0 = $("#h-contract"); if (hc0) set(hc0, "not deployed for the public yet"); }
   // A live contract settles real races, so the words for the practice replay are swapped for the settled ones.
   if (T.REAL) {
     // The full address is long: let it break anywhere so it never pushes a phone screen sideways.

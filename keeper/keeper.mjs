@@ -63,7 +63,7 @@ function priceFor(coin, tMs) {
   if (hit) return { open: toE8(hit.o), close: toE8(hit.c), later };
   let prevT = 0;
   for (const t of rec.map.keys()) if (t < tMs && t > prevT) prevT = t;
-  if (prevT && prevT >= tMs - 30 * 60000) { const p = toE8(rec.map.get(prevT).c); return { open: p, close: p, later }; }
+  if (prevT && prevT >= tMs - 30 * 60000) { const p = toE8(rec.map.get(prevT).c); return { open: p, close: p, later, quiet: true }; }
   if (rec.from <= tMs - 30 * 60000) return "dead";
   throw new Error("window does not reach back far enough for " + coin);
 }
@@ -110,12 +110,13 @@ async function settleRound(r) {
   if (missing.length) await sweep(missing);
   const tMs = (genesis + (r + 1) * 60) * 1000;
   const opens = [], closes = [];
-  let allLater = true, dead = null;
+  let allLater = true, dead = null, quiet = null;
   for (const c of card.coins) {
     const p = priceFor(c, tMs);
     if (p === "dead") { dead = c; break; }
     opens.push(p.open); closes.push(p.close);
     if (!p.later) allLater = false;
+    if (p.quiet && !p.later) quiet = c; // no candle for the race minute and none after it yet
   }
 
   const key = dead ? "dead:" + dead : opens.join() + "|" + closes.join();
@@ -127,6 +128,10 @@ async function settleRound(r) {
     await send("void round " + r + " (" + dead + " is not trading)", (nonce) => grid.voidRound(r, { gasLimit: GAS.void, nonce }));
     return false;
   }
+  // A market with no candle for the race minute is posted as flat. While it has no later candle either, a candle
+  // that is merely late would look the same, so the result waits until the market trades again or three minutes
+  // have passed since the race.
+  if (quiet && age < 180) { log("round", r, quiet, "has no candle for the race minute and none after it yet, waiting"); return true; }
   if (!allLater && !twice && age < 600) { log("round", r, "prices not final yet"); return true; }
 
   const { winner, best } = winnerOf(opens, closes, card.caps);

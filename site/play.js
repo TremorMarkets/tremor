@@ -258,6 +258,7 @@
       });
     }
     renderSlip();
+    picksMore();
   }
   function renderSlip() {
     const n = picksArr.length;
@@ -455,6 +456,8 @@
     }
     // HYPE set aside from fees that can only buy the token and burn it.
     if (ch.burn) { show(N.burnRow, true); money(N.burn, ch.burn.reserve); }
+    const balRow = document.getElementById("balRow"), balV = document.getElementById("bal");
+    if (balRow && balV) { const known = !!S.account && ch.balance !== null && ch.balance !== undefined; show(balRow, known); if (known) money(balV, ch.balance); }
     if (S.account) {
       if (ch.owed !== null && ch.owed !== undefined) money(N.owed, ch.owed);
       const stuck = (ch.stuck || []).length;
@@ -690,6 +693,11 @@
   });
 
   // ---------------------------------------------------------------- results
+  // The picked runners sit in one row that scrolls sideways on a narrow screen. When some are off the edge the row
+  // fades out there, so a pick cut by the edge reads as "there is more", not as a broken layout.
+  function picksMore() { if (N.picks) cls(N.picks, "has-more", N.picks.scrollWidth - N.picks.clientWidth - N.picks.scrollLeft > 4); }
+  if (N.picks) N.picks.addEventListener("scroll", picksMore, { passive: true });
+  window.addEventListener("resize", picksMore);
   function td(text, className, k) { const c = el("td", className || "", text); if (k) c.dataset.k = k; return c; }
   function fieldOf(p, winner) {
     const box = el("span", "pl-field25");
@@ -718,6 +726,8 @@
     }
     N.logTable.hidden = false;
     N.logEmpty.hidden = true;
+    // "Recomputed" is this browser's own check, which it can only make for recent races: no value, no column.
+    cls(N.logTable, "no-check", REAL && !list.some((r) => r.check));
     for (const r of list) {
       const tr = el("tr");
       const won = r.you === "won" || r.you === "hit";
@@ -744,7 +754,8 @@
       tr.append(td(fmt.signed(r.move * 100, 3) + "%", "num c-move", "Moved"));
       tr.append(td(fmt.pct(r.usual), "num c-usual", "against a usual"));
       tr.append(td(fmt.times((r.move >= 0 ? 1 : -1) * r.reading), "num c-read"));
-      const p = T.placings(r.t);
+      // The last quarter of an hour is worked out from this page's own candles. Older races are asked for.
+      const p = T.placings(r.t) || (REAL && r.round !== undefined ? T.fieldOfRound(r.round) : null);
       const fin = el("td", "c-fin pl-fin");
       // Practice: the winner is first of all 25, so the two behind it are given. With money on the race the
       // winner is the best placed backed runner, so the first three of all 25 are given and the winner is bold.
@@ -773,6 +784,42 @@
     renderForm();
   }
   T.on("log", renderLog);
+
+  // ---------------------------------------------------------------- your record
+  // A connected wallet's record, from /api/player: the contract's own figures for the races this wallet entered.
+  // Asked for when a wallet connects and again when a result or a collect may have changed it, at most every
+  // twenty seconds. No wallet, no races or no answer: nothing is shown.
+  const REC = { row: document.getElementById("recRow"), val: document.getElementById("rec"), line: document.getElementById("recLine") };
+  let recAt = 0, recFor = "";
+  const figs = (node, parts) => { node.textContent = ""; for (const p of parts) node.append(Array.isArray(p) ? el("span", "fig", p[0]) : p); };
+  function hideRecord() { if (REC.row) REC.row.hidden = true; if (REC.line) REC.line.hidden = true; }
+  async function loadRecord(force) {
+    if (!REC.row || !REC.val || !REC.line) return;
+    const me = S.account;
+    if (!REAL || !me || C.chain.id === 31337) { recFor = ""; hideRecord(); return; }
+    if (!force && me === recFor && Date.now() - recAt < 20000) return;
+    if (me !== recFor) hideRecord();
+    recFor = me; recAt = Date.now();
+    try {
+      const r = await fetch("/api/player?a=" + me);
+      const j = r.ok ? await r.json() : null;
+      if (S.account !== me || !j || j.v !== 1) return;
+      const run = j.won + j.part + j.lost;
+      if (!j.finished && !j.waiting) { hideRecord(); return; }
+      figs(REC.val, run ? [[String(j.won)], j.won === 1 ? " win in " : " wins in ", [String(run)], run === 1 ? " race" : " races"] : ["No race run yet"]);
+      REC.row.hidden = false;
+      const parts = [];
+      if (run) parts.push([fmt.num3(BigInt(j.stakedRun))], " " + T.SYM + " staked on those, ", [fmt.num3(BigInt(j.backRun))], " " + T.SYM + " came back");
+      if (j.refunded) parts.push((parts.length ? ". " : "") + plural(j.refunded, "race") + " cancelled and refunded");
+      if (j.waiting) parts.push((parts.length ? ". " : "") + plural(j.waiting, "race") + " waiting for a result");
+      if (j.counted < j.races) parts.push((parts.length ? ". " : "") + "Your latest " + j.counted + " races");
+      figs(REC.line, parts);
+      REC.line.hidden = !parts.length;
+    } catch (e) { /* the record stays as it was */ }
+  }
+  T.on("account", () => loadRecord(true));
+  T.on("log", () => loadRecord(false));
+  T.on("field", () => { if (S.log) renderLog(S.log); });
   // In live mode this browser works each recent result out again from Hyperliquid's candles and says so.
   T.on("log", (list) => {
     if (!REAL) return;

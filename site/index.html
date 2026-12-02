@@ -25,8 +25,8 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/system.css?v=57">
-<link rel="stylesheet" href="/home.css?v=57">
+<link rel="stylesheet" href="/system.css?v=58">
+<link rel="stylesheet" href="/home.css?v=58">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -36,7 +36,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 17a8.5 8.5 0 0 1 17 0"/><path d="M7.5 17a4.5 4.5 0 0 1 9 0"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg>
       <span data-brand>Tremor</span>
     </a>
-    <span class="chip" data-mode>Practice mode</span>
+    <span class="chip" data-mode>Live on Elysium</span>
     <div class="head-right">
       <nav class="nav" aria-label="Main">
         <a href="/play">Race</a>
@@ -68,11 +68,11 @@
       <div class="h-side">
         <p class="lede">25 Hyperliquid markets race each minute, handicapped by their usual move. Back a runner before the start. It is a pool: of those backed, the furthest from level wins</p>
         <div class="h-act">
-          <a class="btn primary lg" href="/play" data-live="Back a runner">Open the racecard</a>
+          <a class="btn primary lg" href="/play" data-live="Back a runner" data-practice-html="Open the racecard">Back a runner</a>
           <a class="link from-720" href="#scoring">How a race is scored</a>
         </div>
-        <p class="note h-mode" data-live="From 0.001 HYPE a runner. The fee is 10% of what a winner takes. Real HYPE on Elysium: you can lose everything you put on a runner" data-test="A rehearsal with test HYPE, which has no value">Practice mode on live Hyperliquid prices. Built for Elysium. No wallet, no money</p>
-        <p class="note h-proof" data-live-show hidden><a data-contract-link href="/docs#contracts" target="_blank" rel="noopener">Contract on the explorer</a><span aria-hidden="true">, </span><a href="https://github.com/TremorMarkets/tremor" target="_blank" rel="noopener">source on GitHub</a><span aria-hidden="true">, </span><a href="https://x.com/TremorMarkets" target="_blank" rel="noopener">updates on X</a></p>
+        <p class="note h-mode" data-live="From 0.001 HYPE a runner. The fee is 10% of what a winner takes. Real HYPE on Elysium: you can lose everything you put on a runner" data-practice-html="Practice mode on live Hyperliquid prices. Built for Elysium. No wallet, no money" data-test="A rehearsal with test HYPE, which has no value">From 0.001 HYPE a runner. The fee is 10% of what a winner takes. Real HYPE on Elysium: you can lose everything you put on a runner</p>
+        <p class="note h-proof" data-live-show><a data-contract-link href="/docs#contracts" target="_blank" rel="noopener">Contract on the explorer</a><span aria-hidden="true">, </span><a href="https://github.com/TremorMarkets/tremor" target="_blank" rel="noopener">source on GitHub</a><span aria-hidden="true">, </span><a href="https://x.com/TremorMarkets" target="_blank" rel="noopener">updates on X</a></p>
       </div>
     </div>
 
@@ -92,7 +92,7 @@
           <button class="btn ghost sm" type="button" data-retry>Retry</button>
         </div>
       </div>
-      <figcaption class="wrap"><p class="sheet-cap" data-live="A straight line is a finished race, drawn from its open to its close. A line that wiggles was recorded in this browser, twice a second. A dashed line joins two points this browser did not watch between. The marked line is the winner the contract settled. The scale is multiples of each market's usual one minute move">A straight line is a finished race, drawn from its open to its close. A line that wiggles was recorded in this browser, twice a second. A dashed line joins two points this browser did not watch between. The marked line won. The scale is multiples of each market's usual one minute move</p></figcaption>
+      <figcaption class="wrap"><p class="sheet-cap" data-live="A straight line is a finished race, drawn from its open to its close. A line that wiggles was recorded in this browser, twice a second. A dashed line joins two points this browser did not watch between. The marked line is the winner the contract settled. The scale is multiples of each market's usual one minute move" data-practice-html="A straight line is a finished race, drawn from its open to its close. A line that wiggles was recorded in this browser, twice a second. A dashed line joins two points this browser did not watch between. The marked line won. The scale is multiples of each market's usual one minute move">A straight line is a finished race, drawn from its open to its close. A line that wiggles was recorded in this browser, twice a second. A dashed line joins two points this browser did not watch between. The marked line is the winner the contract settled. The scale is multiples of each market's usual one minute move</p></figcaption>
     </figure>
   </section>
 
@@ -137,7 +137,7 @@
               <div class="h-step">
                 <p>The winner is the best scoring runner that somebody backed. If the market that moved most had nobody on it, the best one that was backed wins. Its backers keep their stake and take from every other runner an amount equal to the stake on theirs, or all of it if that runner holds less. A <span data-t="fee">10%</span> fee comes out of what they take, and whatever was not taken goes back</p>
                 <p>Only a backed runner can win. So two players on two different runners is close to an even money bet, and a stake can take <span data-t="winmult">24</span> times itself only when every other runner holds at least as much</p>
-                <p data-live-hide>In practice mode you play alone, so a pick only counts if your runner is the top mover of all 25. With real players it only has to beat the other runners that were backed, which is easier</p>
+                <p data-live-hide hidden>In practice mode you play alone, so a pick only counts if your runner is the top mover of all 25. With real players it only has to beat the other runners that were backed, which is easier</p>
               </div>
             </li>
           </ol>
@@ -234,7 +234,7 @@
             </table>
           </div>
           <p class="body">TRUMP's backer staked 1, so the most they can win is 1. HYPE had 2 on it, so the second 1 goes back to its backers even when they lose</p>
-          <p class="body">So you can never win more from a runner than is staked on yours, and a big stake against small ones mostly comes back unplayed<span data-live-hide>. Nothing is deployed for the public yet, and in practice mode no stakes are taken</span></p>
+          <p class="body">So you can never win more from a runner than is staked on yours, and a big stake against small ones mostly comes back unplayed<span data-live-hide hidden>. Nothing is deployed for the public yet, and in practice mode no stakes are taken</span></p>
         </div>
         <div class="a7">
           <p class="note h-before">Where every 100 <span data-sym>HYPE</span> the winners take from the other runners goes in a settled race</p>
@@ -242,7 +242,7 @@
 
           </ol>
           <p class="h-flow-back" id="h-flow-back">Stakes that nobody could match are not in this picture. They go back to the players who staked them, with no fee. Nothing goes to the project or a jackpot</p>
-          <p class="note h-after" id="h-flow-cap">Terms as built in the contract. Nothing is deployed for the public yet</p>
+          <p class="note h-after" id="h-flow-cap">Terms read from the contract</p>
 
           <dl class="ruled h-terms">
             <div><dt>Fee</dt><dd><span data-t="fee">10%</span> of what the winning runner's backers take from the other runners. A stake that goes back to its backers pays no fee, and a winner's own stake is never charged. The code caps the fee at 15%</dd></div>
@@ -315,7 +315,7 @@
       <div class="cols">
         <div class="a5 h-copy">
           <h2 class="h-section" id="ck-t">Check any result yourself</h2>
-          <p class="body" data-live="A result is one division on a public Hyperliquid candle. This browser asked Hyperliquid for that candle and did the sum again, for the last settled race">A result is one division on a public Hyperliquid candle. This browser asked for that candle and did the sum, for the last finished race</p>
+          <p class="body" data-live="A result is one division on a public Hyperliquid candle. This browser asked Hyperliquid for that candle and did the sum again, for the last settled race" data-practice-html="A result is one division on a public Hyperliquid candle. This browser asked for that candle and did the sum, for the last finished race">A result is one division on a public Hyperliquid candle. This browser asked Hyperliquid for that candle and did the sum again, for the last settled race</p>
           <a class="link-arrow" href="/docs#keeper">How to check a usual move</a>
         </div>
         <div class="a7">
@@ -349,7 +349,7 @@
       <div class="cols">
         <div class="a5 h-copy h-stick">
           <h2 class="h-section" id="tr-t">What you are trusting</h2>
-          <p class="body">What a player should know before money is ever on a runner. The game contract is <span id="h-contract">not deployed for the public yet</span></p>
+          <p class="body">What a player should know before money is ever on a runner. The game contract is <span id="h-contract" style="overflow-wrap:anywhere">deployed on Elysium at 0x2a4Dc474f00E54c8d48425b958747c3B6fb83F2d</span></p>
         </div>
         <dl class="a7 ruled h-trust">
           <div data-house hidden>
@@ -398,7 +398,7 @@
         <div class="a7 qa">
           <details>
             <summary>Is it live?</summary>
-            <p data-live="Yes. Connect a wallet on the racecard, pick runners and enter HYPE. The contracts cannot be upgraded and have had no outside audit, and there is no cap on a race's pool. You can lose everything you put on a runner" data-test="This is a rehearsal on a test network. The HYPE in it is test HYPE and has no value">Not with money. The page runs in practice mode on real Hyperliquid prices: you pick runners, the race is scored, and nothing is paid. The contracts are written and have had two internal reviews, but nothing is deployed for the public and no money is accepted today</p>
+            <p data-live="Yes. Connect a wallet on the racecard, pick runners and enter HYPE. The contracts cannot be upgraded and have had no outside audit, and there is no cap on a race's pool. You can lose everything you put on a runner" data-practice-html="Not with money. The page runs in practice mode on real Hyperliquid prices: you pick runners, the race is scored, and nothing is paid. The contracts are written and have had two internal reviews, but nothing is deployed for the public and no money is accepted today" data-test="This is a rehearsal on a test network. The HYPE in it is test HYPE and has no value">Yes. Connect a wallet on the racecard, pick runners and enter HYPE. The contracts cannot be upgraded and have had no outside audit, and there is no cap on a race's pool. You can lose everything you put on a runner</p>
           </details>
           <details>
             <summary>Is it a 1 in 25 chance?</summary>
@@ -418,7 +418,7 @@
           </details>
           <details>
             <summary>What does it cost?</summary>
-            <p><span data-live="You">Nothing in practice. As the contract is built, you</span> put HYPE on each runner you back, at least <span data-t="min">0.001 HYPE</span> a runner. If your runner wins you keep your stake and take from every other runner at most what is staked on yours, less a <span data-t="fee">10%</span> fee on what you take. If it loses, you can lose everything you put on it</p>
+            <p><span data-live="You" data-practice-html="Nothing in practice. As the contract is built, you">You</span> put HYPE on each runner you back, at least <span data-t="min">0.001 HYPE</span> a runner. If your runner wins you keep your stake and take from every other runner at most what is staked on yours, less a <span data-t="fee">10%</span> fee on what you take. If it loses, you can lose everything you put on it</p>
           </details>
           <details>
             <summary>How is the winner decided?</summary>
@@ -451,8 +451,8 @@
       <div class="ticks" aria-hidden="true"></div>
       <h2 class="h-display" id="cl-t">The <span class="fig" id="c-min">--:--</span> race <span class="nb">is off in <span class="fig" data-left>0:00</span></span></h2>
       <div class="h-close-row">
-        <a class="btn primary lg" href="/play" data-live="Back a runner">Open the racecard</a>
-        <p class="lede" data-live="Real HYPE on Elysium. You can lose what you stake" data-test="A rehearsal with test HYPE, which has no value">Practice on live Hyperliquid prices. No wallet, no money</p>
+        <a class="btn primary lg" href="/play" data-live="Back a runner" data-practice-html="Open the racecard">Back a runner</a>
+        <p class="lede" data-live="Real HYPE on Elysium. You can lose what you stake" data-practice-html="Practice on live Hyperliquid prices. No wallet, no money" data-test="A rehearsal with test HYPE, which has no value">Real HYPE on Elysium. You can lose what you stake</p>
       </div>
     </div>
   </section>
@@ -484,16 +484,16 @@
       </nav>
     </div>
     <div class="foot-base">
-      <span data-foot-status>Practice mode, no money accepted</span>
+      <span data-foot-status>Live on Elysium</span>
       <span>You can lose everything you put on a runner. Not affiliated with Elysium, Kinetiq or Hyperliquid</span>
     </div>
   </div>
 </footer>
 
-<script src="/config.js?v=57"></script>
-<script src="/shell.js?v=57"></script>
-<script src="/core.js?v=57"></script>
-<script src="/sheet.js?v=57"></script>
-<script src="/home.js?v=57"></script>
+<script src="/config.js?v=58"></script>
+<script src="/shell.js?v=58"></script>
+<script src="/core.js?v=58"></script>
+<script src="/sheet.js?v=58"></script>
+<script src="/home.js?v=58"></script>
 </body>
 </html>

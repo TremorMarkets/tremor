@@ -71,7 +71,7 @@
     practice: new Map(),   // round -> Set of squares (practice mode)
     tally: { played: 0, hits: 0 },
     log: [],               // recorded minutes, newest first
-    chain: { open: null, rec: null, mineOpen: null, mineRec: null, jackpot: null, owed: null, owedRounds: [], stuck: [], waiting: [], burn: null },
+    chain: { open: null, rec: null, mineOpen: null, mineRec: null, jackpot: null, owed: null, owedRounds: [], stuck: [], waiting: [], burn: null, balance: null },
     refundAfter: 3600,
     terms: { feeBps: C.defaults.feeBps, jackpotShareBps: C.defaults.jackpotShareBps, jackpotOdds: C.defaults.jackpotOdds, jackpotMult: C.defaults.jackpotMult, winMult: C.defaults.winMult, minStake: null, maxPot: null, paused: false, fromChain: false },
     account: null,
@@ -186,6 +186,14 @@
   const nowS = () => now() / 1000;
   const curRound = () => Math.floor((nowS() - S.genesis) / 60);
   const minuteOfRound = (r) => (S.genesis + (r + 1) * 60) * 1000; // the minute that decides round r
+  const roundOfRace = (t) => Math.round((t / 1000 - S.genesis) / 60) - 1; // the round decided by minute t
+  // S.card is the card of the race taking entries. The race being run, and every finished race, is scored with
+  // the card that was in force for its own round: the usual moves change every five races.
+  function cardAt(t) {
+    if (!REAL || !S.card) return S.card;
+    const r = roundOfRace(t);
+    return sharedCard(r) || cardCache.get(r) || (t === S.minute && S.cardRun) || S.card;
+  }
   const secondsLeft = () => 60 - ((nowS() - S.genesis) % 60);
   const fmt = {
     hhmm: (ms) => new Date(ms).toISOString().slice(11, 16),
@@ -208,9 +216,9 @@
   // Reading of one market for one minute: signed move divided by its usual move.
   function reading(coin, t) {
     const k = S.hist.get(coin) && S.hist.get(coin).get(t);
-    const i = S.card.coins.indexOf(coin);
+    const card = cardAt(t), i = card ? card.coins.indexOf(coin) : -1;
     if (!k || i < 0) return 0;
-    return (k[1] - k[0]) / k[0] / S.card.caps[i];
+    return (k[1] - k[0]) / k[0] / card.caps[i];
   }
 
   // The finished minute, scored the same way the contract scores it.
@@ -223,7 +231,8 @@
     });
     if (w < 0 || seen < 20) return null;
     const k = S.hist.get(S.card.coins[w]).get(t);
-    return { t, winner: w, coin: S.card.coins[w], move: (k[1] - k[0]) / k[0], usual: S.card.caps[w], reading: best, second: sw >= 0 ? { coin: S.card.coins[sw], reading: second } : null };
+    const own = cardAt(t), oi = own ? own.coins.indexOf(S.card.coins[w]) : -1;
+    return { t, winner: w, coin: S.card.coins[w], move: (k[1] - k[0]) / k[0], usual: oi >= 0 ? own.caps[oi] : S.card.caps[w], reading: best, second: sw >= 0 ? { coin: S.card.coins[sw], reading: second } : null };
   }
 
   // ---------------------------------------------------------------- the race as a racecard
@@ -327,11 +336,13 @@
     lastSample = nowMs;
     const sec = (nowMs - S.minute) / 1000;
     if (sec < 0 || sec > 60) return;
+    const run = cardAt(S.minute) || S.card; // the card of the race being run, not of the one taking entries
     S.card.coins.forEach((coin, i) => {
       const k = S.hist.get(coin) && S.hist.get(coin).get(S.minute);
+      const j = run === S.card ? i : run.coins.indexOf(coin);
       let p = S.pts.get(coin);
       if (!p) S.pts.set(coin, (p = []));
-      p.push([sec, k ? (k[1] - k[0]) / k[0] / S.card.caps[i] : 0]);
+      p.push([sec, k && j >= 0 ? (k[1] - k[0]) / k[0] / run.caps[j] : 0]);
     });
   }
 
@@ -379,11 +390,12 @@
   }
 
   // ---------------------------------------------------------------- card
-  async function loadCard() {
+  async function loadCard(round) {
     if (REAL) {
-      const sc = sharedCard(curRound());
+      const r = round === undefined ? curRound() : round;
+      const sc = sharedCard(r);
       if (sc) return { coins: sc.coins.slice(), caps: sc.caps.slice() };
-      const c = await grid.cardFor(curRound());
+      const c = await grid.cardFor(r);
       return { coins: c.coins.map((b) => E.decodeBytes32String(b)), caps: c.handicaps.map((h) => Number(h) / 1e8) };
     }
     for (const url of LOCAL ? [ROOT + "card.json"] : ["/api/card", ROOT + "card.json"]) {
@@ -484,6 +496,11 @@
     // While the game is new each minute's pot is capped. The contract refuses anything over it.
     const room = S.terms.maxPot && S.chain.open ? S.terms.maxPot - S.chain.open.total : null;
     if (room !== null && w * BigInt(n) > room) return { label: room >= w ? "Only " + fmt.hype(room) + " left in this minute's pot" : "This minute's pot is full", disabled: true, state: "invalid" };
+    // A stake the wallet cannot cover is refused by the wallet with an unhelpful message, so say it here. Only when
+    // the balance is known: an unknown balance never blocks a stake. Gas is allowed for at the entry's own gas
+    // limit and one gwei, about what a wallet asks for on this chain.
+    const bal = S.chain.balance;
+    if (bal !== null && bal !== undefined && w * BigInt(n) + (250000n + 60000n * BigInt(n)) * 1000000000n > bal) return { label: "Not enough HYPE in this wallet", disabled: true, state: "invalid" };
     return { label: "Back " + n + " runner" + (n > 1 ? "s" : "") + " for " + fmt.hype(w * BigInt(n)), disabled: false, state: "ready", total: w * BigInt(n) };
   }
 
@@ -526,6 +543,8 @@
   const LOOKBACK = 240; // minutes of finished races the results table looks back over (matches api/state.js)
   const MULTI = "0xcA11bde05977b3631167028862bE2a173976CA11";
   let multi = null;
+  let balI = null;
+  const balIface = () => balI || (balI = new E.Interface(["function getEthBalance(address) view returns (uint256)"]));
   async function many(calls) {
     if (!calls.length) return [];
     if (C.chain.id === 31337) return Promise.all(calls.map(([k, fn, args]) => k[fn](...(args || []))));
@@ -545,6 +564,22 @@
     const need = list.filter((r) => !roundCache.has(r));
     const got = await many(need.map((r) => [grid, "rounds", [r]]));
     need.forEach((r, i) => keepRound(roundShape(r, got[i])));
+  }
+  // A finished race older than the candles this page holds: every runner's reading comes from /api/race, which
+  // reads the prices the keeper posted with the result. Asked once per race; "field" says when one has arrived.
+  const fieldCache = new Map(); // round -> [{ index, coin, reading, abs }] best first, or "asked"
+  function fieldOfRound(r) {
+    const got = fieldCache.get(r);
+    if (Array.isArray(got)) return got;
+    if (got || !SHARED) return null;
+    fieldCache.set(r, "asked");
+    getJson("/api/race?r=" + r, 8000).then((j) => {
+      const ok = j && j.status === "settled" && Array.isArray(j.runners) && j.runners.length && j.runners.every((x) => x.reading !== null && x.move !== null);
+      if (!ok) { setTimeout(() => fieldCache.delete(r), 90000); return; } // asked again later, not at once
+      fieldCache.set(r, j.runners.map((x) => ({ index: x.i, coin: x.coin, reading: (x.move >= 0 ? 1 : -1) * x.reading, abs: x.reading })).sort((a, b) => b.abs - a.abs || a.index - b.index));
+      emit("field", r);
+    }).catch(() => { setTimeout(() => fieldCache.delete(r), 90000); });
+    return null;
   }
   async function cardOf(r) {
     if (cardCache.has(r)) return cardCache.get(r);
@@ -698,7 +733,7 @@
   let mineN = 0;               // how many rounds the contract says it has entered, as last read
   const stakeSum = new Map();  // round -> this wallet's total stake in it, once the round has closed
   let acctAt = 0, acctBusy = null, acctAgain = false;
-  function resetMine() { stakeCache.clear(); stakeSum.clear(); mine.clear(); mineN = 0; owedBy.clear(); olderPay.clear(); }
+  function resetMine() { stakeCache.clear(); stakeSum.clear(); mine.clear(); mineN = 0; owedBy.clear(); olderPay.clear(); S.chain.balance = null; }
   // The regular read looks at a wallet's last 200 races. A win left uncollected before that would never show, so
   // once per connect, and again after each collect, the whole list is walked in pages and every older race that
   // still pays is kept. Five pages in a row with nothing owed end the walk.
@@ -748,6 +783,7 @@
       const add = (t, c) => { tag.push(t); ask.push(c); };
       if (needList) { add("count", [grid, "roundCount", [me]]); add("list", [grid, "roundsOf", [me, mineN, 200]]); }
       if (first) { add("so", [grid, "stakesOf", [cur, me]]); if (cur > 0) add("sr", [grid, "stakesOf", [cur - 1, me]]); }
+      if (first && C.chain.id !== 31337) add("bal", [{ target: MULTI, interface: balIface() }, "getEthBalance", [me]]);
       if (past.length) add("owed", [grid, "owedEach", [me, past]]);
       unknown.forEach((r) => add("i" + r, [grid, "rounds", [r]]));
       wantStake.forEach((r) => add("s" + r, [grid, "stakesOf", [r, me]]));
@@ -760,6 +796,8 @@
         else { items.forEach((r) => mine.add(r)); mineN = n; needList = false; if (items.some((r) => r < cur - 1)) again = true; }
       }
       if (first) {
+        if (at.bal !== undefined) S.chain.balance = at.bal;
+        else if (C.chain.id === 31337) provider.getBalance(me).then((b) => { if (S.account === me) S.chain.balance = b; }).catch(() => {}); // local test chain: not waited for
         so = [...at.so]; sr = at.sr ? [...at.sr] : null;
         if (sr) { stakeCache.set(cur - 1, new Set(sr.flatMap((v, i) => (v > 0n ? [i] : [])))); stakeSum.set(cur - 1, sr.reduce((a, v) => a + v, 0n)); }
         first = false;
@@ -876,7 +914,7 @@
           else if (info.paidTiles > 1) { const pays = await paysOf(r); mineIs = [...you].some((i) => pays[i] > 0n) ? "back" : "lost"; }
           else mineIs = "lost";
         }
-        rows.push({ t: minuteOfRound(r), round: r, coin: card.coins[info.winner], winner: info.winner, topCoin: info.top !== info.winner ? card.coins[info.top] : "", move, usual: card.caps[info.winner], reading: Math.abs(move) / card.caps[info.winner], pot: info.total, paid: info.paid, jackpotPaid: info.jackpotPaid, you: mineIs, amount: owedBy.get(r) || null, check: await checkRound(r, info, card).catch(() => "") });
+        rows.push({ t: minuteOfRound(r), round: r, coin: card.coins[info.winner], winner: info.winner, topCoin: info.top !== info.winner ? card.coins[info.top] : "", move, usual: card.caps[info.winner], reading: Math.abs(move) / card.caps[info.winner], pot: info.total, paid: info.paid, jackpotPaid: info.jackpotPaid, winOpen: info.winOpen, winClose: info.winClose, you: mineIs, amount: owedBy.get(r) || null, check: await checkRound(r, info, card).catch(() => "") });
       }
       S.log = rows;
       emit("log", rows);
@@ -1085,6 +1123,7 @@
     const prev = S.minute;
     S.minute = minuteNow();
     if (!prev || prev === S.minute) return;
+    S.cardRun = S.card; // the race that was taking entries is the one now being run, with the card it had
     // Hold the finished minute on screen for a moment, winner marked, then clear the paper.
     const held = S.pts;
     S.pts = new Map();
@@ -1151,6 +1190,8 @@
       document.addEventListener("visibilitychange", () => { if (!document.hidden) syncClock(); });
     }
     try { S.card = await loadCard(); } catch (e) { emit("fail", "card"); return; }
+    S.cardRun = S.card;
+    if (REAL && curRound() > 0 && !sharedCard(curRound() - 1)) { try { S.cardRun = await loadCard(curRound() - 1); } catch (e) { /* the card of the race taking entries stands in */ } }
     S.minute = minuteNow();
     restoreRec();
     window.addEventListener("pagehide", keepRec);
@@ -1171,7 +1212,7 @@
 
   window.Tremor = {
     C, REAL, LOCAL, SYM, state: S, on, fmt, now,
-    curRound, minuteOfRound, secondsLeft, frame, resultOf, reading, placings, form, finish, tote, slip,
+    curRound, minuteOfRound, secondsLeft, frame, resultOf, reading, placings, fieldOfRound, form, finish, tote, slip,
     togglePick, picks, clearPicks, myRecording, lockedNext, stakeWei, action, joined,
     enter, claim, connect, disconnect, start
   };
