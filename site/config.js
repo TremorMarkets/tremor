@@ -14,8 +14,8 @@ window.GRID_CONFIG = {
   // The house wallet. Fill the address ONLY while it is running: the site then discloses it.
   house: { address: "0xFCB382D1e28401d2658002ccf0f07C857a59573b", maxStake: "0.05" },
   // Feature races: every this many minutes (60 = the race at the top of each hour) the house wallet enters first.
-  // 0 = none. Set it ONLY together with FEATURE_EVERY on the house wallet's service, to the same number: the site
-  // says the house enters first, so the house must be doing it. stake is what it enters with (its BASE_STAKE).
+  // 0 = none. Set it ONLY while the house wallet is set to do the same: the site says the house enters first, so
+  // the house must be doing it. stake is what it enters with.
   feature: { every: 0, stake: "0.01" },
   privyAppId: "cmx4xyo2900480gi9e2r8p8cx", // Privy app id (public). Empty = use the browser's own wallet.
   // A capped rehearsal on Elysium before the public switch: fill these, then open /play?rehearsal=1.
