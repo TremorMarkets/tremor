@@ -43,3 +43,7 @@
   .rc-table th:last-child, .rc-table td:last-child { padding-right: 0; }
   .rc-sub { display: none; }
 }
+
+/* Hold the page's height while the race is being read, so the footer does not jump when it arrives. */
+#main { min-height: 100vh; }
+.rc-top { min-height: 340px; }

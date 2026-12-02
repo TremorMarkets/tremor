@@ -627,7 +627,7 @@
   }
   function fetchState() {
     if (!shared.pending) {
-      shared.pending = getJson("/api/state", 6000).then((j) => {
+      shared.pending = getJson("/api/state", 3000).then((j) => {
         if (!j || j.v !== 1 || !j.open || !j.terms || !j.block || !Array.isArray(j.rounds) || !Array.isArray(j.cards) || !Array.isArray(j.open.tiles)) throw new Error("state has the wrong shape");
         return j;
       }).finally(() => { shared.pending = null; });
